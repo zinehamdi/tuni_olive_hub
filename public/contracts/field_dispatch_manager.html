@@ -2257,6 +2257,7 @@
         let weatherCache = {};
         let pendingDeleteId = null;
         let isClearingAll = false;
+        let isTimelineExpanded = false;
 
         // BILINGUAL TRANSLATIONS DICTIONARY
         const I18N = {
@@ -2680,9 +2681,28 @@
                 advance: 600,
                 visitDate: '2026-10-16',
                 visitTime: 'matin',
-                startDate: '2026-10-26',
-                endDate: '2026-10-30',
-                dailyLogs: []
+                dailyLogs: [
+                    {
+                        id: 'log-1793223665619',
+                        date: '2026-10-28',
+                        qtyKg: 908,
+                        machines: 4,
+                        wageMachine: 80,
+                        ramasseurs: 9,
+                        wageRamasseur: 40,
+                        zabbaras: 0,
+                        treesPruned: 0,
+                        extraCost: 200,
+                        clientPrice: 0.400,
+                        revenue: 363.200,
+                        laborCost: 880,
+                        netProfit: -516.800,
+                        pacePerMachine: 227,
+                        costPerKg: 0.969,
+                        verdict: 'danger',
+                        notes: 'wselna retard !!! production faible'
+                    }
+                ]
             },
             {
                 id: 'cl-1792665393882',
@@ -3049,8 +3069,8 @@
                             checkRainAlerts();
                             renderVisitToursWidget();
                             renderHarvestTimelineWidget();
-                        } else if (backendUpdatedAt > localUpdatedAt) {
-                            // Server disk has newer data (from another session or file edit)
+                        } else if (backendUpdatedAt >= localUpdatedAt) {
+                            // Server disk has newer or freshly updated data
                             localStorage.setItem(STORAGE_KEY_CLIENTS, JSON.stringify(data.clients));
                             localStorage.setItem(STORAGE_KEY_UPDATED, String(backendUpdatedAt));
                             renderPipeline();
