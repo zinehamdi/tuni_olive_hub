@@ -707,8 +707,45 @@
                 overflow: hidden !important;
             }
 
-            .no-print-bar {
+            .no-print,
+            .no-print-bar,
+            .clause-controls,
+            .clause-action-bar,
+            .clause-preset-dropdown,
+            .preset-menu-dropdown,
+            .btn-clause-tool,
+            .btn-clause-add,
+            .btn-clause-preset,
+            .btn-clause-delete,
+            .btn-table-add,
+            .btn-row-action,
+            .btn-row-del,
+            .btn-add-row,
+            .btn-add-line,
+            button {
                 display: none !important;
+            }
+
+            /* Remove edit outlines and input spinners */
+            [contenteditable],
+            .fill-line,
+            .notes-row,
+            .clause-title,
+            .clause-text,
+            .editable-line {
+                outline: none !important;
+                box-shadow: none !important;
+                -webkit-user-modify: read-only !important;
+            }
+
+            input[type="number"]::-webkit-inner-spin-button,
+            input[type="number"]::-webkit-outer-spin-button {
+                -webkit-appearance: none !important;
+                margin: 0 !important;
+            }
+            input[type="number"] {
+                -moz-appearance: textfield !important;
+                appearance: textfield !important;
             }
 
             .document-wrapper {
@@ -1153,7 +1190,7 @@
 
             <!-- 7. Bottom Verification Footer -->
             <div class="doc-footer">
-                <div>EZZINE TUNISIAN OLIVE OIL PLATFORM (ZinToop SUARL) • MF: 1969552S • Kairouan, Tunisie</div>
+                <div>EZZINE TUNISIAN OLIVE OIL PLATFORM (ZinToop SUARL) • MF: 1969552S • Kairouan, Tunisie • <a href="https://www.zintoop.com" target="_blank" style="color: inherit; text-decoration: none; font-weight: 700;">www.zintoop.com</a></div>
                 <div>وثيقة تعاقدية ملزمة • صفحة 1 من 1 • Récolte Olives 202... / 202...</div>
             </div>
 

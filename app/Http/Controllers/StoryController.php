@@ -112,16 +112,24 @@ class StoryController extends Controller
     public function destroy(Story $story): JsonResponse
     {
         if ($story->user_id !== Auth::id()) {
-            return response()->json(['success' => false, 'message' => 'Unauthorized'], 403);
+            return response()->json(['success' => false, 'message' => __('Unauthorized')], 403);
         }
 
-        // Delete media file from storage
-        if (Storage::exists($story->media_path)) {
-            Storage::delete($story->media_path);
+        // Delete media file from public disk and default disk
+        if (!empty($story->media_path)) {
+            if (Storage::disk('public')->exists($story->media_path)) {
+                Storage::disk('public')->delete($story->media_path);
+            }
+            if (Storage::exists($story->media_path)) {
+                Storage::delete($story->media_path);
+            }
         }
 
         $story->delete();
 
-        return response()->json(['success' => true]);
+        return response()->json([
+            'success' => true,
+            'message' => __('Story deleted successfully')
+        ]);
     }
 }

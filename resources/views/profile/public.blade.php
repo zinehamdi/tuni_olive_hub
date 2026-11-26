@@ -776,14 +776,50 @@
                     
                     <!-- Stories Section -->
                     <div id="stories-section" x-data="{
-                        stories:[],current:null,currentIndex:0,loading:true,error:false,userId:{{ $user->id }},progress:0,timer:null,
+                        stories:[],current:null,currentIndex:0,loading:true,error:false,userId:{{ $user->id }},isOwner:{{ (auth()->check() && auth()->id() === $user->id) ? 'true' : 'false' }},progress:0,timer:null,deleting:false,showDeleteConfirm:false,
                         fetchStories(){fetch(`/user/${this.userId}/stories`).then(r=>r.json()).then(d=>{this.stories=d;}).catch(()=>{this.error=true;}).finally(()=>{this.loading=false;});},
-                        openStory(story,index){this.current=story;this.currentIndex=index;this.startProgress();},
-                        closeStory(){this.current=null;this.stopProgress();},
-                        nextStory(){if(this.currentIndex<this.stories.length-1){this.currentIndex++;this.current=this.stories[this.currentIndex];this.startProgress();}else{this.closeStory();}},
-                        prevStory(){if(this.currentIndex>0){this.currentIndex--;this.current=this.stories[this.currentIndex];this.startProgress();}},
-                        startProgress(){this.progress=0;this.stopProgress();if(this.current?.media_type==='image'){this.timer=setInterval(()=>{this.progress+=2;if(this.progress>=100)this.nextStory();},100);}},
-                        stopProgress(){if(this.timer)clearInterval(this.timer);}
+                        openStory(story,index){this.current=story;this.currentIndex=index;this.showDeleteConfirm=false;this.startProgress();},
+                        closeStory(){this.current=null;this.showDeleteConfirm=false;this.stopProgress();},
+                        nextStory(){if(this.currentIndex<this.stories.length-1){this.currentIndex++;this.current=this.stories[this.currentIndex];this.showDeleteConfirm=false;this.startProgress();}else{this.closeStory();}},
+                        prevStory(){if(this.currentIndex>0){this.currentIndex--;this.current=this.stories[this.currentIndex];this.showDeleteConfirm=false;this.startProgress();}},
+                        startProgress(){this.progress=0;this.stopProgress();if(!this.showDeleteConfirm && this.current?.media_type==='image'){this.timer=setInterval(()=>{this.progress+=2;if(this.progress>=100)this.nextStory();},100);}},
+                        stopProgress(){if(this.timer)clearInterval(this.timer);},
+                        promptDelete(){this.stopProgress();this.showDeleteConfirm=true;},
+                        cancelDelete(){this.showDeleteConfirm=false;this.startProgress();},
+                        async confirmDelete(){
+                            if(!this.current || this.deleting) return;
+                            this.deleting=true;
+                            try {
+                                const res = await fetch(`/stories/${this.current.id}`, {
+                                    method: 'DELETE',
+                                    headers: {
+                                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                        'Accept': 'application/json'
+                                    }
+                                });
+                                const data = await res.json();
+                                if(res.ok && data.success){
+                                    const deletedIdx = this.currentIndex;
+                                    this.stories = this.stories.filter(s => s.id !== this.current.id);
+                                    this.showDeleteConfirm = false;
+                                    if(this.stories.length === 0){
+                                        this.closeStory();
+                                    } else {
+                                        this.currentIndex = Math.min(deletedIdx, this.stories.length - 1);
+                                        this.current = this.stories[this.currentIndex];
+                                        this.startProgress();
+                                    }
+                                } else {
+                                    alert(data.message || '{{ __('Error deleting story') }}');
+                                    this.cancelDelete();
+                                }
+                            } catch(err) {
+                                alert('{{ __('Network error while deleting story') }}');
+                                this.cancelDelete();
+                            } finally {
+                                this.deleting = false;
+                            }
+                        }
                     }" x-init="fetchStories()" @keydown.escape.window="closeStory()" class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                         <div class="px-4 py-3 bg-gradient-to-r from-amber-500 to-orange-500 flex justify-between items-center">
                             <h2 class="font-bold text-white text-sm flex items-center gap-2">
@@ -808,18 +844,25 @@
                             <!-- Inline Stories Feed Grid -->
                             <div x-show="!loading && !error && stories.length > 0" x-cloak class="grid grid-cols-2 gap-2">
                                 <template x-for="(story, index) in stories" :key="story.id">
-                                    <button type="button" @click="openStory(story, index)" class="group relative aspect-[3/4] bg-black rounded-xl overflow-hidden focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-sm">
-                                        <template x-if="story.media_type === 'image'">
-                                            <img :src="story.url" class="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-500">
+                                    <div class="relative group aspect-[3/4]">
+                                        <button type="button" @click="openStory(story, index)" class="w-full h-full bg-black rounded-xl overflow-hidden focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-sm block">
+                                            <template x-if="story.media_type === 'image'">
+                                                <img :src="story.url" class="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-500">
+                                            </template>
+                                            <template x-if="story.media_type === 'video'">
+                                                <video :src="story.url" autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-500 pointer-events-none"></video>
+                                            </template>
+                                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                            <div class="absolute bottom-2 left-2 right-2 text-left">
+                                                <span x-show="story.caption" class="text-[10px] text-white font-medium line-clamp-2 leading-tight" x-text="story.caption"></span>
+                                            </div>
+                                        </button>
+                                        <template x-if="isOwner">
+                                            <button type="button" @click.stop="openStory(story, index); promptDelete();" class="absolute -top-1 -right-1 w-5 h-5 bg-red-600 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow-md hover:bg-red-700 z-10" title="{{ __('Delete') }}">
+                                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+                                            </button>
                                         </template>
-                                        <template x-if="story.media_type === 'video'">
-                                            <video :src="story.url" autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-500 pointer-events-none"></video>
-                                        </template>
-                                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-                                        <div class="absolute bottom-2 left-2 right-2 text-left">
-                                            <span x-show="story.caption" class="text-[10px] text-white font-medium line-clamp-2 leading-tight" x-text="story.caption"></span>
-                                        </div>
-                                    </button>
+                                    </div>
                                 </template>
                             </div>
 
@@ -831,10 +874,40 @@
                                 <button @click="prevStory()" class="absolute left-0 top-0 bottom-0 w-1/3 z-10 focus:outline-none" x-show="currentIndex>0"></button>
                                 <button @click="nextStory()" class="absolute right-0 top-0 bottom-0 w-1/3 z-10 focus:outline-none"></button>
                                 <div class="relative w-full max-w-sm mx-auto h-[80vh] flex items-center justify-center">
-                                    <button type="button" @click="closeStory()" class="absolute -top-12 right-0 text-white/80 hover:text-white p-2 z-50"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg></button>
+                                    <!-- Top Controls Bar -->
+                                    <div class="absolute -top-12 left-0 right-0 flex items-center justify-between z-50">
+                                        <template x-if="isOwner">
+                                            <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-red-600/90 hover:bg-red-600 text-white rounded-full text-xs font-bold transition shadow-lg backdrop-blur-sm" @click="promptDelete()" title="{{ __('Delete Story') }}">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                                <span>{{ __('Delete') }}</span>
+                                            </button>
+                                        </template>
+                                        <div x-show="!isOwner"></div>
+                                        <button type="button" @click="closeStory()" class="text-white/80 hover:text-white p-2 rounded-full hover:bg-white/10 transition">
+                                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                                        </button>
+                                    </div>
                                     <template x-if="current && current.media_type==='image'"><img :src="current.url" class="max-w-full max-h-full object-contain rounded-2xl shadow-2xl"></template>
                                     <template x-if="current && current.media_type==='video'"><video :src="current.url" controls autoplay playsinline class="max-w-full max-h-full rounded-2xl shadow-2xl"></video></template>
                                     <div x-show="current?.caption" class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 to-transparent rounded-b-2xl"><p class="text-white text-sm font-medium text-center" x-text="current?.caption"></p></div>
+
+                                    <!-- Delete Confirmation Modal -->
+                                    <div x-show="showDeleteConfirm" class="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/75 rounded-2xl backdrop-blur-md" style="display:none;" @click.self="cancelDelete()">
+                                        <div class="bg-white rounded-2xl p-6 max-w-xs w-full text-center shadow-2xl text-gray-800">
+                                            <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 mx-auto flex items-center justify-center mb-3">
+                                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                            </div>
+                                            <h3 class="font-bold text-gray-900 text-base mb-1">{{ __('Delete this story?') }}</h3>
+                                            <p class="text-xs text-gray-500 mb-4 leading-relaxed">{{ __('This photo/video will be permanently deleted.') }}</p>
+                                            <div class="flex gap-2">
+                                                <button type="button" @click="cancelDelete()" class="flex-1 py-2 px-3 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold rounded-xl transition">{{ __('Cancel') }}</button>
+                                                <button type="button" @click="confirmDelete()" :disabled="deleting" class="flex-1 py-2 px-3 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-xl transition flex items-center justify-center gap-1 shadow-md">
+                                                    <span x-show="!deleting">{{ __('Delete') }}</span>
+                                                    <span x-show="deleting" class="inline-block animate-spin">⏳</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                                 <button x-show="currentIndex>0" @click="prevStory()" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-white z-50"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg></button>
                                 <button x-show="currentIndex < stories.length-1" @click="nextStory()" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-white z-50"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg></button>

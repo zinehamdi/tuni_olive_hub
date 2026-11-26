@@ -1495,11 +1495,11 @@
                     <div class="form-row-2">
                         <div class="form-group">
                             <label class="form-label" data-i18n="lbl_qty_kg">Quantité estimée d'olives (Kg) :</label>
-                            <input type="number" id="calcQtyKg" class="form-control" value="15000" step="500" oninput="runLiveSimulation()">
+                            <input type="number" id="calcQtyKg" class="form-control" value="15000" step="any" min="0" oninput="runLiveSimulation()">
                         </div>
                         <div class="form-group">
                             <label class="form-label" data-i18n="lbl_trees_recolte">Nombre d'arbres (أصل زيتون) :</label>
-                            <input type="number" id="calcTreesRecolte" class="form-control" value="300" step="10" min="1" oninput="runLiveSimulation()">
+                            <input type="number" id="calcTreesRecolte" class="form-control" value="300" step="any" min="0" oninput="runLiveSimulation()">
                         </div>
                     </div>
                     <div id="calcHarvestYieldBadge" style="margin-top: 4px; margin-bottom: 8px; font-size: 11px; font-weight: 700; color: #15803d; background: #f0fdf4; border: 1px dashed #86efac; border-radius: 6px; padding: 4px 8px; display: flex; align-items: center; justify-content: space-between;">
@@ -1519,38 +1519,38 @@
                         </div>
                         <div class="form-group">
                             <label class="form-label" data-i18n="lbl_pace_machine">Rendement / Machine (كغ/يوم) :</label>
-                            <input type="number" id="calcPacePerMachine" class="form-control" value="500" min="50" max="2500" step="25" oninput="runLiveSimulation()">
+                            <input type="number" id="calcPacePerMachine" class="form-control" value="500" min="0" step="any" oninput="runLiveSimulation()">
                         </div>
                     </div>
 
                     <div class="form-row-2" style="margin-top: 8px;">
                         <div class="form-group">
                             <label class="form-label" data-i18n="lbl_machines">Machines (Vibreurs) :</label>
-                            <input type="number" id="calcMachinesCount" class="form-control" value="4" min="1" max="20" oninput="onMachinesChange()">
+                            <input type="number" id="calcMachinesCount" class="form-control" value="4" min="0" step="any" oninput="onMachinesChange()">
                         </div>
                         <div class="form-group">
                             <label class="form-label" data-i18n="lbl_ramasseurs">Ramasseurs (عمال اللمان) :</label>
-                            <input type="number" id="calcRamasseursCount" class="form-control" value="2" min="0" max="50" oninput="this.setAttribute('data-custom', 'true'); runLiveSimulation();">
+                            <input type="number" id="calcRamasseursCount" class="form-control" value="2" min="0" step="any" oninput="this.setAttribute('data-custom', 'true'); runLiveSimulation();">
                         </div>
                     </div>
                     <div class="form-group" style="margin-top: 8px;">
                         <label class="form-label" style="font-size: 11px; color: var(--text-muted);">
                             🏷️ <span data-i18n="lbl_price_kg">Tarif Client (DT/Kg) :</span>
                         </label>
-                        <input type="number" id="calcPricePerKg" class="form-control" value="0.400" step="0.020" oninput="runLiveSimulation()">
+                        <input type="number" id="calcPricePerKg" class="form-control" value="0.400" step="any" min="0" oninput="runLiveSimulation()">
                     </div>
                     <div class="form-row-2" style="margin-top: 8px;">
                         <div class="form-group">
                             <label class="form-label" style="font-size: 11px; color: var(--text-muted);">
                                 💰 <span data-i18n="lbl_wage_machine">Opérateur Machine (DT/j) :</span>
                             </label>
-                            <input type="number" id="calcWageMachine" class="form-control" value="80" step="5" oninput="runLiveSimulation()">
+                            <input type="number" id="calcWageMachine" class="form-control" value="80" step="any" min="0" oninput="runLiveSimulation()">
                         </div>
                         <div class="form-group">
                             <label class="form-label" style="font-size: 11px; color: var(--text-muted);">
                                 💰 <span data-i18n="lbl_wage_ramasseur">Ramasseur / اللمّان (DT/j) :</span>
                             </label>
-                            <input type="number" id="calcWageRamasseur" class="form-control" value="50" step="5" oninput="runLiveSimulation()">
+                            <input type="number" id="calcWageRamasseur" class="form-control" value="50" step="any" min="0" oninput="runLiveSimulation()">
                         </div>
                     </div>
                 </div>
@@ -1590,10 +1590,10 @@
                                 <label style="font-weight: 700; color: #1e293b;">1. فتية / صغيرة (غراسة حديثة) :</label>
                             </div>
                             <div>
-                                <input type="number" id="calcTreesSmall" class="form-control" value="50" min="0" placeholder="الأصل" oninput="runLiveSimulation()">
+                                <input type="number" id="calcTreesSmall" class="form-control" value="50" min="0" step="any" placeholder="الأصل" oninput="runLiveSimulation()">
                             </div>
                             <div>
-                                <input type="number" id="calcPriceSmall" class="form-control" value="3.500" step="0.5" placeholder="د.ت/أصل" oninput="runLiveSimulation()">
+                                <input type="number" id="calcPriceSmall" class="form-control" value="3.500" step="any" min="0" placeholder="د.ت/أصل" oninput="runLiveSimulation()">
                             </div>
                         </div>
 
@@ -1603,10 +1603,10 @@
                                 <label style="font-weight: 700; color: #1e293b;">2. متوسطة (في أوج الإنتاج) :</label>
                             </div>
                             <div>
-                                <input type="number" id="calcTreesMedium" class="form-control" value="200" min="0" placeholder="الأصل" oninput="runLiveSimulation()">
+                                <input type="number" id="calcTreesMedium" class="form-control" value="200" min="0" step="any" placeholder="الأصل" oninput="runLiveSimulation()">
                             </div>
                             <div>
-                                <input type="number" id="calcPriceMedium" class="form-control" value="6.500" step="0.5" placeholder="د.ت/أصل" oninput="runLiveSimulation()">
+                                <input type="number" id="calcPriceMedium" class="form-control" value="6.500" step="any" min="0" placeholder="د.ت/أصل" oninput="runLiveSimulation()">
                             </div>
                         </div>
 
@@ -1616,10 +1616,10 @@
                                 <label style="font-weight: 700; color: #1e293b;">3. كبرى / معمرة (تجديد وهيكلة) :</label>
                             </div>
                             <div>
-                                <input type="number" id="calcTreesLarge" class="form-control" value="100" min="0" placeholder="الأصل" oninput="runLiveSimulation()">
+                                <input type="number" id="calcTreesLarge" class="form-control" value="100" min="0" step="any" placeholder="الأصل" oninput="runLiveSimulation()">
                             </div>
                             <div>
-                                <input type="number" id="calcPriceLarge" class="form-control" value="10.000" step="0.5" placeholder="د.ت/أصل" oninput="runLiveSimulation()">
+                                <input type="number" id="calcPriceLarge" class="form-control" value="10.000" step="any" min="0" placeholder="د.ت/أصل" oninput="runLiveSimulation()">
                             </div>
                         </div>
 
@@ -1632,7 +1632,7 @@
                     <div id="singleCalibreArea">
                         <div class="form-group" style="margin-top: 8px;">
                             <label class="form-label" data-i18n="lbl_trees">Nombre d'arbres à tailler (أصل) :</label>
-                            <input type="number" id="calcTreesCount" class="form-control" value="350" step="10" oninput="runLiveSimulation()">
+                            <input type="number" id="calcTreesCount" class="form-control" value="350" min="0" step="any" oninput="runLiveSimulation()">
                         </div>
 
                         <div class="form-row-2" style="margin-top: 8px;">
@@ -1640,13 +1640,13 @@
                                 <label class="form-label" style="font-size: 11px; color: var(--text-muted);">
                                     💰 <span data-i18n="lbl_price_tree">Prix facturé client (DT/pied) :</span>
                                 </label>
-                                <input type="number" id="calcPricePerTree" class="form-control" value="6.500" step="0.5" oninput="runLiveSimulation()">
+                                <input type="number" id="calcPricePerTree" class="form-control" value="6.500" step="any" min="0" oninput="onCalcPricePerTreeInput()">
                             </div>
                             <div class="form-group">
                                 <label class="form-label" style="font-size: 11px; color: var(--text-muted);">
                                     💰 <span data-i18n="lbl_salary_tree">Salaire Zabbare (DT/pied) :</span>
                                 </label>
-                                <input type="number" id="calcWorkerPerTree" class="form-control" value="4.000" step="0.5" oninput="runLiveSimulation()">
+                                <input type="number" id="calcWorkerPerTree" class="form-control" value="4.000" step="any" min="0" oninput="runLiveSimulation()">
                             </div>
                         </div>
                     </div>
@@ -1654,11 +1654,11 @@
                     <div class="form-row-2" style="margin-top: 8px;">
                         <div class="form-group">
                             <label class="form-label" data-i18n="lbl_zabbaras">Équipe de Zabbaras (الزبارة) :</label>
-                            <input type="number" id="calcZabbarasCount" class="form-control" value="2" min="1" max="15" oninput="runLiveSimulation()">
+                            <input type="number" id="calcZabbarasCount" class="form-control" value="2" min="0" step="any" oninput="runLiveSimulation()">
                         </div>
                         <div class="form-group">
                             <label class="form-label" data-i18n="lbl_pace_zabbare">Rendement / Zabbare (أصل/يوم) :</label>
-                            <input type="number" id="calcPacePerZabbare" class="form-control" value="35" min="5" max="150" step="5" oninput="runLiveSimulation()">
+                            <input type="number" id="calcPacePerZabbare" class="form-control" value="35" min="0" step="any" oninput="runLiveSimulation()">
                         </div>
                     </div>
                 </div>
@@ -1718,6 +1718,12 @@
                             <option value="all" data-i18n="opt_all_delegations">Toutes les Délégations (كافة المعتمديات)</option>
                         </select>
 
+                        <select id="filterMode" class="filter-select" onchange="filterPipeline()">
+                            <option value="all" data-i18n="opt_all_modes">Tous les Modes (كافة الأنماط)</option>
+                            <option value="direct" data-i18n="opt_mode_direct">🚜 Flotte ZinToop (أسطولنا)</option>
+                            <option value="soustraitance" data-i18n="opt_mode_soustraitance">🤝 Sous-traitance (مناولة)</option>
+                        </select>
+
                         <input type="text" id="searchClientInput" class="search-input" placeholder="Rechercher client, tél, verger..." oninput="filterPipeline()">
 
                         <button type="button" class="btn btn-outline" id="toggleCalcBtn" onclick="toggleCalculatorPanel()" style="padding: 6px 12px; font-size: 11.5px; font-weight: 800; color: #047857; background: #fff; border: 1.5px solid #10b981; cursor: pointer; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px;" title="Afficher/Masquer le simulateur de rentabilité">
@@ -1774,7 +1780,7 @@
                 <button class="btn-close-modal" onclick="closeModal()">&times;</button>
             </div>
 
-            <form id="clientForm" onsubmit="saveClient(event)">
+            <form id="clientForm" novalidate onsubmit="saveClient(event)">
                 <input type="hidden" id="editClientId" value="">
 
                 <div class="form-row-2">
@@ -1830,16 +1836,93 @@
                     </div>
                 </div>
 
+                <!-- EXECUTION MODE: DIRECT FLEET VS SOUS-TRAITANCE -->
+                <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-top: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <label class="form-label" style="font-weight: 800; color: #1e293b; margin: 0;" data-i18n="lbl_execution_mode">
+                            ⚙️ نمط إنجاز الورشة (Mode d'Exécution) :
+                        </label>
+                        <span id="badgeExecutionModeHint" style="font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #ecfdf5; color: #047857; font-weight: 800; border: 1px solid #86efac;">
+                            🚜 أسطول ZinToop المباشر
+                        </span>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                        <label style="display: flex; align-items: center; gap: 8px; background: #fff; border: 2px solid #059669; border-radius: 6px; padding: 8px 10px; cursor: pointer; font-size: 12px; font-weight: 800; color: #065f46;" id="labelModeDirect">
+                            <input type="radio" name="formExecutionMode" id="modeDirect" value="direct" checked onchange="onExecutionModeChange(this.value)">
+                            <span data-i18n="mode_direct">🚜 أسطول ZinToop المباشر</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; cursor: pointer; font-size: 12px; font-weight: 700; color: #475569;" id="labelModeSousTraitance">
+                            <input type="radio" name="formExecutionMode" id="modeSousTraitance" value="soustraitance" onchange="onExecutionModeChange(this.value)">
+                            <span data-i18n="mode_soustraitance">🤝 مناولة خارجية (Sous-traitance)</span>
+                        </label>
+                    </div>
+
+                    <!-- SOUS-TRAITANCE CONDITIONAL DETAILS -->
+                    <div id="soustraitanceDetailsBox" style="display: none; margin-top: 12px; background: #fffbeb; border: 1.5px dashed #f59e0b; border-radius: 8px; padding: 12px;">
+                        <div style="font-weight: 800; font-size: 12px; color: #92400e; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                            <span>🤝</span>
+                            <span data-i18n="subcontract_title">بيانات المقاول الفرعي وصيغة العمولة (Courtage & Sous-traitance)</span>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label class="form-label" style="font-size: 11px; color: #78350f; font-weight: 700;" data-i18n="subcontractor_name">اسم المقاول الفرعي / صاحب الفريق :</label>
+                                <input type="text" id="formSubcontractorName" class="form-control" placeholder="مثال: مقاولة الأخوين، فريق عم علي...">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" style="font-size: 11px; color: #78350f; font-weight: 700;" data-i18n="subcontractor_phone">هاتف المقاول الفرعي :</label>
+                                <input type="tel" id="formSubcontractorPhone" class="form-control" placeholder="Ex: 98 123 456">
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 8px;">
+                            <label class="form-label" style="font-size: 11px; color: #78350f; font-weight: 700;" data-i18n="comm_type">صيغة العمولة لـ ZinToop (Type de Commission) :</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px;">
+                                <label style="display: flex; align-items: center; gap: 6px; background: #fff; border: 2px solid #d97706; border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 11.5px; font-weight: 800; color: #92400e;" id="labelCommPerKg">
+                                    <input type="radio" name="formCommissionType" id="commTypePerKg" value="per_kg" checked onchange="onCommissionTypeChange(this.value)">
+                                    <span data-i18n="comm_per_kg_label">⚖️ فارق بالـ كغ (50 مليم/كغ مثلاً)</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 11.5px; font-weight: 700; color: #64748b;" id="labelCommFixed">
+                                    <input type="radio" name="formCommissionType" id="commTypeFixed" value="fixed" onchange="onCommissionTypeChange(this.value)">
+                                    <span data-i18n="comm_fixed_label">💵 عمولة قاطعة (500 د.ت مثلاً)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-row-2" style="margin-top: 8px; align-items: flex-end;">
+                            <div class="form-group" id="groupCommissionPerKg">
+                                <label class="form-label" style="font-size: 11px; color: #78350f; font-weight: 700;" data-i18n="comm_per_kg_input">فارق الكيلوغرام لـ ZinToop (DT/Kg) :</label>
+                                <input type="number" id="formCommissionPerKg" class="form-control" value="0.050" step="any" min="0" placeholder="0.050 (50 مليم/كغ)" oninput="updateCommissionPreview()">
+                                <div style="font-size: 10px; color: #b45309; margin-top: 2px;" data-i18n="comm_per_kg_hint">مثال: 0.050 د.ت = 50 مليم ربح صافي على كل كغ.</div>
+                            </div>
+                            <div class="form-group" id="groupCommissionFixed" style="display: none;">
+                                <label class="form-label" style="font-size: 11px; color: #78350f; font-weight: 700;" data-i18n="comm_fixed_input">العمولة القاطعة لـ ZinToop (DT) :</label>
+                                <input type="number" id="formCommissionFixed" class="form-control" value="500" step="any" min="0" placeholder="500 DT" oninput="updateCommissionPreview()">
+                                <div style="font-size: 10px; color: #b45309; margin-top: 2px;" data-i18n="comm_fixed_hint">مبلغ عمولة وساطة ثابت قاطع متفق عليه مع المقاول.</div>
+                            </div>
+                            <div class="form-group">
+                                <div id="commissionPreviewBadge" style="background: #fef3c7; border: 1.5px solid #f59e0b; border-radius: 6px; padding: 7px 10px; font-size: 12px; font-weight: 800; color: #92400e; text-align: center;">
+                                    💰 <span data-i18n="comm_profit_preview">ربح ZinToop المقدر :</span> <span id="commPreviewVal" style="color: #b45309;">750 DT</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 8px; font-size: 11px; color: #78350f; line-height: 1.4; background: rgba(245, 158, 11, 0.12); padding: 6px 10px; border-radius: 5px;" data-i18n="subcontract_operational_note">
+                            💡 <strong>توضيح تشغيلي:</strong> في نمط المناولة، عتاد وعمال المقاول مستقلون عن أسطول ZinToop، لذلك <strong>لا يتم حجز الماكينات الـ 15</strong> في الـ Planning، ولا تتحمل شركتنا أجور العمال، ويُسجل الربح الصافي كعمولة مباشرة لـ ZinToop.
+                        </div>
+                    </div>
+                </div>
+
                 <!-- MODAL RECOLTE FIELDS -->
                 <div id="modalRecolteFields">
                     <div class="form-row-2" style="margin-top: 10px;">
                         <div class="form-group">
                             <label class="form-label" data-i18n="form_qty">Quantité estimée (Kg) :</label>
-                            <input type="number" id="formQtyKg" class="form-control" value="15000" oninput="updateFormHarvestYield()">
+                            <input type="number" id="formQtyKg" class="form-control" value="15000" step="any" min="0" oninput="updateFormHarvestYield()">
                         </div>
                         <div class="form-group">
                             <label class="form-label" style="font-weight: 700; color: #166534;" data-i18n="form_trees_harvest">Nombre d'arbres (أصول الزيتون) :</label>
-                            <input type="number" id="formTreesHarvest" class="form-control" value="300" min="1" step="1" placeholder="مثال: 300 أصل" oninput="updateFormHarvestYield()" style="border-color: #86efac; font-weight: 700;">
+                            <input type="number" id="formTreesHarvest" class="form-control" value="300" min="0" step="any" placeholder="مثال: 300 أصل" oninput="updateFormHarvestYield()" style="border-color: #86efac; font-weight: 700;">
                         </div>
                     </div>
                     <div id="formAvgKgPerTreeBadge" style="margin-top: 4px; margin-bottom: 8px; font-size: 11px; font-weight: 700; color: #15803d; background: #f0fdf4; border: 1px dashed #86efac; border-radius: 6px; padding: 5px 10px; display: flex; align-items: center; justify-content: space-between;">
@@ -1849,21 +1932,21 @@
                     <div class="form-row-2" style="margin-top: 8px;">
                         <div class="form-group">
                             <label class="form-label" data-i18n="form_machines">Machines allouées (Vibreurs) :</label>
-                            <input type="number" id="formMachines" class="form-control" value="4" min="1" max="20" oninput="onFormHarvestDatesChange()">
+                            <input type="number" id="formMachines" class="form-control" value="4" min="0" step="any" oninput="onFormHarvestDatesChange()">
                         </div>
                         <div class="form-group">
                             <label class="form-label" data-i18n="lbl_ramasseurs">Ramasseurs (عمال اللمان) :</label>
-                            <input type="number" id="formRamasseurs" class="form-control" value="2" min="0" max="50">
+                            <input type="number" id="formRamasseurs" class="form-control" value="2" min="0" step="any">
                         </div>
                     </div>
                     <div class="form-row-2" style="margin-top: 8px;">
                         <div class="form-group">
                             <label class="form-label" data-i18n="lbl_pace_machine">Rendement / Machine (كغ/يوم) :</label>
-                            <input type="number" id="formHarvestPace" class="form-control" value="500" min="50" max="2500" step="25" oninput="onFormHarvestDatesChange()">
+                            <input type="number" id="formHarvestPace" class="form-control" value="500" min="0" step="any" oninput="onFormHarvestDatesChange()">
                         </div>
                         <div class="form-group">
                             <label class="form-label" data-i18n="lbl_price_kg">Tarif Client (DT/Kg) :</label>
-                            <input type="number" id="formPricePerKg" class="form-control" value="0.400" step="0.020">
+                            <input type="number" id="formPricePerKg" class="form-control" value="0.400" step="any" min="0">
                         </div>
                     </div>
                     <div class="form-row-2" style="margin-top: 8px;">
@@ -1871,13 +1954,13 @@
                             <label class="form-label" style="font-size: 11px; color: var(--text-muted);" data-i18n="lbl_wage_machine">
                                 💰 Opérateur Machine (DT/j) :
                             </label>
-                            <input type="number" id="formWageMachine" class="form-control" value="80" step="5">
+                            <input type="number" id="formWageMachine" class="form-control" value="80" step="any" min="0">
                         </div>
                         <div class="form-group">
                             <label class="form-label" style="font-size: 11px; color: var(--text-muted);" data-i18n="lbl_wage_ramasseur">
                                 💰 Ramasseur / اللمّان (DT/j) :
                             </label>
-                            <input type="number" id="formWageRamasseur" class="form-control" value="50" step="5">
+                            <input type="number" id="formWageRamasseur" class="form-control" value="50" step="any" min="0">
                         </div>
                     </div>
                 </div>
@@ -1900,54 +1983,105 @@
                                 <option value="moyen" selected data-i18n="opt_cal_moyen">2. أشجار متوسطة بالغة (6.500 DT)</option>
                                 <option value="grand" data-i18n="opt_cal_grand">3. أشجار كبرى معمرة (10.000 DT)</option>
                                 <option value="mixte" data-i18n="opt_cal_mixte">4. 🔀 سانية مختلطة (أحجام مختلفة في نفس الضيعة)</option>
+                                <option value="custom" data-i18n="opt_cal_custom">مخصص (Personnalisé)</option>
                             </select>
                         </div>
                     </div>
                     
-                    <div id="formSingleTreesRow" class="form-group" style="margin-top: 8px;">
-                        <label class="form-label" data-i18n="form_trees">Nombre d'arbres à tailler (أصل) :</label>
-                        <input type="number" id="formTreesCount" class="form-control" value="300">
+                    <div id="formSingleTreesRow" style="margin-top: 8px;">
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="form_trees">Nombre d'arbres à tailler (أصل) :</label>
+                                <input type="number" id="formTreesCount" class="form-control" value="300" min="0" step="any">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    💰 <span data-i18n="lbl_price_tree_full">Tarif Client Taille (DT/arbre) :</span>
+                                </label>
+                                <input type="number" id="formPricePerTree" class="form-control" value="6.500" step="any" min="0" placeholder="د.ت/أصل" oninput="onFormPricePerTreeInput()">
+                            </div>
+                        </div>
+                        <div class="form-row-2" style="margin-top: 6px;">
+                            <div class="form-group">
+                                <label class="form-label" style="font-size: 11px; color: var(--text-muted);">
+                                    💰 <span data-i18n="lbl_salary_tree_full">Salaire Zabbare (DT/arbre) :</span>
+                                </label>
+                                <input type="number" id="formSalaryPerTree" class="form-control" value="4.000" step="any" min="0" placeholder="أجر الزبار د.ت/أصل">
+                            </div>
+                            <div class="form-group" style="display: flex; align-items: flex-end;">
+                                <div style="font-size: 11px; color: #166534; font-weight: 700; padding-bottom: 8px;" id="formSinglePriceHint">
+                                    💡 يمكنك تعديل سعر الزبيرة مباشرة لكل شجرة
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Multi Calibre Breakdown inputs (According to Clause 2) -->
                     <div id="formMultiTreesRow" style="display: none; background: rgba(240, 253, 244, 0.9); border: 1.5px solid #86efac; border-radius: 8px; padding: 10px 12px; margin-top: 8px;">
                         <div style="font-size: 11.5px; font-weight: 700; color: #166534; margin-bottom: 6px;">
-                            🌳 تفصيل أصول السانية حسب الحجم (البند 2 من العقد) :
+                            🌳 تفصيل أصول السانية والأسعار حسب الحجم (البند 2 من العقد) :
                         </div>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
-                            <div class="form-group">
-                                <label class="form-label" style="font-size: 10px; color: #1e293b;">1. فتية / صغيرة (3.5د) :</label>
-                                <input type="number" id="formTreesSmall" class="form-control" value="50" min="0" oninput="calcFormTotalTrees()">
+                        
+                        <!-- 1. Small -->
+                        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; align-items: center; margin-bottom: 6px; font-size: 11px;">
+                            <div>
+                                <label style="font-weight: 700; color: #1e293b;">1. فتية / صغيرة (حديثة) :</label>
                             </div>
-                            <div class="form-group">
-                                <label class="form-label" style="font-size: 10px; color: #1e293b;">2. متوسطة بالغة (6.5د) :</label>
-                                <input type="number" id="formTreesMedium" class="form-control" value="200" min="0" oninput="calcFormTotalTrees()">
+                            <div>
+                                <input type="number" id="formTreesSmall" class="form-control" value="50" min="0" step="any" placeholder="الأصل" oninput="calcFormTotalTrees()">
                             </div>
-                            <div class="form-group">
-                                <label class="form-label" style="font-size: 10px; color: #1e293b;">3. كبرى معمرة (10د) :</label>
-                                <input type="number" id="formTreesLarge" class="form-control" value="50" min="0" oninput="calcFormTotalTrees()">
+                            <div>
+                                <input type="number" id="formPriceSmall" class="form-control" value="3.500" step="any" min="0" placeholder="د.ت/أصل" oninput="calcFormTotalTrees()">
                             </div>
                         </div>
-                        <div style="font-size: 11px; color: #166534; margin-top: 6px; font-weight: 700; display: flex; justify-content: space-between;">
+
+                        <!-- 2. Medium -->
+                        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; align-items: center; margin-bottom: 6px; font-size: 11px;">
+                            <div>
+                                <label style="font-weight: 700; color: #1e293b;">2. متوسطة بالغة (منتجة) :</label>
+                            </div>
+                            <div>
+                                <input type="number" id="formTreesMedium" class="form-control" value="200" min="0" step="any" placeholder="الأصل" oninput="calcFormTotalTrees()">
+                            </div>
+                            <div>
+                                <input type="number" id="formPriceMedium" class="form-control" value="6.500" step="any" min="0" placeholder="د.ت/أصل" oninput="calcFormTotalTrees()">
+                            </div>
+                        </div>
+
+                        <!-- 3. Large -->
+                        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; align-items: center; font-size: 11px;">
+                            <div>
+                                <label style="font-weight: 700; color: #1e293b;">3. كبرى معمرة (هيكلة) :</label>
+                            </div>
+                            <div>
+                                <input type="number" id="formTreesLarge" class="form-control" value="50" min="0" step="any" placeholder="الأصل" oninput="calcFormTotalTrees()">
+                            </div>
+                            <div>
+                                <input type="number" id="formPriceLarge" class="form-control" value="10.000" step="any" min="0" placeholder="د.ت/أصل" oninput="calcFormTotalTrees()">
+                            </div>
+                        </div>
+
+                        <div style="font-size: 11px; color: #166534; margin-top: 8px; padding-top: 6px; border-top: 1px dashed #86efac; font-weight: 700; display: flex; justify-content: space-between;">
                             <span>المجموع الإجمالي للأشجار: <span id="formMultiTotalTrees">300</span> أصل</span>
+                            <span>المعدل المرجح للشجرة: <span id="formMultiAvgPrice">6.500</span> د.ت</span>
                         </div>
                     </div>
 
                     <div class="form-row-2" style="margin-top: 8px;">
                         <div class="form-group">
                             <label class="form-label" data-i18n="lbl_zabbaras">Équipe de Zabbaras allouée :</label>
-                            <input type="number" id="formZabbaras" class="form-control" value="2" min="1" max="15">
+                            <input type="number" id="formZabbaras" class="form-control" value="2" min="0" step="any">
                         </div>
                         <div class="form-group">
                             <label class="form-label" data-i18n="lbl_pace_zabbare">Rendement / Zabbare (أصل/يوم) :</label>
-                            <input type="number" id="formZabbarPace" class="form-control" value="35" min="5" max="150" step="5">
+                            <input type="number" id="formZabbarPace" class="form-control" value="35" min="0" step="any">
                         </div>
                     </div>
                 </div>
 
                 <div class="form-group" style="margin-top: 10px;">
                     <label class="form-label" data-i18n="form_advance">Acompte versé (DT) :</label>
-                    <input type="number" id="formAdvance" class="form-control" value="0">
+                    <input type="number" id="formAdvance" class="form-control" value="0" min="0" step="any">
                 </div>
 
                 <!-- VISIT DATE & TIME CRENEAU (SMART PROXIMITY) -->
@@ -2093,7 +2227,7 @@
                     </div>
                     <div class="form-group">
                         <label class="form-label" data-i18n="log_qty_today">الكمية المجنية اليوم (كغ) :</label>
-                        <input type="number" id="entryLogQtyKg" class="form-control" value="1500" step="50" min="0" oninput="calcDailyLogLiveMetrics()" style="font-weight: 700; color: #166534;">
+                        <input type="number" id="entryLogQtyKg" class="form-control" value="1500" step="any" min="0" oninput="calcDailyLogLiveMetrics()" style="font-weight: 700; color: #166534;">
                     </div>
                 </div>
 
@@ -2103,8 +2237,8 @@
                             ⚙️ <span data-i18n="log_machines_present">مشغلو الماكينات الحاضرين :</span>
                         </label>
                         <div style="display: flex; gap: 6px;">
-                            <input type="number" id="entryLogMachines" class="form-control" value="4" min="0" oninput="calcDailyLogLiveMetrics()" style="width: 80px;" title="عدد الخدامة">
-                            <input type="number" id="entryLogWageMachine" class="form-control" value="80" step="5" oninput="calcDailyLogLiveMetrics()" placeholder="يومية د.ت" title="يومية مشغل الماكينة">
+                            <input type="number" id="entryLogMachines" class="form-control" value="4" min="0" step="any" oninput="calcDailyLogLiveMetrics()" style="width: 80px;" title="عدد الخدامة">
+                            <input type="number" id="entryLogWageMachine" class="form-control" value="80" step="any" min="0" oninput="calcDailyLogLiveMetrics()" placeholder="يومية د.ت" title="يومية مشغل الماكينة">
                         </div>
                     </div>
                     <div class="form-group">
@@ -2112,8 +2246,8 @@
                             🧺 <span data-i18n="log_ramasseurs_present">عمال اللمّان الحاضرين :</span>
                         </label>
                         <div style="display: flex; gap: 6px;">
-                            <input type="number" id="entryLogRamasseurs" class="form-control" value="2" min="0" oninput="calcDailyLogLiveMetrics()" style="width: 80px;" title="عدد عمال اللمان">
-                            <input type="number" id="entryLogWageRamasseur" class="form-control" value="50" step="5" oninput="calcDailyLogLiveMetrics()" placeholder="يومية د.ت" title="يومية عامل اللمان">
+                            <input type="number" id="entryLogRamasseurs" class="form-control" value="2" min="0" step="any" oninput="calcDailyLogLiveMetrics()" style="width: 80px;" title="عدد عمال اللمان">
+                            <input type="number" id="entryLogWageRamasseur" class="form-control" value="50" step="any" min="0" oninput="calcDailyLogLiveMetrics()" placeholder="يومية د.ت" title="يومية عامل اللمان">
                         </div>
                     </div>
                 </div>
@@ -2122,11 +2256,11 @@
                 <div id="entryLogTailleRow" class="form-row-2" style="margin-top: 8px; display: none;">
                     <div class="form-group">
                         <label class="form-label">✂️ <span data-i18n="log_zabbaras_present">الزبّارة الحاضرين :</span></label>
-                        <input type="number" id="entryLogZabbaras" class="form-control" value="2" min="0" oninput="calcDailyLogLiveMetrics()">
+                        <input type="number" id="entryLogZabbaras" class="form-control" value="2" min="0" step="any" oninput="calcDailyLogLiveMetrics()">
                     </div>
                     <div class="form-group">
                         <label class="form-label">🌳 <span data-i18n="log_trees_pruned">أشجار قُلّمت اليوم :</span></label>
-                        <input type="number" id="entryLogTreesPruned" class="form-control" value="70" min="0" oninput="calcDailyLogLiveMetrics()">
+                        <input type="number" id="entryLogTreesPruned" class="form-control" value="70" min="0" step="any" oninput="calcDailyLogLiveMetrics()">
                     </div>
                 </div>
 
@@ -2135,13 +2269,13 @@
                         <label class="form-label" style="font-size: 11px; color: var(--text-muted);">
                             ⛽ <span data-i18n="log_extra_expenses">مصاريف إضافية (بنزين، كراء، نقل...) :</span>
                         </label>
-                        <input type="number" id="entryLogExtraCost" class="form-control" value="0" step="5" oninput="calcDailyLogLiveMetrics()">
+                        <input type="number" id="entryLogExtraCost" class="form-control" value="0" step="any" min="0" oninput="calcDailyLogLiveMetrics()">
                     </div>
                     <div class="form-group">
                         <label class="form-label" style="font-size: 11px; color: var(--text-muted);">
-                            🏷️ <span data-i18n="log_client_tariff">سعر الكيلوغرام المتفق عليه (د.ت) :</span>
+                            🏷️ <span data-i18n="log_client_tariff" id="lblLogClientPrice">سعر الكيلوغرام المتفق عليه (د.ت) :</span>
                         </label>
-                        <input type="number" id="entryLogClientPrice" class="form-control" value="0.400" step="0.020" oninput="calcDailyLogLiveMetrics()">
+                        <input type="number" id="entryLogClientPrice" class="form-control" value="0.400" step="any" min="0" oninput="calcDailyLogLiveMetrics()">
                     </div>
                 </div>
 
@@ -2312,7 +2446,9 @@
                 lbl_zabbaras: "Équipe de Zabbaras (الزبارة) :",
                 lbl_pace_zabbare: "Rendement / Zabbare (أصل/يوم) :",
                 lbl_price_tree: "Prix facturé client :",
+                lbl_price_tree_full: "Tarif Client Taille (DT/arbre) :",
                 lbl_salary_tree: "Salaire Zabbare/pied :",
+                lbl_salary_tree_full: "Salaire Zabbare (DT/arbre) :",
                 res_duration: "Durée estimée du chantier :",
                 res_yield: "Rendement journalier équipe :",
                 res_ca: "Chiffre d'Affaires Brut :",
@@ -2424,7 +2560,25 @@
                 th_log_verdict: "Évaluation",
                 th_log_del: "Suppr.",
                 toast_log_saved: "Journée de travail enregistrée avec succès.",
-                toast_log_deleted: "Entrée de pointage supprimée."
+                toast_log_deleted: "Entrée de pointage supprimée.",
+                opt_all_modes: "Tous les Modes (كافة الأنماط)",
+                opt_mode_direct: "🚜 Flotte ZinToop (أسطولنا)",
+                opt_mode_soustraitance: "🤝 Sous-traitance (مناولة)",
+                lbl_execution_mode: "⚙️ Mode d'Exécution du Chantier :",
+                mode_direct: "🚜 Flotte ZinToop Directe",
+                mode_soustraitance: "🤝 Sous-traitance Externe",
+                subcontract_title: "Détails du Sous-traitant & Commission ZinToop",
+                subcontractor_name: "Nom du sous-traitant / chef d'équipe :",
+                subcontractor_phone: "Téléphone sous-traitant :",
+                comm_type: "Type de Commission ZinToop :",
+                comm_per_kg_label: "⚖️ Marge au Kilo (ex: 50 mill./Kg)",
+                comm_fixed_label: "💵 Commission Forfaitaire (ex: 500 DT)",
+                comm_per_kg_input: "Marge au Kilo ZinToop (DT/Kg) :",
+                comm_per_kg_hint: "Ex: 0.050 DT = 50 millimes de marge nette par Kg.",
+                comm_fixed_input: "Commission Forfaitaire ZinToop (DT) :",
+                comm_fixed_hint: "Montant fixe de courtage/commission convenu avec l'équipe.",
+                comm_profit_preview: "Bénéfice Net ZinToop Estimé :",
+                subcontract_operational_note: "💡 Note opérationnelle : Les machines et ouvriers du sous-traitant sont indépendants de la flotte ZinToop. Les 15 vibreurs de notre flotte restent 100% libres dans le planning."
             },
             ar: {
                 top_subtitle: "منصة الزين لإدارة حجوزات الجني والتقليم • اللوجستيك والتوجيه الذكي بالأرصاد الجوية",
@@ -2477,7 +2631,9 @@
                 lbl_zabbaras: "عدد الزبّارة (العمال المختصين) :",
                 lbl_pace_zabbare: "مردود الزبار (أصل / يوم / عامل) :",
                 lbl_price_tree: "سعر الشجرة للفلاح (د.ت) :",
+                lbl_price_tree_full: "سعر تقليم الشجرة للفلاح (د.ت/أصل) :",
                 lbl_salary_tree: "أجر الزبّار للشجرة (د.ت) :",
+                lbl_salary_tree_full: "أجر الزبار للشجرة (د.ت/أصل) :",
                 res_duration: "المدة التقديرية للمشروع :",
                 res_yield: "المردود اليومي للفريق :",
                 res_ca: "المدخول الخام المتوقع :",
@@ -2589,12 +2745,65 @@
                 th_log_verdict: "التقييم",
                 th_log_del: "حذف",
                 toast_log_saved: "تم تسجيل يوم العمل واحتساب المردودية بنجاح.",
-                toast_log_deleted: "تم حذف سطر المتابعة اليومية."
+                toast_log_deleted: "تم حذف سطر المتابعة اليومية.",
+                opt_all_modes: "كافة أنماط الإنجاز (الكل)",
+                opt_mode_direct: "🚜 أسطول ZinToop (أسطولنا المباشر)",
+                opt_mode_soustraitance: "🤝 مناولة ومقاول فرعي (Sous-traitance)",
+                lbl_execution_mode: "⚙️ نمط إنجاز الورشة (Mode d'Exécution) :",
+                mode_direct: "🚜 أسطول ZinToop المباشر",
+                mode_soustraitance: "🤝 مناولة خارجية (Sous-traitance)",
+                subcontract_title: "بيانات المقاول الفرعي وصيغة العمولة (Courtage & Sous-traitance)",
+                subcontractor_name: "اسم المقاول الفرعي / صاحب الفريق :",
+                subcontractor_phone: "هاتف المقاول الفرعي :",
+                comm_type: "صيغة العمولة لـ ZinToop (Type de Commission) :",
+                comm_per_kg_label: "⚖️ فارق بالـ كغ (50 مليم/كغ مثلاً)",
+                comm_fixed_label: "💵 عمولة قاطعة (500 د.ت مثلاً)",
+                comm_per_kg_input: "فارق الكيلوغرام لـ ZinToop (DT/Kg) :",
+                comm_per_kg_hint: "مثال: 0.050 د.ت = 50 مليم ربح صافي على كل كغ.",
+                comm_fixed_input: "العمولة القاطعة لـ ZinToop (DT) :",
+                comm_fixed_hint: "مبلغ عمولة وساطة ثابت قاطع متفق عليه مع المقاول.",
+                comm_profit_preview: "ربح ZinToop المقدر :",
+                subcontract_operational_note: "💡 توضيح تشغيلي: في نمط المناولة، عتاد وعمال المقاول مستقلون عن أسطول ZinToop، لذلك لا يتم حجز الماكينات الـ 15 في الـ Planning، ولا تتحمل شركتنا أجور العمال، ويُسجل الربح الصافي كعمولة مباشرة لـ ZinToop."
             }
         };
 
         // INITIAL PRE-SEEDED CLIENTS (Default Demo)
         const DEFAULT_CLIENTS = [
+            {
+                id: 'cl-taille-demo',
+                name: 'mohamed salah',
+                phone: '+21698765432',
+                governorate: 'kairouan',
+                delegation: 'sbikha',
+                location: 'القيروان - السبيخة - ضيعة سيدي عمار',
+                service: 'taille',
+                status: 'confirme',
+                qtyKg: 0,
+                treesCount: 350,
+                treesSmall: 50,
+                treesMedium: 200,
+                treesLarge: 100,
+                machines: 0,
+                harvestPace: 500,
+                pricePerKg: 0.400,
+                wageMachine: 80,
+                wageRamasseur: 50,
+                tailleType: 'fructification',
+                calibre: 'moyen',
+                pricePerTree: 6.500,
+                salaryPerTree: 4.000,
+                priceSmall: 3.500,
+                priceMedium: 6.500,
+                priceLarge: 10.000,
+                zabbaras: 2,
+                pace: 35,
+                advance: 300,
+                visitDate: '2026-10-22',
+                visitTime: 'matin',
+                startDate: '2026-11-05',
+                endDate: '2026-11-15',
+                dailyLogs: []
+            },
             {
                 id: 'cl-houssem-msallem',
                 name: 'houssem msallem',
@@ -2741,8 +2950,14 @@
                 governorate: 'ben_arous',
                 delegation: 'mornag',
                 location: 'بن عروس - مرناق - 10 klm a jbal rsas',
+                executionMode: 'soustraitance',
+                subcontractorName: 'مقاولة الأخوين (مرناق)',
+                subcontractorPhone: '98450123',
+                commissionType: 'per_kg',
+                commissionPerKg: 0.050,
+                commissionFixed: 500,
                 service: 'recolte',
-                status: 'lead',
+                status: 'confirme',
                 qtyKg: 10000,
                 treesCount: 1500,
                 treesSmall: 0,
@@ -3563,7 +3778,17 @@
                 return;
             }
 
-            const clients = getClients().filter(c => c.startDate && c.endDate && String(c.id) !== String(editId) && c.status !== 'termine');
+            const execMode = document.querySelector('input[name="formExecutionMode"]:checked')?.value || 'direct';
+            if (execMode === 'soustraitance') {
+                hintEl.style.display = 'block';
+                hintEl.style.background = '#fffbeb';
+                hintEl.style.border = '1.5px solid #f59e0b';
+                hintEl.style.color = '#92400e';
+                hintEl.innerHTML = `🤝 <strong>ورشة مناولة خارجية:</strong> هذه الورشة تعتمد على عتاد وفريق المقاول الخاص ولا تستهلك أي ماكينة من أسطول ZinToop الـ 15 (الأسطول متفرغ للورشات المباشرة).`;
+                return;
+            }
+
+            const clients = getClients().filter(c => c.startDate && c.endDate && String(c.id) !== String(editId) && c.status !== 'termine' && c.executionMode !== 'soustraitance');
             let overlapping = [];
             let totalMach = machines;
 
@@ -3594,7 +3819,7 @@
         }
 
         function suggestNextFreeSlot() {
-            const clients = getClients().filter(c => c.endDate && c.status !== 'termine');
+            const clients = getClients().filter(c => c.endDate && c.status !== 'termine' && c.executionMode !== 'soustraitance');
             let maxDate = new Date();
             clients.forEach(c => {
                 const d = new Date(c.endDate);
@@ -3626,9 +3851,10 @@
 
             const isAr = (currentLang === 'ar');
 
-            // Find next 100% free date for the entire 15 machines
+            // Find next 100% free date for the entire 15 machines (ignoring sous-traitance)
             let latestEndDate = new Date();
             scheduled.forEach(c => {
+                if (c.executionMode === 'soustraitance') return;
                 const d = new Date(c.endDate);
                 if (!isNaN(d.getTime()) && d > latestEndDate) latestEndDate = d;
             });
@@ -3717,6 +3943,7 @@
                 const c = scheduled[i];
                 const gov = getGovDisplayName(c.governorate);
                 const del = getDelDisplayName(c.governorate, c.delegation);
+                const isSub = (c.executionMode === 'soustraitance');
                 const mach = c.machines || 2;
                 const qty = c.qtyKg || 0;
                 const pace = c.harvestPace || 500;
@@ -3724,10 +3951,10 @@
                 const statusBadge = getStatusBadgeHtml(c.status);
 
                 html += `
-                    <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <div style="background: ${isSub ? 'rgba(245, 158, 11, 0.08)' : 'rgba(255,255,255,0.06)'}; border: 1px solid ${isSub ? 'rgba(245, 158, 11, 0.35)' : 'rgba(255,255,255,0.12)'}; border-radius: 10px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                         <div style="display: flex; align-items: center; gap: 12px; min-width: 240px;">
-                            <div style="background: rgba(245, 158, 11, 0.15); border: 1.5px solid #f59e0b; color: #fbbf24; border-radius: 8px; width: 44px; height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 14px;">
-                                <span>${i + 1}</span>
+                            <div style="background: ${isSub ? 'rgba(217, 119, 6, 0.25)' : 'rgba(245, 158, 11, 0.15)'}; border: 1.5px solid ${isSub ? '#d97706' : '#f59e0b'}; color: ${isSub ? '#fde68a' : '#fbbf24'}; border-radius: 8px; width: 44px; height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 14px;">
+                                <span>${isSub ? '🤝' : (i + 1)}</span>
                             </div>
                             <div>
                                 <div style="display: flex; align-items: center; gap: 8px;">
@@ -3735,7 +3962,14 @@
                                     ${statusBadge}
                                 </div>
                                 <div style="font-size: 11.5px; color: #94a3b8; margin-top: 2px;">
-                                    📍 ${del} (${gov}) • <span style="color: #fbbf24; font-weight: 700;">${mach} / 15 ${isAr ? 'ماكينات' : 'machines'}</span>
+                                    📍 ${del} (${gov}) • 
+                                    ${isSub ? `
+                                        <span style="color: #fde68a; font-weight: 700; background: rgba(217,119,6,0.3); border: 1px solid #d97706; padding: 1px 6px; border-radius: 4px;">
+                                            🤝 ${isAr ? `مناولة (${c.subcontractorName || 'مقاول فرعي'}) • 0 / 15 من أسطول ZinToop (عتاد خاص)` : `Sous-traitance (${c.subcontractorName || 'Externe'})`}
+                                        </span>
+                                    ` : `
+                                        <span style="color: #fbbf24; font-weight: 700;">${mach} / 15 ${isAr ? 'ماكينات ZinToop' : 'machines ZinToop'}</span>
+                                    `}
                                 </div>
                             </div>
                         </div>
@@ -3784,21 +4018,30 @@
                             `;
                         } else {
                             // Overlapping
-                            const combined = (parseInt(c.machines) || 0) + (parseInt(nextC.machines) || 0);
-                            if (combined <= TOTAL_FLEET_MACHINES) {
+                            if (c.executionMode === 'soustraitance' || nextC.executionMode === 'soustraitance') {
                                 html += `
-                                    <div style="margin: -2px 0 -2px 56px; display: inline-flex; align-items: center; gap: 8px; background: rgba(59, 130, 246, 0.15); border: 1px dashed #3b82f6; border-radius: 6px; padding: 4px 10px; font-size: 11px; color: #93c5fd; font-weight: 700;">
-                                        <span>🔗</span>
-                                        <span>${isAr ? `تزامن ومزامنة ممتازة: الفريقان يشتغلان بالتوازي (${combined} / 15 ماكينة محجوزة) دون أي تعارض في العتاد.` : `Travail en parallèle synchronisé (${combined}/15 machines).`}</span>
+                                    <div style="margin: -2px 0 -2px 56px; display: inline-flex; align-items: center; gap: 8px; background: rgba(217, 119, 6, 0.15); border: 1px dashed #d97706; border-radius: 6px; padding: 4px 10px; font-size: 11px; color: #fde68a; font-weight: 700;">
+                                        <span>🤝</span>
+                                        <span>${isAr ? 'تزامن سلس مع ورشة مناولة خارجية: عتاد المقاول الفرعي مستقل تماماً ولا يزاحم أسطول ZinToop.' : 'Travail en parallèle fluide avec sous-traitant (matériel indépendant).'}</span>
                                     </div>
                                 `;
                             } else {
-                                html += `
-                                    <div style="margin: -2px 0 -2px 56px; display: inline-flex; align-items: center; gap: 8px; background: rgba(239, 68, 68, 0.18); border: 1px solid #ef4444; border-radius: 6px; padding: 4px 10px; font-size: 11px; color: #fca5a5; font-weight: 800;">
-                                        <span>⚠️</span>
-                                        <span>${isAr ? `تنبيه تضارب أسطول: مطلوب (${combined} / 15 ماكينة) في نفس الفترة! يلزم إعطاء décalage وتأخير موعد ضيعة ${nextC.name}.` : `Attention surcharge flotte : ${combined}/15 machines requises simultanément.`}</span>
-                                    </div>
-                                `;
+                                const combined = (parseInt(c.machines) || 0) + (parseInt(nextC.machines) || 0);
+                                if (combined <= TOTAL_FLEET_MACHINES) {
+                                    html += `
+                                        <div style="margin: -2px 0 -2px 56px; display: inline-flex; align-items: center; gap: 8px; background: rgba(59, 130, 246, 0.15); border: 1px dashed #3b82f6; border-radius: 6px; padding: 4px 10px; font-size: 11px; color: #93c5fd; font-weight: 700;">
+                                            <span>🔗</span>
+                                            <span>${isAr ? `تزامن ومزامنة ممتازة: الفريقان يشتغلان بالتوازي (${combined} / 15 ماكينة محجوزة) دون أي تعارض في العتاد.` : `Travail en parallèle synchronisé (${combined}/15 machines).`}</span>
+                                        </div>
+                                    `;
+                                } else {
+                                    html += `
+                                        <div style="margin: -2px 0 -2px 56px; display: inline-flex; align-items: center; gap: 8px; background: rgba(239, 68, 68, 0.18); border: 1px solid #ef4444; border-radius: 6px; padding: 4px 10px; font-size: 11px; color: #fca5a5; font-weight: 800;">
+                                            <span>⚠️</span>
+                                            <span>${isAr ? `تنبيه تضارب أسطول: مطلوب (${combined} / 15 ماكينة) في نفس الفترة! يلزم إعطاء décalage وتأخير موعد ضيعة ${nextC.name}.` : `Attention surcharge flotte : ${combined}/15 machines requises simultanément.`}</span>
+                                        </div>
+                                    `;
+                                }
                             }
                         }
                     }
@@ -4037,8 +4280,22 @@
                         priceEl.value = '10.000';
                         workerEl.value = '6.500';
                         if (paceEl) paceEl.value = '20';
+                    } else if (cal === 'custom') {
+                        priceEl.focus();
                     }
                 }
+            }
+            runLiveSimulation();
+        }
+
+        function onCalcPricePerTreeInput() {
+            const calEl = document.getElementById('calcCalibre');
+            if (calEl && calEl.value !== 'mixte') {
+                const p = parseFloat(document.getElementById('calcPricePerTree')?.value) || 0;
+                if (p === 3.5) calEl.value = 'petit';
+                else if (p === 6.5) calEl.value = 'moyen';
+                else if (p === 10.0) calEl.value = 'grand';
+                else calEl.value = 'custom';
             }
             runLiveSimulation();
         }
@@ -4046,6 +4303,10 @@
         function onFormCalibreChange(val) {
             const multi = document.getElementById('formMultiTreesRow');
             const single = document.getElementById('formSingleTreesRow');
+            const priceEl = document.getElementById('formPricePerTree');
+            const salaryEl = document.getElementById('formSalaryPerTree');
+            const paceEl = document.getElementById('formZabbarPace');
+
             if (val === 'mixte') {
                 if (multi) multi.style.display = 'block';
                 if (single) single.style.display = 'none';
@@ -4053,6 +4314,34 @@
             } else {
                 if (multi) multi.style.display = 'none';
                 if (single) single.style.display = 'block';
+                if (priceEl && salaryEl) {
+                    if (val === 'petit') {
+                        priceEl.value = '3.500';
+                        salaryEl.value = '2.200';
+                        if (paceEl) paceEl.value = '50';
+                    } else if (val === 'moyen') {
+                        priceEl.value = '6.500';
+                        salaryEl.value = '4.000';
+                        if (paceEl) paceEl.value = '35';
+                    } else if (val === 'grand') {
+                        priceEl.value = '10.000';
+                        salaryEl.value = '6.500';
+                        if (paceEl) paceEl.value = '20';
+                    } else if (val === 'custom') {
+                        priceEl.focus();
+                    }
+                }
+            }
+        }
+
+        function onFormPricePerTreeInput() {
+            const calEl = document.getElementById('formCalibre');
+            if (calEl && calEl.value !== 'mixte') {
+                const p = parseFloat(document.getElementById('formPricePerTree')?.value) || 0;
+                if (p === 3.5) calEl.value = 'petit';
+                else if (p === 6.5) calEl.value = 'moyen';
+                else if (p === 10.0) calEl.value = 'grand';
+                else calEl.value = 'custom';
             }
         }
 
@@ -4060,11 +4349,19 @@
             const s = parseInt(document.getElementById('formTreesSmall')?.value) || 0;
             const m = parseInt(document.getElementById('formTreesMedium')?.value) || 0;
             const l = parseInt(document.getElementById('formTreesLarge')?.value) || 0;
+            const pS = parseFloat(document.getElementById('formPriceSmall')?.value) || 3.5;
+            const pM = parseFloat(document.getElementById('formPriceMedium')?.value) || 6.5;
+            const pL = parseFloat(document.getElementById('formPriceLarge')?.value) || 10.0;
             const tot = s + m + l;
+            const ca = (s * pS) + (m * pM) + (l * pL);
+            const avgP = tot > 0 ? (ca / tot).toFixed(3) : '0.000';
+
             const totEl = document.getElementById('formTreesCount');
             const dispEl = document.getElementById('formMultiTotalTrees');
+            const avgEl = document.getElementById('formMultiAvgPrice');
             if (totEl) totEl.value = tot;
             if (dispEl) dispEl.innerText = tot;
+            if (avgEl) avgEl.innerText = avgP;
         }
 
         function onTailleTypeChange() {
@@ -4113,6 +4410,112 @@
                 } else {
                     badge.style.display = 'none';
                 }
+            }
+        }
+
+        function onExecutionModeChange(mode) {
+            const isSub = (mode === 'soustraitance');
+            const subBox = document.getElementById('soustraitanceDetailsBox');
+            const lblDirect = document.getElementById('labelModeDirect');
+            const lblSub = document.getElementById('labelModeSousTraitance');
+            const badgeHint = document.getElementById('badgeExecutionModeHint');
+            const isAr = (currentLang === 'ar');
+
+            if (subBox) subBox.style.display = isSub ? 'block' : 'none';
+
+            if (isSub) {
+                if (lblDirect) {
+                    lblDirect.style.borderColor = '#cbd5e1';
+                    lblDirect.style.color = '#475569';
+                    lblDirect.style.fontWeight = '600';
+                    lblDirect.style.background = '#fff';
+                }
+                if (lblSub) {
+                    lblSub.style.borderColor = '#d97706';
+                    lblSub.style.color = '#92400e';
+                    lblSub.style.fontWeight = '800';
+                    lblSub.style.background = '#fffbeb';
+                }
+                if (badgeHint) {
+                    badgeHint.innerText = isAr ? '🤝 مناولة خارجية ومقاول فرعي' : '🤝 Sous-traitance externe';
+                    badgeHint.style.background = '#fef3c7';
+                    badgeHint.style.color = '#92400e';
+                    badgeHint.style.borderColor = '#f59e0b';
+                }
+            } else {
+                if (lblDirect) {
+                    lblDirect.style.borderColor = '#059669';
+                    lblDirect.style.color = '#065f46';
+                    lblDirect.style.fontWeight = '800';
+                    lblDirect.style.background = '#fff';
+                }
+                if (lblSub) {
+                    lblSub.style.borderColor = '#cbd5e1';
+                    lblSub.style.color = '#475569';
+                    lblSub.style.fontWeight = '600';
+                    lblSub.style.background = '#fff';
+                }
+                if (badgeHint) {
+                    badgeHint.innerText = isAr ? '🚜 أسطول ZinToop المباشر' : '🚜 Flotte ZinToop Directe';
+                    badgeHint.style.background = '#ecfdf5';
+                    badgeHint.style.color = '#047857';
+                    badgeHint.style.borderColor = '#86efac';
+                }
+            }
+            updateCommissionPreview();
+            checkFleetConflictLive();
+        }
+
+        function onCommissionTypeChange(type) {
+            const isFixed = (type === 'fixed');
+            const grpKg = document.getElementById('groupCommissionPerKg');
+            const grpFix = document.getElementById('groupCommissionFixed');
+            const lblKg = document.getElementById('labelCommPerKg');
+            const lblFix = document.getElementById('labelCommFixed');
+
+            if (grpKg) grpKg.style.display = isFixed ? 'none' : 'block';
+            if (grpFix) grpFix.style.display = isFixed ? 'block' : 'none';
+
+            if (lblKg && lblFix) {
+                if (isFixed) {
+                    lblFix.style.borderColor = '#d97706';
+                    lblFix.style.color = '#92400e';
+                    lblFix.style.fontWeight = '800';
+                    lblKg.style.borderColor = '#cbd5e1';
+                    lblKg.style.color = '#64748b';
+                    lblKg.style.fontWeight = '600';
+                } else {
+                    lblKg.style.borderColor = '#d97706';
+                    lblKg.style.color = '#92400e';
+                    lblKg.style.fontWeight = '800';
+                    lblFix.style.borderColor = '#cbd5e1';
+                    lblFix.style.color = '#64748b';
+                    lblFix.style.fontWeight = '600';
+                }
+            }
+            updateCommissionPreview();
+        }
+
+        function updateCommissionPreview() {
+            const mode = document.querySelector('input[name="formExecutionMode"]:checked')?.value || 'direct';
+            if (mode !== 'soustraitance') return;
+
+            const type = document.querySelector('input[name="formCommissionType"]:checked')?.value || 'per_kg';
+            const qty = parseFloat(String(document.getElementById('formQtyKg')?.value || '0').replace(',', '.')) || 0;
+            const commKg = parseFloat(String(document.getElementById('formCommissionPerKg')?.value || '0.050').replace(',', '.')) || 0.050;
+            const commFix = parseFloat(String(document.getElementById('formCommissionFixed')?.value || '500').replace(',', '.')) || 500;
+            const isAr = (currentLang === 'ar');
+
+            let estProfit = 0;
+            if (type === 'fixed') {
+                estProfit = commFix;
+            } else {
+                estProfit = qty * commKg;
+            }
+
+            const valEl = document.getElementById('commPreviewVal');
+            if (valEl) {
+                valEl.innerText = `${Math.round(estProfit).toLocaleString()} DT ${type === 'per_kg' ? `(${Math.round(commKg * 1000)} ${isAr ? 'مليم/كغ' : 'millimes/Kg'})` : (isAr ? '(عمولة قاطعة)' : '(forfait)')}`;
             }
         }
 
@@ -4259,6 +4662,7 @@
             const clients = getClients();
             let totalCount = clients.length;
             let confirmesCount = 0;
+            let soustraitanceCount = 0;
             let totalKg = 0;
             let totalTrees = 0;
             let totalRevenue = 0;
@@ -4267,11 +4671,13 @@
             let totalWorkers = 0;
 
             clients.forEach(c => {
+                const isSub = (c.executionMode === 'soustraitance');
+                if (isSub) soustraitanceCount++;
+
                 const machines = parseInt(c.machines) || 0;
                 const ramasseurs = (c.ramasseurs !== undefined && c.ramasseurs !== '') ? parseInt(c.ramasseurs) : Math.ceil(machines / 2);
                 const qty = parseFloat(c.qtyKg) || 0;
                 const trees = parseFloat(c.treesCount) || 0;
-
                 const zabbaras = parseInt(c.zabbaras) || 0;
 
                 totalKg += qty;
@@ -4279,44 +4685,72 @@
 
                 if (c.status === 'confirme' || c.status === 'encours') {
                     confirmesCount++;
-                    totalMachines += machines;
-                    totalWorkers += (machines + ramasseurs + zabbaras);
-                }
-
-                let days = 0;
-                let rev = 0;
-                let sal = 0;
-
-                if (c.service === 'recolte' || c.service === 'mixte') {
-                    const harvestPace = parseFloat(c.harvestPace) || 500;
-                    const pricePerKg = parseFloat(c.pricePerKg) || 0.400;
-                    const wageM = parseFloat(c.wageMachine) || 80;
-                    const wageR = parseFloat(c.wageRamasseur) || 50;
-
-                    const daysRecolte = (machines * harvestPace > 0) ? (qty / (machines * harvestPace)) : 0;
-                    rev += qty * pricePerKg;
-                    sal += ((machines * wageM) + (ramasseurs * wageR)) * daysRecolte;
-                    days = daysRecolte;
-                }
-
-                if (c.service === 'taille' || c.service === 'mixte') {
-                    const z = zabbaras > 0 ? zabbaras : 2;
-                    const pace = parseInt(c.pace) || 35;
-                    const daysTaille = (z * pace > 0) ? (trees / (z * pace)) : 0;
-                    days = (c.service === 'mixte') ? Math.max(days, daysTaille) : daysTaille;
-                    if (c.calibre === 'mixte') {
-                        rev += ((c.treesSmall || 0) * 3.5) + ((c.treesMedium || 0) * 6.5) + ((c.treesLarge || 0) * 10.0);
-                        sal += ((c.treesSmall || 0) * 2.2) + ((c.treesMedium || 0) * 4.0) + ((c.treesLarge || 0) * 6.5);
-                    } else {
-                        const p = (c.calibre === 'petit') ? 3.5 : (c.calibre === 'grand') ? 10.0 : 6.5;
-                        const w = (c.calibre === 'petit') ? 2.2 : (c.calibre === 'grand') ? 6.5 : 4.0;
-                        rev += trees * p;
-                        sal += trees * w;
+                    if (!isSub) {
+                        totalMachines += machines;
+                        totalWorkers += (machines + ramasseurs + zabbaras);
                     }
                 }
 
-                totalRevenue += rev;
-                totalSalaries += sal;
+                if (isSub) {
+                    const cType = c.commissionType || 'per_kg';
+                    let prof = 0;
+                    const pricePerKg = parseFloat(c.pricePerKg) || 0.400;
+                    if (cType === 'fixed') {
+                        prof = parseFloat(c.commissionFixed) || 500;
+                        const clientTot = (qty > 0 && pricePerKg > 0) ? (qty * pricePerKg) : prof;
+                        totalRevenue += clientTot;
+                        totalSalaries += (clientTot > prof) ? (clientTot - prof) : 0;
+                    } else {
+                        const mKg = parseFloat(c.commissionPerKg) || 0.050;
+                        prof = qty * mKg;
+                        const clientTot = (qty > 0 && pricePerKg > 0) ? (qty * pricePerKg) : prof;
+                        totalRevenue += clientTot;
+                        totalSalaries += (clientTot > prof) ? (clientTot - prof) : 0;
+                    }
+                } else {
+                    let days = 0;
+                    let rev = 0;
+                    let sal = 0;
+
+                    if (c.service === 'recolte' || c.service === 'mixte') {
+                        const harvestPace = parseFloat(c.harvestPace) || 500;
+                        const pricePerKg = parseFloat(c.pricePerKg) || 0.400;
+                        const wageM = parseFloat(c.wageMachine) || 80;
+                        const wageR = parseFloat(c.wageRamasseur) || 50;
+
+                        const daysRecolte = (machines * harvestPace > 0) ? (qty / (machines * harvestPace)) : 0;
+                        rev += qty * pricePerKg;
+                        sal += ((machines * wageM) + (ramasseurs * wageR)) * daysRecolte;
+                        days = daysRecolte;
+                    }
+
+                    if (c.service === 'taille' || c.service === 'mixte') {
+                        const z = zabbaras > 0 ? zabbaras : 2;
+                        const pace = parseInt(c.pace) || 35;
+                        const daysTaille = (z * pace > 0) ? (trees / (z * pace)) : 0;
+                        days = (c.service === 'mixte') ? Math.max(days, daysTaille) : daysTaille;
+                        if (c.calibre === 'mixte') {
+                            const pS = (c.priceSmall !== undefined) ? parseFloat(c.priceSmall) : 3.5;
+                            const pM = (c.priceMedium !== undefined) ? parseFloat(c.priceMedium) : 6.5;
+                            const pL = (c.priceLarge !== undefined) ? parseFloat(c.priceLarge) : 10.0;
+                            const wS = 2.2;
+                            const wM = 4.0;
+                            const wL = 6.5;
+                            rev += ((c.treesSmall || 0) * pS) + ((c.treesMedium || 0) * pM) + ((c.treesLarge || 0) * pL);
+                            sal += ((c.treesSmall || 0) * wS) + ((c.treesMedium || 0) * wM) + ((c.treesLarge || 0) * wL);
+                        } else {
+                            const defaultP = (c.calibre === 'petit') ? 3.5 : (c.calibre === 'grand') ? 10.0 : 6.5;
+                            const defaultW = (c.calibre === 'petit') ? 2.2 : (c.calibre === 'grand') ? 6.5 : 4.0;
+                            const p = (c.pricePerTree !== undefined) ? parseFloat(c.pricePerTree) : defaultP;
+                            const w = (c.salaryPerTree !== undefined) ? parseFloat(c.salaryPerTree) : defaultW;
+                            rev += trees * p;
+                            sal += trees * w;
+                        }
+                    }
+
+                    totalRevenue += rev;
+                    totalSalaries += sal;
+                }
             });
 
             const netProfit = totalRevenue - totalSalaries;
@@ -4325,7 +4759,13 @@
             if (elTotal) elTotal.innerText = totalCount;
 
             const elConf = document.getElementById('kpiConfirmes') || document.getElementById('kpiConfirmesSub');
-            if (elConf) elConf.innerText = confirmesCount;
+            if (elConf) {
+                if (soustraitanceCount > 0) {
+                    elConf.innerHTML = `${confirmesCount} <span style="font-size: 10px; color: #d97706; font-weight: 800;">(منها ${soustraitanceCount} مناولة)</span>`;
+                } else {
+                    elConf.innerText = confirmesCount;
+                }
+            }
 
             const elKg = document.getElementById('kpiTotalKg');
             if (elKg) elKg.innerText = `${(totalKg / 1000).toFixed(1)} T`;
@@ -4350,6 +4790,7 @@
             const statusFilter = document.getElementById('filterStatus').value;
             const govFilter = document.getElementById('filterGovernorate').value;
             const delFilter = document.getElementById('filterDelegation').value;
+            const modeFilter = document.getElementById('filterMode')?.value || 'all';
             const search = document.getElementById('searchClientInput').value.toLowerCase().trim();
             const dict = I18N[currentLang];
 
@@ -4380,6 +4821,7 @@
             clients.forEach(client => {
                 const clientGov = client.governorate || findGovAndDel(client.delegation).govKey;
                 const clientDel = client.delegation;
+                const clientMode = client.executionMode || 'direct';
 
                 if (typeof selectedTourFilter !== 'undefined' && selectedTourFilter) {
                     if (client.visitDate !== selectedTourFilter.date) return;
@@ -4388,6 +4830,7 @@
                     if (statusFilter !== 'all' && client.status !== statusFilter) return;
                     if (govFilter !== 'all' && clientGov !== govFilter) return;
                     if (delFilter !== 'all' && clientDel !== delFilter && findGovAndDel(clientDel).delKey !== delFilter) return;
+                    if (modeFilter !== 'all' && clientMode !== modeFilter) return;
                 }
 
                 if (search) {
@@ -4396,9 +4839,10 @@
                     const matchName = (client.name || '').toLowerCase().includes(search);
                     const matchPhone = (client.phone || '').toLowerCase().includes(search);
                     const matchLoc = (client.location || '').toLowerCase().includes(search);
+                    const matchSubName = (client.subcontractorName || '').toLowerCase().includes(search);
                     const matchGov = govName.includes(search);
                     const matchDel = delName.includes(search);
-                    if (!matchName && !matchPhone && !matchLoc && !matchGov && !matchDel) return;
+                    if (!matchName && !matchPhone && !matchLoc && !matchSubName && !matchGov && !matchDel) return;
                 }
 
                 count++;
@@ -4421,28 +4865,67 @@
                 const wageM = parseFloat(client.wageMachine) || 80;
                 const wageR = parseFloat(client.wageRamasseur) || 50;
 
-                if (client.service === 'recolte' || client.service === 'mixte') {
-                    const daysRecolte = (machines * harvestPace > 0 && qty > 0) ? (qty / (machines * harvestPace)) : 0;
-                    revenue += qty * pricePerKg;
-                    salaries += ((machines * wageM) + (ramasseurs * wageR)) * daysRecolte;
-                    days = daysRecolte;
-                }
+                const isSousTraitance = (client.executionMode === 'soustraitance');
 
-                if (client.service === 'taille' || client.service === 'mixte') {
-                    const daysTaille = (zabbaras * pace > 0 && trees > 0) ? (trees / (zabbaras * pace)) : 0;
-                    days = (client.service === 'mixte') ? Math.max(days, daysTaille) : daysTaille;
-                    if (client.calibre === 'mixte') {
-                        revenue += ((client.treesSmall || 0) * 3.5) + ((client.treesMedium || 0) * 6.5) + ((client.treesLarge || 0) * 10.0);
-                        salaries += ((client.treesSmall || 0) * 2.2) + ((client.treesMedium || 0) * 4.0) + ((client.treesLarge || 0) * 6.5);
+                if (isSousTraitance) {
+                    const commType = client.commissionType || 'per_kg';
+                    if (commType === 'fixed') {
+                        salaries = 0;
+                        revenue = (qty > 0 && pricePerKg > 0) ? (qty * pricePerKg) : (parseFloat(client.commissionFixed) || 500);
+                        days = (machines * harvestPace > 0 && qty > 0) ? (qty / (machines * harvestPace)) : 1;
                     } else {
-                        const p = (client.calibre === 'petit') ? 3.5 : (client.calibre === 'grand') ? 10.0 : 6.5;
-                        const w = (client.calibre === 'petit') ? 2.2 : (client.calibre === 'grand') ? 6.5 : 4.0;
-                        revenue += trees * p;
-                        salaries += trees * w;
+                        salaries = 0;
+                        revenue = (qty > 0 && pricePerKg > 0) ? (qty * pricePerKg) : ((qty || 0) * (parseFloat(client.commissionPerKg) || 0.050));
+                        days = (machines * harvestPace > 0 && qty > 0) ? (qty / (machines * harvestPace)) : 1;
+                    }
+                } else {
+                    if (client.service === 'recolte' || client.service === 'mixte') {
+                        const daysRecolte = (machines * harvestPace > 0 && qty > 0) ? (qty / (machines * harvestPace)) : 0;
+                        revenue += qty * pricePerKg;
+                        salaries += ((machines * wageM) + (ramasseurs * wageR)) * daysRecolte;
+                        days = daysRecolte;
+                    }
+
+                    if (client.service === 'taille' || client.service === 'mixte') {
+                        const daysTaille = (zabbaras * pace > 0 && trees > 0) ? (trees / (zabbaras * pace)) : 0;
+                        days = (client.service === 'mixte') ? Math.max(days, daysTaille) : daysTaille;
+                        if (client.calibre === 'mixte') {
+                            const pS = (client.priceSmall !== undefined) ? parseFloat(client.priceSmall) : 3.5;
+                            const pM = (client.priceMedium !== undefined) ? parseFloat(client.priceMedium) : 6.5;
+                            const pL = (client.priceLarge !== undefined) ? parseFloat(client.priceLarge) : 10.0;
+                            const wS = 2.2;
+                            const wM = 4.0;
+                            const wL = 6.5;
+                            revenue += ((client.treesSmall || 0) * pS) + ((client.treesMedium || 0) * pM) + ((client.treesLarge || 0) * pL);
+                            salaries += ((client.treesSmall || 0) * wS) + ((client.treesMedium || 0) * wM) + ((client.treesLarge || 0) * wL);
+                        } else {
+                            const defaultP = (client.calibre === 'petit') ? 3.5 : (client.calibre === 'grand') ? 10.0 : 6.5;
+                            const defaultW = (client.calibre === 'petit') ? 2.2 : (client.calibre === 'grand') ? 6.5 : 4.0;
+                            const p = (client.pricePerTree !== undefined) ? parseFloat(client.pricePerTree) : defaultP;
+                            const w = (client.salaryPerTree !== undefined) ? parseFloat(client.salaryPerTree) : defaultW;
+                            revenue += trees * p;
+                            salaries += trees * w;
+                        }
                     }
                 }
 
-                const profit = revenue - salaries;
+                const effPriceTree = (client.pricePerTree !== undefined) ? parseFloat(client.pricePerTree) : (client.calibre === 'petit' ? 3.5 : (client.calibre === 'grand' ? 10.0 : 6.5));
+                const cPriceSmall = (client.calibre === 'mixte') ? (client.priceSmall || 3.500) : effPriceTree;
+                const cPriceMedium = (client.calibre === 'mixte') ? (client.priceMedium || 6.500) : effPriceTree;
+                const cPriceLarge = (client.calibre === 'mixte') ? (client.priceLarge || 10.000) : effPriceTree;
+
+                let profit = 0;
+                if (isSousTraitance) {
+                    if (client.commissionType === 'fixed') {
+                        profit = parseFloat(client.commissionFixed) || 500;
+                    } else {
+                        const mKg = parseFloat(client.commissionPerKg) || 0.050;
+                        profit = qty * mKg;
+                    }
+                } else {
+                    profit = revenue - salaries;
+                }
+
                 const isNegProfit = profit < 0;
                 const profitColor = isNegProfit ? '#dc2626' : 'var(--success)';
                 const profitText = `${profit >= 0 ? '+' : ''}${Math.round(profit).toLocaleString()} DT`;
@@ -4488,6 +4971,17 @@
                         <strong style="color: #0f172a; font-size: 13px;">${client.name}</strong><br>
                         <span style="font-size: 11px; color: var(--text-muted); font-family: var(--font-latin);">${client.phone}</span><br>
                         <span style="font-size: 11px; color: #475569;">📍 ${govDisplayName} • ${delDisplayName} • ${client.location}</span>
+                        ${ isSousTraitance ? `
+                            <div style="margin-top: 5px; display: inline-flex; align-items: center; gap: 5px; background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 999px; padding: 2px 8px; font-size: 10.5px; font-weight: 800; color: #92400e;">
+                                <span>🤝 ${(currentLang === 'ar') ? 'مناولة خارجية' : 'Sous-traitance'}</span>
+                                ${client.subcontractorName ? `<span>• ${client.subcontractorName}</span>` : ''}
+                                ${client.subcontractorPhone ? `<a href="tel:${client.subcontractorPhone}" style="color: #b45309; text-decoration: none; font-family: var(--font-latin); margin-inline-start: 3px;">📞 ${client.subcontractorPhone}</a>` : ''}
+                            </div>
+                        ` : `
+                            <div style="margin-top: 4px; display: inline-flex; align-items: center; gap: 4px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 999px; padding: 1.5px 7px; font-size: 10px; font-weight: 700; color: #166534;">
+                                <span>🚜 ${(currentLang === 'ar') ? 'أسطول ZinToop المباشر' : 'Flotte ZinToop'}</span>
+                            </div>
+                        `}
                         ${ (function() {
                             if (!client.visitDate) return '';
                             const timeLabel = (client.visitTime === 'matin') ? ((currentLang === 'ar') ? 'صباحاً' : 'Matin') :
@@ -4544,13 +5038,25 @@
                             ${trees > 0 ? (qty > 0 ? ' • ' : '') + trees + ((currentLang === 'ar') ? ' أصل' : ' pieds') : ''}
                         </span>
                         ${ (client.service === 'taille' || client.service === 'mixte') && client.calibre === 'mixte' ? `
-                            <div style="font-size: 9.5px; color: #166534; font-weight: 700; margin-top: 3px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; padding: 2px 4px;">
-                                🔀 ${client.treesSmall || 0} فتية • ${client.treesMedium || 0} متوسطة • ${client.treesLarge || 0} كبرى
+                            <div style="font-size: 9.5px; color: #166534; font-weight: 700; margin-top: 3px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; padding: 2px 4px; display: flex; align-items: center; justify-content: space-between; gap: 4px;">
+                                <span>🔀 ${client.treesSmall || 0} فتية (${parseFloat(cPriceSmall).toFixed(3)}د) • ${client.treesMedium || 0} متوسطة (${parseFloat(cPriceMedium).toFixed(3)}د) • ${client.treesLarge || 0} كبرى (${parseFloat(cPriceLarge).toFixed(3)}د)</span>
+                                <button onclick="quickEditTaillePrice('${client.id}')" title="${(currentLang === 'ar') ? 'تعديل أسعار التقليم' : 'Modifier tarifs taille'}" style="background: none; border: none; cursor: pointer; padding: 0 2px; font-size: 11px;" aria-label="Edit price">✏️</button>
+                            </div>
+                        ` : (client.service === 'taille' || client.service === 'mixte') ? `
+                            <div style="font-size: 10px; color: #166534; font-weight: 700; margin-top: 3px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 4px; padding: 2px 5px; display: inline-flex; align-items: center; gap: 5px;">
+                                <span>✂️ ${(currentLang === 'ar') ? 'سعر التقليم:' : 'Tarif taille:'} ${effPriceTree.toFixed(3)} ${(currentLang === 'ar') ? 'د.ت/أصل' : 'DT/p'}</span>
+                                <button onclick="quickEditTaillePrice('${client.id}')" title="${(currentLang === 'ar') ? 'تعديل سعر التقليم' : 'Modifier tarif taille'}" style="background: #dcfce7; border: 1px solid #86efac; border-radius: 3px; cursor: pointer; padding: 1px 4px; font-size: 10px; color: #166534;" aria-label="Edit price">✏️ ${(currentLang === 'ar') ? 'تعديل' : 'Éditer'}</button>
                             </div>
                         ` : ''}
                     </td>
                     <td>
-                        ${ (client.service === 'taille') ? `
+                        ${ isSousTraitance ? `
+                            <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 6px 8px;">
+                                <strong style="color: #92400e; font-size: 11.5px;">🤝 ${(currentLang === 'ar') ? 'فريق وعتاد المقاول الفرعي' : 'Équipe Sous-traitant'}</strong><br>
+                                <span style="font-size: 11px; color: #78350f;">${machines} ${((currentLang === 'ar') ? 'ماكينات خارجية' : 'mach. ext.')} • ${ramasseurs} ${((currentLang === 'ar') ? 'لمّانة' : 'ram.')}</span><br>
+                                <span style="font-size: 10px; color: #059669; font-weight: 800;">🟢 ${(currentLang === 'ar') ? 'أسطول ZinToop شاغر (0/15)' : 'Flotte ZinToop libre'}</span>
+                            </div>
+                        ` : (client.service === 'taille') ? `
                             <strong style="color: #166534;">${zabbaras} ${((currentLang === 'ar') ? 'زبارة مختصين' : 'Zabbaras')}</strong><br>
                             <span style="font-size: 11px; color: #475569;">${(zabbaras * pace)} ${((currentLang === 'ar') ? 'أصل/يوم' : 'arbres/j')} (${pace} ${(currentLang === 'ar') ? 'أصل/عامل' : 'arb/ouvrier'})</span><br>
                             <span style="font-size: 10.5px; color: var(--text-muted);">${days.toFixed(1)} ${unitDays}</span>
@@ -4577,6 +5083,11 @@
                     </td>
                     <td>
                         <strong style="color: ${profitColor}; font-size: 13.5px;">${profitText}</strong><br>
+                        ${ isSousTraitance ? `
+                            <span style="font-size: 10px; color: #92400e; font-weight: 800; background: #fef3c7; border: 1px solid #fde68a; padding: 1.5px 5px; border-radius: 4px; display: inline-block; margin-top: 2px;">
+                                ${client.commissionType === 'fixed' ? ((currentLang === 'ar') ? `عمولة قاطعة (${client.commissionFixed || 500} د.ت)` : `Forfait (${client.commissionFixed || 500} DT)`) : ((currentLang === 'ar') ? `فارق (${Math.round((client.commissionPerKg || 0.050) * 1000)} مليم/كغ)` : `Marge (${Math.round((client.commissionPerKg || 0.050) * 1000)} mill./Kg)`)}
+                            </span><br>
+                        ` : ''}
                         <span style="font-size: 10.5px; color: var(--text-muted);">${labelCA} ${Math.round(revenue).toLocaleString()} DT</span>
                     </td>
                     <td style="text-align: right;">
@@ -4586,7 +5097,7 @@
                                 <button class="btn-action btn-action-wa" onclick="openWhatsAppMenu('${client.id}')" title="WhatsApp">
                                     💬 WhatsApp
                                 </button>
-                                <a href="proforma_invoice.html?client=${encodeURIComponent(client.name)}&phone=${encodeURIComponent(client.phone)}&location=${encodeURIComponent(govDisplayName + ' - ' + delDisplayName + ' - ' + client.location)}&qty=${client.qtyKg}&trees=${client.treesCount}&total=${revenue.toFixed(3)}&service=${encodeURIComponent(client.service)}&calibre=${encodeURIComponent(client.calibre || 'moyen')}&treesSmall=${client.treesSmall || 0}&treesMedium=${client.treesMedium || 0}&treesLarge=${client.treesLarge || 0}" target="_blank" class="btn-action btn-action-proforma" title="Proforma">
+                                <a href="proforma_invoice.html?client=${encodeURIComponent(client.name)}&phone=${encodeURIComponent(client.phone)}&location=${encodeURIComponent(govDisplayName + ' - ' + delDisplayName + ' - ' + client.location)}&qty=${client.qtyKg}&trees=${client.treesCount}&total=${revenue.toFixed(3)}&service=${encodeURIComponent(client.service)}&calibre=${encodeURIComponent(client.calibre || 'moyen')}&treesSmall=${client.treesSmall || 0}&treesMedium=${client.treesMedium || 0}&treesLarge=${client.treesLarge || 0}&priceTree=${effPriceTree.toFixed(3)}&rate=${client.pricePerKg || 0.400}" target="_blank" class="btn-action btn-action-proforma" title="Proforma">
                                     💼 Proforma
                                 </a>
                             </div>
@@ -4599,7 +5110,7 @@
                                 </a>` : ''}
 
                                 ${ (client.service === 'taille' || client.service === 'mixte') ? `
-                                <a href="pruning_service_contract.html?client=${encodeURIComponent(client.name)}&phone=${encodeURIComponent(client.phone)}&location=${encodeURIComponent(govDisplayName + ' - ' + delDisplayName + ' - ' + client.location)}&trees=${client.treesCount}&advance=${client.advance}&calibre=${encodeURIComponent(client.calibre || 'moyen')}&type=${encodeURIComponent(client.tailleType || 'fructification')}&treesSmall=${client.treesSmall || 0}&treesMedium=${client.treesMedium || 0}&treesLarge=${client.treesLarge || 0}&priceSmall=3.500&priceMedium=6.500&priceLarge=10.000" target="_blank" class="btn-action btn-action-doc" title="Contrat Taille">
+                                <a href="pruning_service_contract.html?client=${encodeURIComponent(client.name)}&phone=${encodeURIComponent(client.phone)}&location=${encodeURIComponent(govDisplayName + ' - ' + delDisplayName + ' - ' + client.location)}&trees=${client.treesCount}&advance=${client.advance}&calibre=${encodeURIComponent(client.calibre || 'moyen')}&type=${encodeURIComponent(client.tailleType || 'fructification')}&treesSmall=${client.treesSmall || 0}&treesMedium=${client.treesMedium || 0}&treesLarge=${client.treesLarge || 0}&priceSmall=${parseFloat(cPriceSmall).toFixed(3)}&priceMedium=${parseFloat(cPriceMedium).toFixed(3)}&priceLarge=${parseFloat(cPriceLarge).toFixed(3)}" target="_blank" class="btn-action btn-action-doc" title="Contrat Taille">
                                     ✂️ ${(currentLang === 'ar') ? 'عقد تقليم' : 'C. Taille'}
                                 </a>` : ''}
 
@@ -4743,6 +5254,33 @@
             if (document.getElementById('formZabbarPace')) {
                 document.getElementById('formZabbarPace').value = document.getElementById('calcPacePerZabbare')?.value || '35';
             }
+            if (document.getElementById('formPricePerTree')) {
+                document.getElementById('formPricePerTree').value = document.getElementById('calcPricePerTree')?.value || '6.500';
+            }
+            if (document.getElementById('formSalaryPerTree')) {
+                document.getElementById('formSalaryPerTree').value = document.getElementById('calcWorkerPerTree')?.value || '4.000';
+            }
+            if (document.getElementById('formPriceSmall')) {
+                document.getElementById('formPriceSmall').value = document.getElementById('calcPriceSmall')?.value || '3.500';
+            }
+            if (document.getElementById('formPriceMedium')) {
+                document.getElementById('formPriceMedium').value = document.getElementById('calcPriceMedium')?.value || '6.500';
+            }
+            if (document.getElementById('formPriceLarge')) {
+                document.getElementById('formPriceLarge').value = document.getElementById('calcPriceLarge')?.value || '10.000';
+            }
+
+            // Reset execution mode to direct
+            const radioDirect = document.getElementById('modeDirect');
+            if (radioDirect) radioDirect.checked = true;
+            if (document.getElementById('formSubcontractorName')) document.getElementById('formSubcontractorName').value = '';
+            if (document.getElementById('formSubcontractorPhone')) document.getElementById('formSubcontractorPhone').value = '';
+            const radioCommKg = document.getElementById('commTypePerKg');
+            if (radioCommKg) radioCommKg.checked = true;
+            if (document.getElementById('formCommissionPerKg')) document.getElementById('formCommissionPerKg').value = '0.050';
+            if (document.getElementById('formCommissionFixed')) document.getElementById('formCommissionFixed').value = '500';
+            onExecutionModeChange('direct');
+            onCommissionTypeChange('per_kg');
 
             onFormHarvestDatesChange();
             document.getElementById('clientModal').classList.add('open');
@@ -4792,9 +5330,14 @@
                     if (document.getElementById('formTreesSmall')) document.getElementById('formTreesSmall').value = document.getElementById('calcTreesSmall')?.value || 50;
                     if (document.getElementById('formTreesMedium')) document.getElementById('formTreesMedium').value = document.getElementById('calcTreesMedium')?.value || 200;
                     if (document.getElementById('formTreesLarge')) document.getElementById('formTreesLarge').value = document.getElementById('calcTreesLarge')?.value || 100;
+                    if (document.getElementById('formPriceSmall')) document.getElementById('formPriceSmall').value = document.getElementById('calcPriceSmall')?.value || '3.500';
+                    if (document.getElementById('formPriceMedium')) document.getElementById('formPriceMedium').value = document.getElementById('calcPriceMedium')?.value || '6.500';
+                    if (document.getElementById('formPriceLarge')) document.getElementById('formPriceLarge').value = document.getElementById('calcPriceLarge')?.value || '10.000';
                     calcFormTotalTrees();
                 } else {
                     document.getElementById('formTreesCount').value = document.getElementById('calcTreesCount').value;
+                    if (document.getElementById('formPricePerTree')) document.getElementById('formPricePerTree').value = document.getElementById('calcPricePerTree')?.value || '6.500';
+                    if (document.getElementById('formSalaryPerTree')) document.getElementById('formSalaryPerTree').value = document.getElementById('calcWorkerPerTree')?.value || '4.000';
                 }
                 if (document.getElementById('formZabbaras') && document.getElementById('calcZabbarasCount')) {
                     document.getElementById('formZabbaras').value = document.getElementById('calcZabbarasCount').value;
@@ -4825,10 +5368,22 @@
                 const visitDateVal = document.getElementById('formVisitDate') ? document.getElementById('formVisitDate').value : '';
                 const visitTimeVal = document.getElementById('formVisitTime') ? document.getElementById('formVisitTime').value : 'matin';
 
+                const execModeVal = document.querySelector('input[name="formExecutionMode"]:checked')?.value || 'direct';
+                const subNameVal = (document.getElementById('formSubcontractorName')?.value || '').trim();
+                const subPhoneVal = (document.getElementById('formSubcontractorPhone')?.value || '').trim();
+                const commTypeVal = document.querySelector('input[name="formCommissionType"]:checked')?.value || 'per_kg';
+                const commPerKgVal = parseFloat(String(document.getElementById('formCommissionPerKg')?.value || '0.050').replace(',', '.')) || 0.050;
+                const commFixedVal = parseFloat(String(document.getElementById('formCommissionFixed')?.value || '500').replace(',', '.')) || 500;
+
                 const tailleTypeVal = document.getElementById('formTailleType') ? document.getElementById('formTailleType').value : 'fructification';
                 const calibreVal = document.getElementById('formCalibre') ? document.getElementById('formCalibre').value : 'moyen';
                 const zabbarasVal = parseInt(document.getElementById('formZabbaras')?.value) || 2;
                 const paceVal = parseInt(document.getElementById('formZabbarPace')?.value) || 35;
+                const pricePerTreeVal = parseFloat(String(document.getElementById('formPricePerTree')?.value || '6.500').replace(',', '.')) || 6.500;
+                const salaryPerTreeVal = parseFloat(String(document.getElementById('formSalaryPerTree')?.value || '4.000').replace(',', '.')) || 4.000;
+                const priceSmallVal = parseFloat(String(document.getElementById('formPriceSmall')?.value || '3.500').replace(',', '.')) || 3.500;
+                const priceMediumVal = parseFloat(String(document.getElementById('formPriceMedium')?.value || '6.500').replace(',', '.')) || 6.500;
+                const priceLargeVal = parseFloat(String(document.getElementById('formPriceLarge')?.value || '10.000').replace(',', '.')) || 10.000;
 
                 const harvestPaceVal = parseFloat(String(document.getElementById('formHarvestPace')?.value || '500').replace(',', '.')) || 500;
                 const pricePerKgVal = parseFloat(String(document.getElementById('formPricePerKg')?.value || '0.400').replace(',', '.')) || 0.400;
@@ -4858,6 +5413,12 @@
                     governorate: govVal,
                     delegation: delVal,
                     location: locVal,
+                    executionMode: execModeVal,
+                    subcontractorName: subNameVal,
+                    subcontractorPhone: subPhoneVal,
+                    commissionType: commTypeVal,
+                    commissionPerKg: commPerKgVal,
+                    commissionFixed: commFixedVal,
                     service: document.getElementById('formService').value,
                     status: document.getElementById('formStatus').value,
                     qtyKg: parseFloat(String(document.getElementById('formQtyKg')?.value || '0').replace(',', '.')) || 0,
@@ -4875,6 +5436,11 @@
                     wageRamasseur: wageRamasseurVal,
                     tailleType: tailleTypeVal,
                     calibre: calibreVal,
+                    pricePerTree: pricePerTreeVal,
+                    salaryPerTree: salaryPerTreeVal,
+                    priceSmall: priceSmallVal,
+                    priceMedium: priceMediumVal,
+                    priceLarge: priceLargeVal,
                     zabbaras: zabbarasVal,
                     pace: paceVal,
                     advance: parseFloat(String(document.getElementById('formAdvance')?.value || '0').replace(',', '.')) || 0,
@@ -4903,6 +5469,49 @@
             }
         }
 
+        function quickEditTaillePrice(clientId) {
+            const clients = getClients();
+            const client = clients.find(c => String(c.id) === String(clientId));
+            if (!client) return;
+
+            if (client.calibre === 'mixte') {
+                editClient(clientId);
+                setTimeout(() => {
+                    const el = document.getElementById('formPriceMedium');
+                    if (el) {
+                        el.focus();
+                        el.select();
+                    }
+                }, 200);
+                return;
+            }
+
+            const currentP = (client.pricePerTree !== undefined) ? client.pricePerTree : (
+                client.calibre === 'petit' ? 3.500 : (client.calibre === 'grand' ? 10.000 : 6.500)
+            );
+            const msg = (currentLang === 'ar')
+                ? `تعديل سعر التقليم (الزبيرة) للحريف ${client.name} (د.ت / أصل):`
+                : `Modifier le tarif de taille (Zbira) pour ${client.name} (DT / arbre) :`;
+            const newPriceStr = prompt(msg, currentP);
+            if (newPriceStr === null) return;
+            const newPrice = parseFloat(String(newPriceStr).replace(',', '.'));
+            if (isNaN(newPrice) || newPrice < 0) {
+                alert((currentLang === 'ar') ? 'يرجى إدخال سعر صحيح' : 'Veuillez saisir un tarif valide');
+                return;
+            }
+
+            client.pricePerTree = newPrice;
+            if (newPrice === 3.5) client.calibre = 'petit';
+            else if (newPrice === 6.5) client.calibre = 'moyen';
+            else if (newPrice === 10.0) client.calibre = 'grand';
+            else client.calibre = 'custom';
+
+            saveClientsList(clients);
+            renderClients();
+            updateKPIs();
+            showToast((currentLang === 'ar') ? `تم تحديث سعر التقليم: ${newPrice.toFixed(3)} د.ت` : `Tarif taille mis à jour : ${newPrice.toFixed(3)} DT`);
+        }
+
         function editClient(id) {
             const client = getClients().find(c => String(c.id) === String(id));
             if (!client) return;
@@ -4920,6 +5529,34 @@
             populateDelSelect('formDelegation', currentFormGov, currentFormDel);
 
             document.getElementById('formLocation').value = client.location;
+
+            // Execution mode & Subcontractor details
+            const mode = client.executionMode || 'direct';
+            if (mode === 'soustraitance') {
+                const rSub = document.getElementById('modeSousTraitance');
+                if (rSub) rSub.checked = true;
+            } else {
+                const rDir = document.getElementById('modeDirect');
+                if (rDir) rDir.checked = true;
+            }
+            if (document.getElementById('formSubcontractorName')) document.getElementById('formSubcontractorName').value = client.subcontractorName || '';
+            if (document.getElementById('formSubcontractorPhone')) document.getElementById('formSubcontractorPhone').value = client.subcontractorPhone || '';
+            
+            const cType = client.commissionType || 'per_kg';
+            if (cType === 'fixed') {
+                const rFix = document.getElementById('commTypeFixed');
+                if (rFix) rFix.checked = true;
+            } else {
+                const rKg = document.getElementById('commTypePerKg');
+                if (rKg) rKg.checked = true;
+            }
+            if (document.getElementById('formCommissionPerKg')) document.getElementById('formCommissionPerKg').value = client.commissionPerKg !== undefined ? client.commissionPerKg : '0.050';
+            if (document.getElementById('formCommissionFixed')) document.getElementById('formCommissionFixed').value = client.commissionFixed !== undefined ? client.commissionFixed : '500';
+
+            onExecutionModeChange(mode);
+            onCommissionTypeChange(cType);
+            updateCommissionPreview();
+
             document.getElementById('formService').value = client.service || 'recolte';
             onFormServiceChange(client.service || 'recolte');
 
@@ -4953,11 +5590,24 @@
                 document.getElementById('formCalibre').value = client.calibre || 'moyen';
                 onFormCalibreChange(client.calibre || 'moyen');
             }
+            if (document.getElementById('formPricePerTree')) {
+                const defaultP = (client.calibre === 'petit') ? 3.500 : (client.calibre === 'grand') ? 10.000 : 6.500;
+                document.getElementById('formPricePerTree').value = (client.pricePerTree !== undefined) ? client.pricePerTree : defaultP;
+            }
+            if (document.getElementById('formSalaryPerTree')) {
+                const defaultW = (client.calibre === 'petit') ? 2.200 : (client.calibre === 'grand') ? 6.500 : 4.000;
+                document.getElementById('formSalaryPerTree').value = (client.salaryPerTree !== undefined) ? client.salaryPerTree : defaultW;
+            }
             if (client.calibre === 'mixte') {
                 if (document.getElementById('formTreesSmall')) document.getElementById('formTreesSmall').value = client.treesSmall || 0;
                 if (document.getElementById('formTreesMedium')) document.getElementById('formTreesMedium').value = client.treesMedium || 0;
                 if (document.getElementById('formTreesLarge')) document.getElementById('formTreesLarge').value = client.treesLarge || 0;
+                if (document.getElementById('formPriceSmall')) document.getElementById('formPriceSmall').value = (client.priceSmall !== undefined) ? client.priceSmall : 3.500;
+                if (document.getElementById('formPriceMedium')) document.getElementById('formPriceMedium').value = (client.priceMedium !== undefined) ? client.priceMedium : 6.500;
+                if (document.getElementById('formPriceLarge')) document.getElementById('formPriceLarge').value = (client.priceLarge !== undefined) ? client.priceLarge : 10.000;
                 calcFormTotalTrees();
+            } else {
+                if (document.getElementById('formTreesCount')) document.getElementById('formTreesCount').value = client.treesCount || 0;
             }
             if (document.getElementById('formZabbaras')) document.getElementById('formZabbaras').value = client.zabbaras || 2;
             if (document.getElementById('formZabbarPace')) document.getElementById('formZabbarPace').value = client.pace || 35;
@@ -4997,16 +5647,28 @@
             const hPace = parseFloat(client.harvestPace) || 500;
             const wMach = parseFloat(client.wageMachine) || 80;
             const wRam = parseFloat(client.wageRamasseur) || 50;
+            const isTailleOnly = (client.service === 'taille');
+            const defaultTailleP = (client.calibre === 'petit') ? 3.5 : (client.calibre === 'grand') ? 10.0 : 6.5;
+            const pTree = (client.pricePerTree !== undefined) ? parseFloat(client.pricePerTree) : defaultTailleP;
             const pKg = parseFloat(client.pricePerKg) || 0.400;
 
-            document.getElementById('entryLogQtyKg').value = mCount * hPace;
-            document.getElementById('entryLogMachines').value = mCount;
+            document.getElementById('entryLogQtyKg').value = isTailleOnly ? 0 : (mCount * hPace);
+            document.getElementById('entryLogMachines').value = isTailleOnly ? 0 : mCount;
             document.getElementById('entryLogWageMachine').value = wMach;
-            document.getElementById('entryLogRamasseurs').value = rCount;
+            document.getElementById('entryLogRamasseurs').value = isTailleOnly ? 0 : rCount;
             document.getElementById('entryLogWageRamasseur').value = wRam;
-            document.getElementById('entryLogClientPrice').value = pKg.toFixed(3);
+            document.getElementById('entryLogClientPrice').value = isTailleOnly ? pTree.toFixed(3) : pKg.toFixed(3);
             document.getElementById('entryLogExtraCost').value = 0;
             document.getElementById('entryLogNotes').value = '';
+
+            const lblPrice = document.getElementById('lblLogClientPrice');
+            if (lblPrice) {
+                if (isTailleOnly) {
+                    lblPrice.innerText = (currentLang === 'ar') ? 'سعر تقليم الشجرة المتفق عليه (د.ت/أصل) :' : 'Tarif Taille par arbre (DT/arbre) :';
+                } else {
+                    lblPrice.innerText = (currentLang === 'ar') ? 'سعر الكيلوغرام المتفق عليه (د.ت) :' : 'Tarif Client au Kg (DT) :';
+                }
+            }
 
             // Pruning row toggle
             const tailleRow = document.getElementById('entryLogTailleRow');
@@ -5069,14 +5731,24 @@
             const extraCost = parseFloat(document.getElementById('entryLogExtraCost')?.value) || 0;
             const clientPrice = parseFloat(document.getElementById('entryLogClientPrice')?.value) || 0;
 
-            // Pruning costs if applicable
+            // Pruning costs & revenue if applicable
             let pruningCost = 0;
+            let pruningRev = 0;
             if (currentActiveDailyClient && (currentActiveDailyClient.service === 'taille' || currentActiveDailyClient.service === 'mixte')) {
                 const zabbaras = parseInt(document.getElementById('entryLogZabbaras')?.value) || 0;
+                const treesPruned = parseInt(document.getElementById('entryLogTreesPruned')?.value) || 0;
                 pruningCost = zabbaras * 80;
+                if (currentActiveDailyClient.service === 'taille') {
+                    pruningRev = treesPruned * clientPrice;
+                } else {
+                    const defaultP = (currentActiveDailyClient.calibre === 'petit') ? 3.5 : (currentActiveDailyClient.calibre === 'grand') ? 10.0 : 6.5;
+                    const pTree = (currentActiveDailyClient.pricePerTree !== undefined) ? parseFloat(currentActiveDailyClient.pricePerTree) : defaultP;
+                    pruningRev = treesPruned * pTree;
+                }
             }
 
-            const revenue = qtyKg * clientPrice;
+            const harvestRev = (currentActiveDailyClient && currentActiveDailyClient.service === 'taille') ? 0 : (qtyKg * clientPrice);
+            const revenue = harvestRev + pruningRev;
             const laborCost = (machines * wageMachine) + (ramasseurs * wageRamasseur) + pruningCost + extraCost;
             const netProfit = revenue - laborCost;
             const pacePerMachine = machines > 0 ? Math.round(qtyKg / machines) : 0;
@@ -5133,13 +5805,22 @@
             let zabbaras = 0;
             let treesPruned = 0;
             let pruningCost = 0;
+            let pruningRev = 0;
             if (currentActiveDailyClient.service === 'taille' || currentActiveDailyClient.service === 'mixte') {
                 zabbaras = parseInt(document.getElementById('entryLogZabbaras')?.value) || 0;
                 treesPruned = parseInt(document.getElementById('entryLogTreesPruned')?.value) || 0;
                 pruningCost = zabbaras * 80;
+                if (currentActiveDailyClient.service === 'taille') {
+                    pruningRev = treesPruned * clientPrice;
+                } else {
+                    const defaultP = (currentActiveDailyClient.calibre === 'petit') ? 3.5 : (currentActiveDailyClient.calibre === 'grand') ? 10.0 : 6.5;
+                    const pTree = (currentActiveDailyClient.pricePerTree !== undefined) ? parseFloat(currentActiveDailyClient.pricePerTree) : defaultP;
+                    pruningRev = treesPruned * pTree;
+                }
             }
 
-            const revenue = qtyKg * clientPrice;
+            const harvestRev = (currentActiveDailyClient.service === 'taille') ? 0 : (qtyKg * clientPrice);
+            const revenue = harvestRev + pruningRev;
             const laborCost = (machines * wageMachine) + (ramasseurs * wageRamasseur) + pruningCost + extraCost;
             const netProfit = revenue - laborCost;
             const pacePerMachine = machines > 0 ? Math.round(qtyKg / machines) : 0;
