@@ -107,6 +107,7 @@
             @vite(['resources/css/app.css', 'resources/js/app.js'])
         @endif
         @stack('head')
+        <x-meta-pixel />
     </head>
     <body class="font-sans text-gray-900 antialiased bg-gradient-to-br from-gray-50 to-gray-100" style="font-family: 'Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'Arial', sans-serif;">
         <x-guest-navbar />

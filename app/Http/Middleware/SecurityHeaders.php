@@ -22,7 +22,7 @@ class SecurityHeaders
                "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdn.jsdelivr.net https://connect.facebook.net; " .
                "style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://fonts.googleapis.com; " .
                "font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; " .
-               "connect-src 'self' ws: wss: https://*.tile.openstreetmap.org https://unpkg.com https://cdn.jsdelivr.net https://open.er-api.com";
+               "connect-src 'self' ws: wss: https://*.tile.openstreetmap.org https://unpkg.com https://cdn.jsdelivr.net https://open.er-api.com https://www.facebook.com https://connect.facebook.net";
         
         $response->headers->set('Content-Security-Policy', $csp);
         return $response;
