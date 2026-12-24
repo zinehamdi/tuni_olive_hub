@@ -3,7 +3,7 @@
 return [
     'form' => [
         'page_title' => 'Partager le prix baz de votre moulin | ZinToop',
-        'share_title' => 'Meunier : faites connaître le prix du baz dans votre souk 🫒',
+        'share_title' => 'Un prix baz clair, des agriculteurs informés 🫒',
         'share_description' => 'Partagez le prix, le gouvernorat et la délégation en une minute. ZinToop vous appelle pour vérifier avant publication.',
         'back' => 'Retour aux prix du marché',
         'eyebrow' => 'La voix du moulin compte pour les agriculteurs',

@@ -3,7 +3,7 @@
 return [
     'form' => [
         'page_title' => 'Share your olive baz price | ZinToop',
-        'share_title' => 'Mill owners: let farmers know today’s baz price 🫒',
+        'share_title' => 'Clear baz prices, informed farmers 🫒',
         'share_description' => 'Share the price, governorate and local souk in a minute. ZinToop calls to verify it before publishing.',
         'back' => 'Back to market prices',
         'eyebrow' => 'Your mill’s voice matters to farmers',

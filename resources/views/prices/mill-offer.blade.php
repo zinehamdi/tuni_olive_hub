@@ -1,16 +1,31 @@
 @extends('layouts.app')
 
+@php
+    $shareLocale = app()->getLocale();
+    $shareImageName = match ($shareLocale) {
+        'fr' => 'baz-share-card-fr.jpg',
+        'en' => 'baz-share-card-en.jpg',
+        default => 'baz-share-card.jpg',
+    };
+    $shareImageDimensions = match ($shareLocale) {
+        'fr' => ['width' => '1733', 'height' => '907'],
+        'en' => ['width' => '1732', 'height' => '908'],
+        default => ['width' => '1734', 'height' => '907'],
+    };
+    $shareImage = asset('images/' . $shareImageName) . '?v=20261224-1';
+@endphp
+
 @section('title', __('mill_prices.form.page_title'))
 @section('og_type', 'website')
 @section('og_title', __('mill_prices.form.share_title'))
 @section('og_description', __('mill_prices.form.share_description'))
-@section('og_image', asset('images/hero_slide_2.png') . '?v=baz-share-20261224')
-@section('og_image_width', '1024')
-@section('og_image_height', '1024')
+@section('og_image', $shareImage)
+@section('og_image_width', $shareImageDimensions['width'])
+@section('og_image_height', $shareImageDimensions['height'])
 @section('og_image_alt', __('mill_prices.form.share_title'))
 @section('twitter_title', __('mill_prices.form.share_title'))
 @section('twitter_description', __('mill_prices.form.share_description'))
-@section('twitter_image', asset('images/hero_slide_2.png') . '?v=baz-share-20261224')
+@section('twitter_image', $shareImage)
 @section('content')
 <main class="min-h-screen bg-[radial-gradient(ellipse_at_top_right,_#e8f2dc,_#f7f8f4_42%,_#fff_75%)] px-4 py-10 sm:py-16" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
     <div class="mx-auto max-w-3xl">
