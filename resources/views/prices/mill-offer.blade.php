@@ -4,13 +4,13 @@
 @section('og_type', 'website')
 @section('og_title', __('mill_prices.form.share_title'))
 @section('og_description', __('mill_prices.form.share_description'))
-@section('og_image', asset('images/zitounroadbg-opt.jpg'))
-@section('og_image_width', '1280')
-@section('og_image_height', '717')
+@section('og_image', asset('images/hero_slide_2.png') . '?v=baz-share-20261224')
+@section('og_image_width', '1024')
+@section('og_image_height', '1024')
 @section('og_image_alt', __('mill_prices.form.share_title'))
 @section('twitter_title', __('mill_prices.form.share_title'))
 @section('twitter_description', __('mill_prices.form.share_description'))
-@section('twitter_image', asset('images/zitounroadbg-opt.jpg'))
+@section('twitter_image', asset('images/hero_slide_2.png') . '?v=baz-share-20261224')
 @section('content')
 <main class="min-h-screen bg-[radial-gradient(ellipse_at_top_right,_#e8f2dc,_#f7f8f4_42%,_#fff_75%)] px-4 py-10 sm:py-16" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
     <div class="mx-auto max-w-3xl">
