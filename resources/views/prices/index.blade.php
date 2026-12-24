@@ -177,6 +177,21 @@
             <div class="relative flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
                 <div class="max-w-2xl">
                     <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200/20 bg-white/10 px-3 py-1 text-[11px] font-bold text-emerald-100">🏭 {{ __('mill_prices.section.eyebrow') }}</span>
+                    <div class="mt-4 rounded-2xl border border-emerald-200/20 bg-[#0d2b1b]/60 p-3 sm:p-4" aria-label="{{ __('mill_prices.section.national_prices') }}">
+                            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-black text-emerald-100">🇹🇳 {{ __('mill_prices.section.national_prices') }}</span>
+                                <span class="text-[10px] font-semibold text-white/60">{{ __('mill_prices.section.radio_source') }} · {{ __('mill_prices.section.source_date') }}</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                @foreach([['souk' => __('mill_prices.section.sfax'), 'price' => '8.3'], ['souk' => __('mill_prices.section.regueb'), 'price' => '8.0'], ['souk' => __('mill_prices.section.kairouan'), 'price' => '8.0']] as $bazPrice)
+                                    <div class="rounded-xl border border-white/10 bg-white/10 px-2 py-2 text-center sm:px-3">
+                                        <span class="block truncate text-[10px] font-bold text-white/75 sm:text-xs">{{ $bazPrice['souk'] }}</span>
+                                        <strong class="mt-0.5 block text-lg font-black leading-tight text-[#e8cc78] sm:text-xl">{{ $bazPrice['price'] }}</strong>
+                                        <span class="text-[9px] font-bold text-white/65">{{ __('mill_prices.section.currency') }}</span>
+                                    </div>
+                                @endforeach
+                            </div>
+                    </div>
                     <h2 class="mt-3 text-2xl font-black sm:text-3xl">{{ __('mill_prices.section.title') }}</h2>
                     <p class="mt-2 text-sm leading-6 text-white/75">{{ __('mill_prices.section.description') }}</p>
                 </div>

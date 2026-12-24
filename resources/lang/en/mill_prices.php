@@ -79,6 +79,13 @@ return [
     ],
     'section' => [
         'eyebrow' => 'Mill participation',
+        'national_prices' => 'Key baz prices in Tunisia',
+        'radio_source' => 'Source: Karama FM',
+        'source_date' => '24 December 2026',
+        'sfax' => 'Sfax',
+        'regueb' => 'Regueb',
+        'kairouan' => 'Kairouan',
+        'currency' => 'TND',
         'title' => 'Olive baz prices from mills near you',
         'description' => 'Each baz price is linked to a governorate and local souk, verified by ZinToop, and current for one week.',
         'cta' => 'Share your mill’s baz price',

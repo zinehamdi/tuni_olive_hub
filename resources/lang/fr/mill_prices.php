@@ -79,6 +79,13 @@ return [
     ],
     'section' => [
         'eyebrow' => 'Participation des moulins',
+        'national_prices' => 'Prix baz importants en Tunisie',
+        'radio_source' => 'Source : Karama FM',
+        'source_date' => '24 décembre 2026',
+        'sfax' => 'Sfax',
+        'regueb' => 'Regueb',
+        'kairouan' => 'Kairouan',
+        'currency' => 'TND',
         'title' => 'Prix baz des moulins près de chez vous',
         'description' => 'Chaque prix baz est associé à un gouvernorat et un souk local, vérifié par ZinToop et valable une semaine.',
         'cta' => 'Partager le prix baz de votre moulin',
