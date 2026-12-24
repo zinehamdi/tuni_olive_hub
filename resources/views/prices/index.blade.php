@@ -182,6 +182,7 @@
                                 <span class="text-xs font-black text-emerald-100">🇹🇳 {{ __('mill_prices.section.national_prices') }}</span>
                                 <span class="text-[10px] font-semibold text-white/60">{{ __('mill_prices.section.radio_source') }} · {{ __('mill_prices.section.source_date') }}</span>
                             </div>
+                            <p class="mb-2 text-[10px] font-semibold text-white/65">{{ __('mill_prices.section.farmer_purchase_price') }}</p>
                             <div class="grid grid-cols-3 gap-2">
                                 @foreach([['souk' => __('mill_prices.section.sfax'), 'price' => '8.3'], ['souk' => __('mill_prices.section.regueb'), 'price' => '8.0'], ['souk' => __('mill_prices.section.kairouan'), 'price' => '8.0']] as $bazPrice)
                                     <div class="rounded-xl border border-white/10 bg-white/10 px-2 py-2 text-center sm:px-3">
@@ -190,6 +191,17 @@
                                         <span class="text-[9px] font-bold text-white/65">{{ __('mill_prices.section.currency') }}</span>
                                     </div>
                                 @endforeach
+                            </div>
+                            <div class="mt-3 flex flex-col gap-2 rounded-xl border border-[#e8cc78]/30 bg-[#e8cc78]/10 px-3 py-3 sm:flex-row sm:items-center sm:justify-between">
+                                <div>
+                                    <p class="text-xs font-black text-[#f4df9c]">🏛️ {{ __('mill_prices.section.onh_purchase_title') }}</p>
+                                    <p class="mt-1 text-[10px] leading-5 text-white/70">{{ __('mill_prices.section.onh_purchase_description') }}</p>
+                                    <p class="mt-1 text-[9px] font-semibold text-white/55">{{ __('mill_prices.section.onh_source') }} · {{ __('mill_prices.section.onh_source_date') }}</p>
+                                </div>
+                                <div class="shrink-0 text-start sm:text-end">
+                                    <strong class="text-xl font-black text-[#f4df9c]">10.000 {{ __('mill_prices.section.currency') }}</strong>
+                                    <span class="block text-[10px] font-bold text-white/70">{{ __('mill_prices.section.tnd_per_kg') }}</span>
+                                </div>
                             </div>
                     </div>
                     <h2 class="mt-3 text-2xl font-black sm:text-3xl">{{ __('mill_prices.section.title') }}</h2>
