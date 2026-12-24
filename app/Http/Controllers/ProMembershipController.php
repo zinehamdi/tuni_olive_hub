@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ProMembershipSubmittedMail;
 use App\Models\ProMembershipRequest;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Request;
+use Throwable;
 
 class ProMembershipController extends Controller
 {
@@ -21,13 +25,24 @@ class ProMembershipController extends Controller
             return back()->withErrors(['receipt' => __('pro.pending_exists')]);
         }
 
-        $request->user()->proMembershipRequests()->create([
+        $membershipRequest = $request->user()->proMembershipRequests()->create([
             'plan' => $data['plan'],
             'amount_tnd' => $data['plan'] === 'annual' ? 390 : 39,
             'contact_phone' => $data['contact_phone'],
             'bank_reference' => $data['bank_reference'] ?? null,
             'receipt_path' => $request->file('receipt')->store('pro-receipts', 'local'),
         ]);
+
+        try {
+            Mail::to(['contact@zintoop.com', 'zinehamdi8@gmail.com'])
+                ->send(new ProMembershipSubmittedMail($membershipRequest->load('user')));
+        } catch (Throwable $exception) {
+            Log::error('Failed to send Pro membership submission alert', [
+                'membership_request_id' => $membershipRequest->id,
+                'user_id' => $membershipRequest->user_id,
+                'error' => $exception->getMessage(),
+            ]);
+        }
 
         return back()->with('status', __('pro.submitted'));
     }
