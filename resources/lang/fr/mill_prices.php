@@ -3,8 +3,8 @@
 return [
     'form' => [
         'page_title' => 'Partager le prix baz de votre moulin | ZinToop',
-        'share_title' => 'Un prix baz clair, des agriculteurs informés 🫒',
-        'share_description' => 'Partagez le prix, le gouvernorat et la délégation en une minute. ZinToop vous appelle pour vérifier avant publication.',
+        'share_title' => 'Le prix du baz aujourd’hui ? Un marché plus clair pour tous 🫒',
+        'share_description' => 'Partagez le prix de votre moulin en une minute. ZinToop vous appelle pour vérifier avant publication.',
         'back' => 'Retour aux prix du marché',
         'eyebrow' => 'La voix du moulin compte pour les agriculteurs',
         'title' => 'Partager le prix baz de votre moulin',

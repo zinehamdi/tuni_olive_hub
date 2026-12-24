@@ -8,9 +8,9 @@
         default => 'baz-share-card.jpg',
     };
     $shareImageDimensions = match ($shareLocale) {
-        'fr' => ['width' => '1733', 'height' => '907'],
-        'en' => ['width' => '1732', 'height' => '908'],
-        default => ['width' => '1734', 'height' => '907'],
+        'fr' => ['width' => '1734', 'height' => '907'],
+        'en' => ['width' => '1734', 'height' => '907'],
+        default => ['width' => '1735', 'height' => '907'],
     };
     $shareImage = asset('images/' . $shareImageName) . '?v=20261224-1';
 @endphp
