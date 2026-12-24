@@ -1446,7 +1446,8 @@
             <!-- Transporters List (Step 2) -->
             <div x-show="transporterStep === 2" class="p-2 sm:p-4 overflow-y-auto flex-1 min-h-0 space-y-1.5 sm:space-y-2.5 overscroll-contain" style="-webkit-overflow-scrolling: touch; max-height: calc(90vh - 180px);">
                 <!-- Accepted Transporter Celebration Alert -->
-                <div x-show="acceptedMissionData" x-cloak class="p-3 bg-gradient-to-r from-emerald-600 to-teal-700 rounded-xl text-white shadow-md flex items-center justify-between gap-2 border-2 border-emerald-400">
+                <template x-if="acceptedMissionData">
+                <div class="p-3 bg-gradient-to-r from-emerald-600 to-teal-700 rounded-xl text-white shadow-md flex items-center justify-between gap-2 border-2 border-emerald-400">
                     <div class="flex items-center gap-2 min-w-0">
                         <span class="text-2xl animate-bounce">🎉</span>
                         <div class="min-w-0">
@@ -1458,6 +1459,7 @@
                         {{ __('Open Chat') }} 💬
                     </a>
                 </div>
+                </template>
 
                 <!-- Loading State -->
                 <div x-show="loadingTransporters" class="py-12 text-center text-blue-600 text-xs font-bold flex flex-col items-center justify-center gap-2">

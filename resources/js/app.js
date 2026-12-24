@@ -15,7 +15,7 @@ import Alpine from 'alpinejs';
 	const convert = async (blob) => {
 		const key = blob;
 		if (!pending.has(key)) {
-			pending.set(key, converter().then((toWebp) => toWebp({ blob, toType: 'image/webp', quality: 0.84 })));
+			pending.set(key, converter().then((toJpeg) => toJpeg({ blob, toType: 'image/jpeg', quality: 0.84 })));
 		}
 		const converted = await pending.get(key);
 		return Array.isArray(converted) ? converted[0] : converted;
@@ -45,7 +45,7 @@ import Alpine from 'alpinejs';
 			const convertedFiles = await Promise.all(files.map(async (file) => {
 				if (!isHeic(file)) return file;
 				const blob = await convert(file);
-				return new File([blob], file.name.replace(/\.(heic|heif)$/i, '.webp'), { type: 'image/webp', lastModified: file.lastModified });
+				return new File([blob], file.name.replace(/\.(heic|heif)$/i, '.jpg'), { type: 'image/jpeg', lastModified: file.lastModified });
 			}));
 			const transfer = new DataTransfer();
 			convertedFiles.forEach((file) => transfer.items.add(file));

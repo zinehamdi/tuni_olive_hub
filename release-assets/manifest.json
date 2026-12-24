@@ -1,6 +1,6 @@
 {
-  "_heic2any-DEagNwc0.js": {
-    "file": "assets/heic2any-DEagNwc0.js",
+  "_heic2any-C41RFAsX.js": {
+    "file": "assets/heic2any-C41RFAsX.js",
     "name": "heic2any",
     "isDynamicEntry": true,
     "imports": [
@@ -17,12 +17,12 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-BIDZ98GX.js",
+    "file": "assets/app-BuW_jcpE.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "dynamicImports": [
-      "_heic2any-DEagNwc0.js"
+      "_heic2any-C41RFAsX.js"
     ]
   }
 }
