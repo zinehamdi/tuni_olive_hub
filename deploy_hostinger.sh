@@ -59,10 +59,16 @@ DEPLOYMENT_ACTIVE=1
 php artisan down --retry=60
 echo "📦 Pulling latest code..."
 git pull --ff-only origin main
+echo "🎨 Installing the prebuilt release assets..."
+rm -rf public/build
+mkdir -p public/build
+cp -a release-assets/. public/build/
+if [ ! -s public/build/manifest.json ]; then
+    echo "Deployment assets are missing from the release."
+    exit 1
+fi
 echo "🗄️ Running database migrations..."
 php artisan migrate --force
-echo "🔨 Building assets..."
-npm run build
 echo "🧹 Clearing caches..."
 php artisan view:clear
 php artisan config:clear

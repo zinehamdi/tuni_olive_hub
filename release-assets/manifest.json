@@ -1,0 +1,28 @@
+{
+  "_heic2any-DEagNwc0.js": {
+    "file": "assets/heic2any-DEagNwc0.js",
+    "name": "heic2any",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-CMpcctey.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BIDZ98GX.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "_heic2any-DEagNwc0.js"
+    ]
+  }
+}
