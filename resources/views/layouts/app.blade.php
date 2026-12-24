@@ -38,6 +38,9 @@
     <meta property="og:description" content="{{ trim($__env->yieldContent('og_description', $defaultDesc)) }}">
     <meta property="og:image" content="{{ trim($__env->yieldContent('og_image', asset('images/zintoop-logo.png'))) }}">
     <meta property="og:image:secure_url" content="{{ trim($__env->yieldContent('og_image', asset('images/zintoop-logo.png'))) }}">
+    <meta property="og:image:width" content="{{ trim($__env->yieldContent('og_image_width', '1200')) }}">
+    <meta property="og:image:height" content="{{ trim($__env->yieldContent('og_image_height', '630')) }}">
+    <meta property="og:image:alt" content="{{ trim($__env->yieldContent('og_image_alt', $defaultTitle)) }}">
     <meta property="og:locale" content="{{ $locale === 'ar' ? 'ar_TN' : ($locale === 'fr' ? 'fr_FR' : 'en_US') }}">
     <meta property="fb:app_id" content="{{ env('FACEBOOK_CLIENT_ID') }}">
     @yield('og_product_tags')
@@ -50,6 +53,10 @@
 
     @php
         $pathWithoutLocale = preg_replace('#^/(ar|fr|en)#', '', request()->getPathInfo()) ?: '/';
+        $isAdminArea = request()->is('admin', 'admin/*');
+        $languageSwitchUrl = fn (string $targetLocale) => $isAdminArea
+            ? route('lang.switch', ['locale' => $targetLocale, 'redirect' => request()->getRequestUri()])
+            : url($targetLocale . $pathWithoutLocale . (request()->getQueryString() ? '?' . request()->getQueryString() : ''));
     @endphp
     <!-- JSON-LD Schema (Structured Data for Google) -->
     <script type="application/ld+json">
@@ -165,6 +172,9 @@
         @keyframes pulse-gold {
             0%, 100% { filter: drop-shadow(0 0 2px rgba(106, 143, 59, 0.4)); }
             50% { filter: drop-shadow(0 0 8px rgba(200, 163, 86, 0.6)); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
         }
     </style>
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -463,14 +473,13 @@
                                  x-transition:enter-start="opacity-0 scale-95 -translate-y-2" 
                                  x-transition:enter-end="opacity-100 scale-100 translate-y-0" 
                                  class="absolute {{ __('right-0') }} mt-2 w-36 bg-white rounded-xl shadow-xl border border-gray-100 py-1 z-[110] overflow-hidden">
-                                @php $switchPath = preg_replace('#^/(ar|fr|en)#', '', request()->getPathInfo()) ?: '/'; @endphp
-                                <a href="{{ url('ar' . $switchPath) }}" class="flex items-center gap-2 px-4 py-2 text-xs font-bold text-gray-700 hover:bg-[#6A8F3B]/10 hover:text-[#6A8F3B] transition {{ app()->getLocale()==='ar' ? 'bg-gray-50 text-[#6A8F3B]' : '' }}">
+                                <a href="{{ $languageSwitchUrl('ar') }}" class="flex items-center gap-2 px-4 py-2 text-xs font-bold text-gray-700 hover:bg-[#6A8F3B]/10 hover:text-[#6A8F3B] transition {{ app()->getLocale()==='ar' ? 'bg-gray-50 text-[#6A8F3B]' : '' }}">
                                     <span class="text-sm">🇹🇳</span> العربية (AR)
                                 </a>
-                                <a href="{{ url('fr' . $switchPath) }}" class="flex items-center gap-2 px-4 py-2 text-xs font-bold text-gray-700 hover:bg-[#6A8F3B]/10 hover:text-[#6A8F3B] transition {{ app()->getLocale()==='fr' ? 'bg-gray-50 text-[#6A8F3B]' : '' }}">
+                                <a href="{{ $languageSwitchUrl('fr') }}" class="flex items-center gap-2 px-4 py-2 text-xs font-bold text-gray-700 hover:bg-[#6A8F3B]/10 hover:text-[#6A8F3B] transition {{ app()->getLocale()==='fr' ? 'bg-gray-50 text-[#6A8F3B]' : '' }}">
                                     <span class="text-sm">🇫🇷</span> Français (FR)
                                 </a>
-                                <a href="{{ url('en' . $switchPath) }}" class="flex items-center gap-2 px-4 py-2 text-xs font-bold text-gray-700 hover:bg-[#6A8F3B]/10 hover:text-[#6A8F3B] transition {{ app()->getLocale()==='en' ? 'bg-gray-50 text-[#6A8F3B]' : '' }}">
+                                <a href="{{ $languageSwitchUrl('en') }}" class="flex items-center gap-2 px-4 py-2 text-xs font-bold text-gray-700 hover:bg-[#6A8F3B]/10 hover:text-[#6A8F3B] transition {{ app()->getLocale()==='en' ? 'bg-gray-50 text-[#6A8F3B]' : '' }}">
                                     <span class="text-sm">🇬🇧</span> English (EN)
                                 </a>
                             </div>
@@ -529,6 +538,14 @@
                                                 <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
                                             </div>
                                             <span class="font-medium text-sm">{{ __('Admin Panel') }}</span>
+                                        </a>
+                                        <a href="{{ route('admin.pro-memberships.index') }}" class="group px-4 py-2.5 text-gray-700 hover:bg-amber-50 transition-all duration-200 flex items-center gap-3">
+                                            <span class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center text-blue-700 font-black">✓</span>
+                                            <span class="font-medium text-sm">{{ __('pro.admin_title') }}</span>
+                                        </a>
+                                        <a href="{{ route('admin.mill-price-offers.index') }}" class="group px-4 py-2.5 text-gray-700 hover:bg-emerald-50 transition-all duration-200 flex items-center gap-3">
+                                            <span class="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-700 font-black">د.ت</span>
+                                            <span class="font-medium text-sm">{{ __('mill_prices.admin.title') }}</span>
                                         </a>
                                         @endif
                                     </div>
@@ -628,6 +645,14 @@
                                     </div>
                                     <span>{{ __('Admin Panel') }}</span>
                                 </a>
+                                <a href="{{ route('admin.pro-memberships.index') }}" class="px-4 py-3 hover:bg-white/15 rounded-xl transition-all duration-200 flex items-center gap-3 font-medium text-white/90 hover:text-white group">
+                                    <span class="w-9 h-9 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-200 font-black">✓</span>
+                                    <span>{{ __('pro.admin_title') }}</span>
+                                </a>
+                                <a href="{{ route('admin.mill-price-offers.index') }}" class="px-4 py-3 hover:bg-white/15 rounded-xl transition-all duration-200 flex items-center gap-3 font-medium text-white/90 hover:text-white group">
+                                    <span class="w-9 h-9 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-200 font-black">د.ت</span>
+                                    <span>{{ __('mill_prices.admin.title') }}</span>
+                                </a>
                                 @endif
                             </div>
                             <div class="mt-2 pt-2 border-t border-white/20">
@@ -656,10 +681,9 @@
 
                         <!-- Language Switcher -->
                         <div class="mt-4 px-4 flex items-center justify-center gap-1 bg-white/10 rounded-xl p-1.5 mx-2">
-                            @php $mobileSwitchPath = preg_replace('#^/(ar|fr|en)#', '', request()->getPathInfo()) ?: '/'; @endphp
-                            <a href="{{ url('ar' . $mobileSwitchPath) }}" class="flex-1 text-center px-3 py-2 {{ __('text-white/80 hover:text-white hover:bg-white/10') }} rounded-lg font-bold text-xs transition-all duration-200">العربية</a>
-                            <a href="{{ url('fr' . $mobileSwitchPath) }}" class="flex-1 text-center px-3 py-2 {{ app()->getLocale()==='fr' ? 'bg-white text-[#6A8F3B] shadow-sm' : 'text-white/80 hover:text-white hover:bg-white/10' }} rounded-lg font-bold text-xs transition-all duration-200">Français</a>
-                            <a href="{{ url('en' . $mobileSwitchPath) }}" class="flex-1 text-center px-3 py-2 {{ app()->getLocale()==='en' ? 'bg-white text-[#6A8F3B] shadow-sm' : 'text-white/80 hover:text-white hover:bg-white/10' }} rounded-lg font-bold text-xs transition-all duration-200">English</a>
+                            <a href="{{ $languageSwitchUrl('ar') }}" class="flex-1 text-center px-3 py-2 {{ __('text-white/80 hover:text-white hover:bg-white/10') }} rounded-lg font-bold text-xs transition-all duration-200">العربية</a>
+                            <a href="{{ $languageSwitchUrl('fr') }}" class="flex-1 text-center px-3 py-2 {{ app()->getLocale()==='fr' ? 'bg-white text-[#6A8F3B] shadow-sm' : 'text-white/80 hover:text-white hover:bg-white/10' }} rounded-lg font-bold text-xs transition-all duration-200">Français</a>
+                            <a href="{{ $languageSwitchUrl('en') }}" class="flex-1 text-center px-3 py-2 {{ app()->getLocale()==='en' ? 'bg-white text-[#6A8F3B] shadow-sm' : 'text-white/80 hover:text-white hover:bg-white/10' }} rounded-lg font-bold text-xs transition-all duration-200">English</a>
                         </div>
                     </div>
 
@@ -794,10 +818,9 @@
                 <p class="text-gray-400 mb-2">{{ __('Email') }}: <span dir="ltr" style="unicode-bidi: embed;">contact@zintoop.com</span></p>
                 <p class="text-gray-400 mb-4">{{ __('Phone') }}: <span dir="ltr" style="unicode-bidi: embed;">+216 25 777 926</span></p>
                 <div class="flex flex-wrap gap-2">
-                    @php $footerSwitchPath = preg_replace('#^/(ar|fr|en)#', '', request()->getPathInfo()) ?: '/'; @endphp
-                    <a href="{{ url('ar' . $footerSwitchPath) }}" class="px-2 py-1 {{ app()->getLocale()==='ar' ? 'bg-[#6A8F3B] text-white' : 'bg-gray-800 text-gray-300 hover:bg-gray-700' }} rounded text-xs transition-all">العربية</a>
-                    <a href="{{ url('fr' . $footerSwitchPath) }}" class="px-2 py-1 {{ app()->getLocale()==='fr' ? 'bg-[#6A8F3B] text-white' : 'bg-gray-800 text-gray-300 hover:bg-gray-700' }} rounded text-xs transition-all">FR</a>
-                    <a href="{{ url('en' . $footerSwitchPath) }}" class="px-2 py-1 {{ app()->getLocale()==='en' ? 'bg-[#6A8F3B] text-white' : 'bg-gray-800 text-gray-300 hover:bg-gray-700' }} rounded text-xs transition-all">EN</a>
+                    <a href="{{ $languageSwitchUrl('ar') }}" class="px-2 py-1 {{ app()->getLocale()==='ar' ? 'bg-[#6A8F3B] text-white' : 'bg-gray-800 text-gray-300 hover:bg-gray-700' }} rounded text-xs transition-all">العربية</a>
+                    <a href="{{ $languageSwitchUrl('fr') }}" class="px-2 py-1 {{ app()->getLocale()==='fr' ? 'bg-[#6A8F3B] text-white' : 'bg-gray-800 text-gray-300 hover:bg-gray-700' }} rounded text-xs transition-all">FR</a>
+                    <a href="{{ $languageSwitchUrl('en') }}" class="px-2 py-1 {{ app()->getLocale()==='en' ? 'bg-[#6A8F3B] text-white' : 'bg-gray-800 text-gray-300 hover:bg-gray-700' }} rounded text-xs transition-all">EN</a>
                 </div>
             </div>
         </div>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القانون الأساسي المحيّن - شركة منصة الزين لزيت الزيتون التونسي (ZinToop SUARL)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #15803d;
+            --primary-dark: #166534;
+            --accent-gold: #b45309;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Amiri', 'Tajawal', serif;
+            background: #f1f5f9;
+            color: var(--text-dark);
+            line-height: 1.48;
+            font-size: 12px;
+            padding: 20px 10px;
+        }
+
+        /* Top control bar */
+        .no-print-bar {
+            max-width: 840px;
+            margin: 0 auto 16px auto;
+            background: #1e293b;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-family: 'Tajawal', sans-serif;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-print {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 13.5px;
+            transition: all 0.2s;
+        }
+
+        .btn-print:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .capital-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 12px;
+            border-radius: 6px;
+        }
+
+        .capital-switch select {
+            background: #fff;
+            color: #0f172a;
+            border: none;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* Pages structure */
+        .statut-page {
+            max-width: 840px;
+            margin: 0 auto 24px auto;
+            background: #ffffff;
+            padding: 28px 40px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        /* Header */
+        .page-header {
+            border-bottom: 2px solid #0f172a;
+            padding-bottom: 6px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title-box h1 {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 2px;
+        }
+
+        .header-title-box p {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+        }
+
+        .header-badge {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-align: center;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+            color: #334155;
+            line-height: 1.3;
+        }
+
+        /* Preamble */
+        .preamble-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-right: 3px solid var(--primary);
+            padding: 6px 12px;
+            margin-bottom: 8px;
+            font-size: 11.5px;
+            line-height: 1.5;
+            border-radius: 0 4px 4px 0;
+            text-align: justify;
+        }
+
+        /* Chapters and Articles */
+        .chapter-title {
+            background: #e2e8f0;
+            color: #0f172a;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 2px 8px;
+            margin: 6px 0 4px 0;
+            border-radius: 3px;
+            display: inline-block;
+            text-transform: uppercase;
+        }
+
+        .article-block {
+            margin-bottom: 5px;
+            text-align: justify;
+            font-size: 11px;
+            line-height: 1.45;
+        }
+
+        .article-title {
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 800;
+            color: var(--primary-dark);
+            font-size: 11.5px;
+            margin-left: 4px;
+        }
+
+        .sub-bullet {
+            padding-right: 14px;
+            margin-top: 2px;
+        }
+
+        .highlight-new {
+            background: #f0fdf4;
+            border-right: 2px solid var(--primary);
+            padding: 3px 8px;
+            margin: 3px 0;
+            font-size: 10.5px;
+            line-height: 1.4;
+            color: #14532d;
+        }
+
+        /* Signatures */
+        .signatures-section {
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px dashed var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .signature-box {
+            text-align: center;
+            min-width: 240px;
+        }
+
+        .page-footer {
+            margin-top: 8px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 4px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 9.5px;
+            color: #64748b;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        /* Print Settings for exactly 2 pages (Recto / Verso) */
+        @page {
+            size: A4 portrait;
+            margin: 8mm 10mm 8mm 10mm;
+        }
+
+        @media print {
+            html, body {
+                background: white;
+                padding: 0;
+                margin: 0;
+                font-size: 10.8px;
+                line-height: 1.42;
+            }
+
+            .no-print-bar {
+                display: none !important;
+            }
+
+            .statut-page {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+                width: 100% !important;
+                page-break-after: always;
+                break-after: page;
+                height: 98vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+
+            .statut-page:last-child {
+                page-break-after: avoid;
+                break-after: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR (SCREEN ONLY) -->
+    <div class="no-print-bar">
+        <div>
+            <strong>القانون الأساسي المحين (Statuts Mis à Jour)</strong> — مهيّأ ومضغوط للطباعة في <strong>صفحتين فقط (ورقة واحدة وجه وقفا Recto/Verso)</strong> دون حذف أي بند.
+        </div>
+        <div style="display: flex; gap: 12px; align-items: center;">
+            <div class="capital-switch">
+                <label for="capitalSelect">مبلغ رأس المال :</label>
+                <select id="capitalSelect" onchange="toggleCapital(this.value)">
+                    <option value="22000" selected>22,000 د.ت (بعد الترفيع بالمحضر)</option>
+                    <option value="1000">1,000 د.ت (رأس المال الأصلي)</option>
+                </select>
+            </div>
+            <button class="btn-print" onclick="window.print()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                <span>طباعة (2 صفحات Recto-Verso)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PAGE 1 : الأبواب 1، 2، 3 (الفصول من 1 إلى 15) -->
+    <!-- ========================================== -->
+    <div class="statut-page" id="page1">
+        <div>
+            <!-- HEADER -->
+            <div class="page-header">
+                <div class="header-title-box">
+                    <h1>القانون الأساسي المحيّن لشركة الشخص الواحد ذات المسؤولية المحدودة</h1>
+                    <p>“ZINTOOP” EZZINE TUNISIAN OLIVE OIL PLATFORM • شركة منصة الزين لزيت الزيتون التونسي (SUARL)</p>
+                </div>
+                <div class="header-badge">
+                    نظام أساسي محيّن<br>
+                    <strong>(Statuts Mis à Jour)</strong><br>
+                    المعرف: 1969552S
+                </div>
+            </div>
+
+            <!-- PREAMBLE -->
+            <div class="preamble-box">
+                <strong>بين الموقع أسفله:</strong> السيد <strong>حمدي الزين</strong>، تونسي الجنسية، المولود في 29/04/1988، صاحب بطاقة التعريف الوطنية رقم <strong>07712882</strong>، القاطن بـ نهج قابس، حي ريم المنصورة، القيروان.<br>
+                <strong>تم الاتفاق والتنقيح بمقتضى محضر الجلسة العامة الخارقة للعادة على ما يلي:</strong>
+            </div>
+
+            <!-- الباب الأول -->
+            <div class="chapter-title">الباب الأول: الشكل - التسمية - الغرض - المقر - المدة</div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 1: الشكل القانوني —</span>
+                تكونت بمقتضى هذا القانون الأساسي شركة ذات مسؤولية محدودة يديرها شريك وحيد (SUARL)، تخضع لأحكام مجلة الشركات التجارية التونسية (وخاصة الفصول من 148 إلى 159) وللقوانين الجاري بها العمل، وكذلك لهذا القانون الأساسي. يمكن لهذه الشركة أن تتحول لاحقاً إلى شركة ذات مسؤولية محدودة (SARL) متعددة الشركاء بمجرد دخول شريك جديد، دون الحاجة لإنشاء شخص معنوي جديد، بل يكتفى بتنقيح القانون الأساسي.
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 2: غرض الشركة (الموضوع الاجتماعي المحين) —</span>
+                تهدف الشركة، سواء في الجمهورية التونسية أو في الخارج، إلى القيام بالأنشطة التالية التي تعتمد أساساً على التكنولوجيا الحديثة والابتكار:
+                <div class="sub-bullet">• <strong>تطوير واستغلال منصة رقمية متكاملة (Marketplace & Brokerage Platform)</strong> للوساطة التجارية وتسويق منتجات زيت الزيتون التونسي، بهدف ربط كافة أطراف منظومة الإنتاج (منتجين، معاصر، معبئين) بالحرفاء والمشترين (B2B و B2C) محلياً ودولياً.</div>
+                <div class="sub-bullet">• <strong>استعمال الذكاء الاصطناعي (AI) والتكنولوجيات الحديثة</strong> في خدمات "البراندينغ" (Branding)، ومطابقة المواصفات الفنية، وضمان الجودة، وتتبع سلاسل القيمة (Traceability).</div>
+                <div class="sub-bullet">• <strong>تقديم خدمات التسويق الرقمي المتخصصة</strong>، بما في ذلك توليد العملاء المحتملين (Leads Generation)، إدارة الطلبات، وإبراز العروض الترويجية عبر المنصة.</div>
+                <div class="sub-bullet">• <strong>خدمات التصميم والهوية البصرية:</strong> ابتكار العلامات التجارية، تصميم الملصقات (Packaging Design)، والمرافقة في إجراءات تسجيل وحماية الملكية الفكرية.</div>
+                <div class="sub-bullet">• <strong>استغلال العلامات التجارية المملوكة للشركة</strong> وترخيص استعمالها (Licensing) لفائدة المنتجين والمعبئين مقابل إتاوات (Royalties).</div>
+                <div class="highlight-new">
+                    • <strong>تقديم الخدمات الفلاحية والميكانيكية والتكنولوجية المتطورة (نشاط مضاف بموجب محضر الجلسة العامة الخارقة للعادة):</strong> المكننة الحديثة لجني الزيتون وجمع المحصول، تقليم وتهذيب وتجديد وهيكلة الأشجار المثمرة (زبيرة الزيتون)، خدمات الدرون الفلاحي والتصوير الجوي والمسح الرقمي، والتقييم الفني الميداني للصابة وتقدير المحاصيل وإعداد تقارير الخبرة.
+                </div>
+                <div class="sub-bullet">• <strong>القيام بكل العمليات التجارية، الصناعية، المالية، المنقولة أو العقارية</strong> التي ترتبط مباشرة أو بصفة غير مباشرة بالغرض المذكور أعلاه أو من شأنها تسهيل نموه وتطويره.</div>
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 3: التسمية الاجتماعية —</span>
+                تتخذ الشركة تسمية تجارية: <strong>"منصة الزين لزيت الزيتون التونسي"</strong> وباللاتينية: <strong>"ZINTOOP" EZZINE TUNISIAN OLIVE OIL PLATFORM</strong>. يجب أن تسبق هذه التسمية أو تليها مباشرة عبارة "شركة شخص واحد ذات مسؤولية محدودة" أو الحروف الأولى (S.U.A.R.L) وبيان مبلغ رأس المال الاجتماعي في كافة الوثائق الصادرة عن الشركة.
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 4: المقر الاجتماعي —</span>
+                حُدد المقر الاجتماعي للشركة بـ: <strong>فيلا HUB، حدائق الخضراوي، حي ابن الجزار، س1، حي دار الأمان، 3140 القيروان الشمالية، الجمهورية التونسية</strong>. ويمكن نقله إلى أي مكان آخر في نفس الولاية بقرار من الوكيل، أو إلى ولاية أخرى بقرار من الشريك الوحيد وفقاً للإجراءات القانونية.
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 5: المدة —</span>
+                حددت مدة الشركة بـ تسعة وتسعين (99) عاماً، تبتدئ من تاريخ تسجيلها بالسجل الوطني للمؤسسات، ما لم يقع حلها قبل ذلك أو التمديد فيها.
+            </div>
+
+            <!-- الباب الثاني -->
+            <div class="chapter-title">الباب الثاني: رأس المال - الحصص</div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 6: رأس المال الاجتماعي —</span>
+                <span id="txtCapFasl6">حُدد رأس مال الشركة بمبلغ <strong>اثنان وعشرون ألف دينار تونسي (22,000 د.ت)</strong> بعد الترفيع فيه بمقتضى محضر الجلسة العامة الخارقة للعادة.</span>
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 7: الاكتتاب والتحرير —</span>
+                تم الاكتتاب في رأس المال بالكامل وتحريره نقداً من طرف الشريك الوحيد السيد حمدي الزين، وقد تم إيداع المبلغ بحساب بنكي خاص بالشركة (أو سيتم إيداعه واستعماله وفق الآجال والإجراءات القانونية والمحاسبية).
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 8: توزيع الحصص —</span>
+                <span id="txtCapFasl8">قُسم رأس المال إلى <strong>ألفين ومائتي (2,200) حصة اجتماعية</strong> متساوية، قيمة كل واحدة منها عشرة دنانير (10 د.ت)، مرقمة من 1 إلى 2,200، وهي مملوكة بالكامل للشريك الوحيد: <strong>السيد حمدي الزين: 2,200 حصة</strong> (المجموع: 2,200 حصة).</span>
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 9: حقوق الحصص —</span>
+                تخول كل حصة الحق في ملكية أصول الشركة وفي توزيع الأرباح وفي فائض التصفية بنسبة تعادل جزء رأس المال الذي تمثله. الشريك الوحيد مسؤول فقط عن ديون الشركة في حدود مساهمته في رأس المال.
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 10: انتقال الحصص —</span>
+                • <strong>بين الأحياء:</strong> في صورة دخول شركاء جدد (سواء تونسيين أو أجانب)، يتم تفويت الحصص بموجب عقد خطي مسجل. يجب المصادقة على دخول شركاء جدد وتعديل القانون الأساسي ليصبح (SARL).<br>
+                • <strong>عن طريق الإرث:</strong> تنتقل الحصص بحرية إلى الورثة. في حالة تعدد الورثة، يجب عليهم تعيين ممثل واحد تجاه الشركة لممارسة حقوقهم.
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 11: عدم تجزئة الحصص —</span>
+                الحصص غير قابلة للتجزئة تجاه الشركة. لا تعترف الشركة إلا بمالك واحد لكل حصة اجتماعية.
+            </div>
+
+            <!-- الباب الثالث -->
+            <div class="chapter-title">الباب الثالث: الإدارة والتسيير</div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 12: التعيين والمدة —</span>
+                تدار الشركة من قبل وكيل (Gérant) أو أكثر، يختارون من بين الشركاء أو من غيرهم. عُيّن السيد <strong>حمدي الزين</strong> (المذكور أعلاه) وكيلاً للشركة لمدة غير محددة.
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 13: سلطات الوكيل —</span>
+                يتمتع الوكيل بأوسع السلطات للتصرف باسم الشركة في جميع الظروف، والقيام بكافة العمليات التي تدخل ضمن موضوع الشركة، ومنها على سبيل المثال لا الحصر: إدارة المنصة الرقمية والتعاقد مع المطورين والمزودين؛ إبرام عقود الشراكة، البيع، الشراء، والترخيص؛ فتح الحسابات البنكية والبريدية وتشغيلها؛ انتداب الموظفين وتحديد أجورهم وفصلهم؛ تمثيل الشركة أمام المحاكم والإدارات العمومية والخاصة وهياكل الاستثمار (APII, Label Startup, APIA, CRDA).
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 14: مسؤولية الوكيل —</span>
+                الوكيل مسؤول تجاه الشركة وتجاه الغير عن مخالفته للقوانين أو لهذا القانون الأساسي أو عن أي خطأ في التسيير وفقاً للقانون الجاري به العمل.
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 15: مراقب الحسابات —</span>
+                تعيين مراقب حسابات ليس إجبارياً طالما أن الشركة لم تتجاوز الحدود القصوى المنصوص عليها في مجلة الشركات التجارية. ومع ذلك، يمكن للشريك الوحيد تعيين مراقب حسابات إذا رأى ضرورة لذلك أو لتعزيز شفافية الشركة أمام المستثمرين الأجانب مستقبلاً.
+            </div>
+        </div>
+
+        <div class="page-footer">
+            <span>شركة «منصة الزين لزيت الزيتون التونسي» (ZINTOOP SUARL) • المعرف الجبائي: 1969552S</span>
+            <span>الصفحة 1 من 2</span>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PAGE 2 : الأبواب 4، 5، 6، 7 (الفصول 16 إلى 28) + الإمضاء -->
+    <!-- ========================================== -->
+    <div class="statut-page" id="page2">
+        <div>
+            <!-- HEADER PAGE 2 -->
+            <div class="page-header">
+                <div class="header-title-box">
+                    <h1>تابع القانون الأساسي المحيّن لشركة (ZINTOOP SUARL)</h1>
+                    <p>شركة الشخص الواحد ذات المسؤولية المحدودة • المقر الاجتماعي: القيروان • المعرف: 1969552S</p>
+                </div>
+                <div class="header-badge">
+                    الصفحة 2 / 2<br>
+                    <strong>(Suite & Fin)</strong>
+                </div>
+            </div>
+
+            <!-- الباب الرابع -->
+            <div class="chapter-title">الباب الرابع: قرارات الشريك الوحيد</div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 16: صلاحيات الشريك الوحيد —</span>
+                يمارس الشريك الوحيد جميع السلطات والصلاحيات المخولة للجلسات العامة (العادية والاستثنائية) في الشركات متعددة الشركاء. وهو الذي يصادق على الحسابات السنوية، ويقرر توزيع الأرباح، ويعدل القانون الأساسي، ويقرر الزيادة أو التخفيض في رأس المال.
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 17: تدوين القرارات —</span>
+                يجب تدوين القرارات التي يتخذها الشريك الوحيد في سجل خاص مرقم ومؤشر عليه من قبل كتابة المحكمة المختصة أو السجل الوطني للمؤسسات، ويتم الاحتفاظ به في مقر الشركة.
+            </div>
+
+            <!-- الباب الخامس -->
+            <div class="chapter-title">الباب الخامس: السنة المالية - الحسابات - الأرباح</div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 18: السنة المالية —</span>
+                تبدأ السنة المالية في الأول من جانفي وتنتهي في 31 ديسمبر من كل سنة. استثناء: تبدأ السنة المالية الأولى من تاريخ التسجيل القانوني للشركة وتنتهي في 31 ديسمبر من نفس السنة.
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 19: الجرد والحسابات السنوية —</span>
+                عند نهاية كل سنة مالية، يقوم الوكيل بإعداد جرد لأصول وخصوم الشركة، ويعد القوائم المالية (الموازنة، قائمة الدخل، والتدفقات النقدية) وتقرير التصرف، ويعرضها للمصادقة في أجل أقصاه 6 أشهر من تاريخ ختم السنة المالية.
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 20: تخصيص وتوزيع الأرباح —</span>
+                الأرباح الصافية هي ناتج العائدات الصافية بعد طرح كافة المصاريف والأعباء والاهتلاكات. يوزع الربح الصافي كالآتي:
+                <div class="sub-bullet">• تقتطع نسبة 5% لتكوين الرصيد الاحتياطي القانوني، ويتوقف هذا الاقتطاع عندما يبلغ الاحتياطي عُشر (1/10) رأس المال.</div>
+                <div class="sub-bullet">• الباقي يوضع تحت تصرف الشريك الوحيد ليقرر: سحبه كأرباح (Dividendes)، ترحيله للسنة القادمة (Report à nouveau)، أو تكوين احتياطيات اختيارية لتقوية المركز المالي للشركة.</div>
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 21: تغيير رأس المال —</span>
+                يمكن الزيادة في رأس المال (نقداً أو عيناً) أو التخفيض فيه بقرار من الشريك الوحيد، وفقاً للشروط والضوابط المنصوص عليها قانوناً.
+            </div>
+
+            <!-- الباب السادس -->
+            <div class="chapter-title">الباب السادس: التحول - الحل - التصفية - النزاعات</div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 22: تحول الشركة —</span>
+                إذا تعدد الشركاء لأي سبب (بيع حصص، إدخال مستثمرين...)، تتحول الشركة تلقائياً إلى شركة ذات مسؤولية محدودة (SARL) وتخضع للأحكام المنظمة لذلك دون أن يترتب على ذلك إنشاء شخص معنوي جديد.
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 23: حل الشركة —</span>
+                لا تنحل الشركة بوفاة الشريك الوحيد أو إفلاسه أو فقدانه لأهليته، بل تستمر مع ورثته أو ممثليه. تنحل الشركة بقرار من الشريك الوحيد، أو بانتهاء مدتها، أو بالخسارة لكامل رأس المال وما فوق وفقاً للفصل 388 من مجلة الشركات التجارية، أو بحكم قضائي.
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 24: التصفية —</span>
+                عند انحلال الشركة، تعتبر في حالة تصفية. يعين الشريك الوحيد مصفياً (قد يكون هو الوكيل نفسه) ويحدد صلاحياته. توزع الأموال الصافية بعد خلاص الديون على الشريك الوحيد.
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 25: النزاعات —</span>
+                كل نزاع قد ينشأ خلال مدة الشركة أو أثناء تصفيتها بين الشريك والغير، أو فيما يخص الشؤون الاجتماعية، يكون من اختصاص محاكم مقر الشركة (محكمة القيروان)، ما لم ينص القانون على خلاف ذلك.
+            </div>
+
+            <!-- الباب السابع -->
+            <div class="chapter-title">الباب السابع: أحكام ختامية</div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 26: الإشهار —</span>
+                تودع نسخة من هذا القانون الأساسي المحين بالسجل الوطني للمؤسسات (RNE)، ويتم القيام بجميع إجراءات الإشهار والتحيين القانونية المطلوبة.
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 27: الشخصية المعنوية —</span>
+                تكتسب الشركة الشخصية المعنوية ابتداءً من تاريخ تسجيلها بالسجل الوطني للمؤسسات، وتواصل التمتع بها بكافة حقوقها والتزاماتها القانونية بعد هذا التحيين.
+            </div>
+
+            <div class="article-block">
+                <span class="article-title">الفصل 28: التعهد بالأعمال المنجزة لحساب الشركة —</span>
+                يصادق الشريك الوحيد والوكيل بموجب هذا القانون على جميع الالتزامات والمصاريف والتعاقدات التي تم صرفها وإبرامها لحساب الشركة ومشاريعها وتوسعاتها الميدانية والتقنية. وتتحمل الشركة هذه المصاريف وتقيد في حساباتها وفقاً للتشريع الجاري به العمل.
+            </div>
+
+            <!-- SIGNATURES -->
+            <div class="signatures-section">
+                <div>
+                    <p style="font-size: 11px; color: #475569;">حُرر بالقيروان في: ...... / ...... / 2026</p>
+                    <p style="font-size: 10.5px; color: #64748b;">(في نظائر أصلية قانونية مودعة لدى RNE ومصالح الجباية)</p>
+                </div>
+                <div class="signature-box">
+                    <p style="font-size: 12px; font-weight: 800; color: #0f172a;">الوكيل والشريك الوحيد</p>
+                    <p style="font-size: 12px; font-weight: 700; color: var(--primary-dark);">السيد حمدي الزين</p>
+                    <p style="font-size: 10.5px; color: #475569;">صاحب ب.ت.و رقم: 07712882</p>
+                    <div style="margin-top: 15px; border-bottom: 1.5px dotted #94a3b8; width: 180px; margin-right: auto; margin-left: auto;"></div>
+                    <p style="font-size: 10px; color: #64748b; margin-top: 4px;">(الإمضاء والتعريف به)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-footer">
+            <span>شركة «منصة الزين لزيت الزيتون التونسي» (ZINTOOP SUARL) • المعرف الجبائي: 1969552S</span>
+            <span>الصفحة 2 من 2 • نهاية القانون الأساسي المحين</span>
+        </div>
+    </div>
+
+    <script>
+        function toggleCapital(val) {
+            const txt6 = document.getElementById('txtCapFasl6');
+            const txt8 = document.getElementById('txtCapFasl8');
+            if (val === '22000') {
+                txt6.innerHTML = 'حُدد رأس مال الشركة بمبلغ <strong>اثنان وعشرون ألف دينار تونسي (22,000 د.ت)</strong> بعد الترفيع فيه بمقتضى محضر الجلسة العامة الخارقة للعادة.';
+                txt8.innerHTML = 'قُسم رأس المال إلى <strong>ألفين ومائتي (2,200) حصة اجتماعية</strong> متساوية، قيمة كل واحدة منها عشرة دنانير (10 د.ت)، مرقمة من 1 إلى 2,200، وهي مملوكة بالكامل للشريك الوحيد: <strong>السيد حمدي الزين: 2,200 حصة</strong> (المجموع: 2,200 حصة).';
+            } else {
+                txt6.innerHTML = 'حُدد رأس مال الشركة بمبلغ <strong>ألف دينار تونسي (1,000 د.ت)</strong>.';
+                txt8.innerHTML = 'قُسم رأس المال إلى <strong>مائة (100) حصة اجتماعية</strong>، قيمة كل واحدة منها عشرة دنانير (10 د.ت)، مرقمة من 1 إلى 100، وهي مملوكة بالكامل للشريك الوحيد: <strong>السيد حمدي الزين: 100 حصة</strong> (المجموع: 100 حصة).';
+            }
+        }
+    </script>
+</body>
+</html>

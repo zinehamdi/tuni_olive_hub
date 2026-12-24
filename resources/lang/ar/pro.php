@@ -1,0 +1,23 @@
+<?php
+return [
+    'verified_badge' => 'عضو Pro موثّق',
+    'membership_title' => 'عضوية Pro',
+    'benefits' => 'إعلان مميز لشهر، نشر على صفحة Facebook ZinToop، سعر الباز المحلي، تنبيهات بالعروض الجديدة ورسائل بتغيّر الأسعار.',
+    'monthly' => 'شهري', 'annual' => 'سنوي', 'per_month' => '39 د.ت / شهر', 'per_year' => '390 د.ت / سنة',
+    'request' => 'اطلب عضوية Pro', 'modal_title' => 'طلب عضوية Pro بالتحويل البنكي',
+    'modal_intro' => 'حوّل المبلغ وارفع وصل التحويل. نتصلوا بيك أو نراسلوك على WhatsApp للتأكيد.',
+    'bank_details' => 'بيانات تحويل ZinToop', 'beneficiary' => 'المستفيد', 'rib' => 'RIB', 'iban' => 'IBAN', 'bic' => 'BIC / SWIFT',
+    'phone' => 'رقم الهاتف للتأكيد بالاتصال أو WhatsApp', 'reference' => 'مرجع التحويل (اختياري)',
+    'receipt' => 'ارفع وصل التحويل (صورة أو PDF، أقصى حجم 5 ميغابايت)',
+    'submit' => 'أرسل الوصل للتأكيد', 'login' => 'سجّل الدخول لطلب Pro',
+    'admin_title' => 'مراجعة تحويلات عضوية Pro', 'user' => 'المستخدم', 'contact' => 'الاتصال', 'plan' => 'الباقة',
+    'amount' => 'المبلغ', 'bank_reference' => 'مرجع التحويل', 'proof' => 'وصل التحويل', 'status' => 'الحالة',
+    'review' => 'المراجعة', 'view_proof' => 'شاهد الوصل', 'whatsapp' => 'WhatsApp', 'approve' => 'اقبل وفعّل', 'reject' => 'ارفض',
+    'updated' => 'تحدّث طلب Pro.', 'submitted' => 'وصلنا وصل التحويل. باش نتصلوا بيك أو نراسلوك على WhatsApp للتأكيد قبل تفعيل Pro.',
+    'pending_exists' => 'عندك طلب Pro آخر مازال قيد المراجعة.',
+    'pending' => 'قيد المراجعة', 'approved' => 'مفعّل', 'rejected' => 'مرفوض',
+    'media_filming' => 'تصوير وتعريف بالمعصرة أو الضيعة', 'media_filming_price' => '450–700 د.ت / زيارة',
+    'media_reel' => 'مونتاج فيديو ترويجي أو Reel', 'media_reel_price' => '120–250 د.ت / فيديو',
+    'media_management' => 'إدارة صفحات التواصل الاجتماعي', 'media_management_price' => '350–500 د.ت / شهر',
+    'baz_private' => 'سعر الباز المحلي',
+];

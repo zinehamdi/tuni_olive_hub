@@ -178,10 +178,11 @@
                         <div class="text-center sm:text-start shrink-0">
                             <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 flex items-center justify-center sm:justify-start gap-2">
                                 <span>{{ $user->name }}</span>
-                                @if($user->trust_score > 80)
-                                    <span title="{{ __('حساب موثق وموثوق') }}">
-                                        <svg class="w-6 h-6 text-blue-500 shadow-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                                    </span>
+                                @if($user->is_verified)
+                                    <span title="{{ __('Verified') }}" class="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-blue-800 ring-1 ring-blue-100"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1.7 12.1 3l2.5-.2 1 2.3 2.1 1.4-.7 2.4.7 2.4-2.1 1.4-1 2.3-2.5-.2-2.1 1.3-2.1-1.3-2.5.2-1-2.3-2.1-1.4.7-2.4-.7-2.4 2.1-1.4 1-2.3 2.5.2L10 1.7Zm3.4 6.2a1 1 0 0 0-1.5-1.3l-2.8 3.2-1.1-1.1a1 1 0 1 0-1.4 1.4l1.8 1.8a1 1 0 0 0 1.5-.1l3.5-3.9Z" clip-rule="evenodd"/></svg>{{ __('Verified') }}</span>
+                                @endif
+                                @if($user->hasActiveProMembership())
+                                    <span title="ZinToop Pro" class="rounded-full bg-[#fbf5e3] px-2.5 py-1 text-[10px] font-black uppercase tracking-wide text-[#74591d] ring-1 ring-[#eadcae]">Pro</span>
                                 @endif
                             </h1>
                         </div>

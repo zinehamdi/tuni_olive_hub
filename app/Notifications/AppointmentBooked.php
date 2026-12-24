@@ -24,11 +24,24 @@ class AppointmentBooked extends Notification
 
     public function toArray($notifiable)
     {
+        $url = route('admin.marketing.index');
+        try {
+            if ($this->appointment->id) {
+                $url = route('admin.marketing.edit', $this->appointment->id);
+            }
+        } catch (\Throwable $e) {
+            // fallback to dashboard if route unavailable
+        }
+
         return [
             'appointment_id' => $this->appointment->id,
-            'body' => __('Your appointment has been booked successfully! We will contact you soon.'),
+            'body' => __('New service appointment from :name (:phone) — :budget TND', [
+                'name' => $this->appointment->name,
+                'phone' => $this->appointment->phone,
+                'budget' => number_format((float) $this->appointment->total_budget, 0),
+            ]),
             'type' => 'appointment',
-            'url' => route('dashboard') // Or a specific appointment view if it exists
+            'url' => $url,
         ];
     }
 

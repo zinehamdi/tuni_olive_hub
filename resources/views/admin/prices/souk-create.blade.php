@@ -96,6 +96,8 @@
                         <!-- Price Range -->
                         <div class="grid grid-cols-2 gap-4">
                             <div>
+                                <label for="baz_price" class="block text-sm font-medium text-gray-700 mb-2">Pro baz price (TND)</label>
+                                <input type="number" step="0.01" min="0" name="baz_price" id="baz_price" value="{{ old('baz_price') }}" class="w-full rounded-lg border-gray-300">
                                 <label for="price_min" class="block text-sm font-medium text-gray-700 mb-2">
                                     أقل سعر <span class="text-red-500">*</span>
                                 </label>

@@ -36,7 +36,7 @@ Route::get('/auth/token-login', function (\Illuminate\Http\Request $request) {
 })->name('auth.token-login');
 
 // Language switcher — backward compat redirect to locale-prefixed URL
-Route::get('/lang/{locale}', function (string $locale) {
+Route::get('/lang/{locale}', function (\Illuminate\Http\Request $request, string $locale) {
     $supported = ['ar','fr','en'];
     if (!in_array($locale, $supported, true)) {
         $locale = config('app.fallback_locale', 'ar');
@@ -45,7 +45,16 @@ Route::get('/lang/{locale}', function (string $locale) {
     if (auth()->check() && auth()->user()->locale !== $locale) {
         auth()->user()->update(['locale' => $locale]);
     }
-    // Redirect to the same page with locale prefix
+    // Admin routes intentionally do not have locale-prefixed URLs. Keep admins
+    // on the current admin screen and let SetLocale read the saved session.
+    $returnTo = $request->query('redirect') ?: url()->previous();
+    $returnPath = parse_url($returnTo, PHP_URL_PATH) ?: '/';
+    if ($returnPath === '/admin' || str_starts_with($returnPath, '/admin/')) {
+        $returnQuery = parse_url($returnTo, PHP_URL_QUERY);
+        return redirect($returnPath . ($returnQuery ? '?' . $returnQuery : ''));
+    }
+
+    // Public pages keep their locale-prefixed URL.
     $previousPath = parse_url(url()->previous(), PHP_URL_PATH) ?? '/';
     $previousPath = preg_replace('#^/(ar|fr|en|es|zh|ja)#', '', $previousPath) ?: '/';
     return redirect('/' . $locale . $previousPath);
@@ -67,6 +76,7 @@ Route::middleware(['web', 'set.locale'])->group(function () {
             $topFeatured = \App\Models\Listing::with(['product', 'address', 'seller.addresses'])
                 ->where('status', 'active')
                 ->where('is_featured', true)
+                ->where(function ($query) { $query->whereNull('featured_until')->orWhere('featured_until', '>', now()); })
                 ->latest('updated_at')
                 ->take(6)
                 ->get();
@@ -178,6 +188,8 @@ Route::middleware(['web', 'set.locale'])->group(function () {
                     'id' => $seller->id,
                     'name' => $seller->name,
                     'display_name' => $seller->display_name ?? $seller->mill_name ?? $seller->packer_name ?? $seller->company_name ?? $seller->farm_name ?? $seller->name ?? '',
+                    'is_verified' => (bool) $seller->is_verified,
+                    'pro_verified' => $seller->hasActiveProMembership(),
                     'role' => $seller->role,
                     'profile_picture' => $seller->profile_picture,
                     'location' => $seller->location ?? $seller->farm_location ?? '',
@@ -217,6 +229,8 @@ Route::middleware(['web', 'set.locale'])->group(function () {
     Route::get('/carriers/search', [\App\Http\Controllers\LoadController::class, 'searchCarriers'])->name('carriers.search');
     Route::get('/transporter-requests/estimate', [\App\Http\Controllers\TransporterRequestController::class, 'estimate'])->name('transporter_requests.estimate');
     Route::view('/services/pricing', 'public.services_pricing')->name('services.pricing');
+    Route::get('/prices/mill-offer', [\App\Http\Controllers\MillPriceOfferController::class, 'create'])->name('prices.mill-offer.create');
+    Route::post('/prices/mill-offer', [\App\Http\Controllers\MillPriceOfferController::class, 'store'])->name('prices.mill-offer.store')->middleware('throttle:5,60');
     Route::get('/services/register', [\App\Http\Controllers\Auth\ServiceProviderRegisterController::class, 'create'])->name('services.register')->middleware('guest');
     Route::post('/services/register', [\App\Http\Controllers\Auth\ServiceProviderRegisterController::class, 'store'])->name('services.register.store')->middleware(['guest', 'throttle:30,1']);
     Route::get('/services/appointment/consultation', function(\Illuminate\Http\Request $request) {
@@ -234,6 +248,8 @@ Route::middleware(['web', 'set.locale'])->group(function () {
         $waUrl = "https://api.whatsapp.com/send/?phone=21625777926&text=" . urlencode($message);
         return redirect()->away($waUrl);
     })->name('services.appointment.consultation');
+    Route::post('/services/track-click', [\App\Http\Controllers\MarketingServiceController::class, 'trackClick'])->name('services.track_click');
+    Route::post('/services/book', [\App\Http\Controllers\MarketingServiceController::class, 'bookUnified'])->name('services.book');
     Route::get('/services/appointment/{service}', [\App\Http\Controllers\MarketingServiceController::class, 'appointmentForm'])->name('services.appointment');
     Route::post('/services/appointment/{service}', [\App\Http\Controllers\MarketingServiceController::class, 'submitAppointment'])->name('services.appointment.submit');
     Route::view('/contact', 'public.contact')->name('public.contact');
@@ -303,6 +319,7 @@ Route::middleware(['auth', 'set.locale'])->post('/user/{user}/toggle-follow', [\
 Route::middleware(['auth', 'set.locale'])->post('/user/{user}/toggle-like', [\App\Http\Controllers\UserInteractionController::class, 'toggleLike'])->name('user.toggle-like');
 
 Route::middleware(['auth', 'set.locale'])->group(function () {
+    Route::post('/pro-membership/requests', [\App\Http\Controllers\ProMembershipController::class, 'store'])->name('pro-membership.store')->middleware('throttle:5,1');
     Route::post('/stories', [StoryController::class, 'store'])->name('stories.store');
     Route::delete('/stories/{story}', [StoryController::class, 'destroy'])->name('stories.destroy');
     // Notifications
@@ -396,6 +413,11 @@ Route::middleware('set.locale')->group(function () {
 // Admin Routes - Rate limited to prevent abuse
 // Limit: 60 requests per minute per user
 Route::middleware(['auth', 'role:admin', 'set.locale', 'throttle:60,1'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/mill-price-offers', [\App\Http\Controllers\Admin\MillPriceOfferController::class, 'index'])->name('mill-price-offers.index');
+    Route::patch('/mill-price-offers/{millPriceOffer}', [\App\Http\Controllers\Admin\MillPriceOfferController::class, 'update'])->name('mill-price-offers.update');
+    Route::get('/pro-memberships', [\App\Http\Controllers\Admin\ProMembershipController::class, 'index'])->name('pro-memberships.index');
+    Route::get('/pro-memberships/{proMembershipRequest}/receipt', [\App\Http\Controllers\Admin\ProMembershipController::class, 'receipt'])->name('pro-memberships.receipt');
+    Route::patch('/pro-memberships/{proMembershipRequest}', [\App\Http\Controllers\Admin\ProMembershipController::class, 'update'])->name('pro-memberships.update');
     Route::get('/dashboard', [\App\Http\Controllers\AdminController::class, 'index'])->name('dashboard');
     Route::get('/social-studio', [\App\Http\Controllers\AdminController::class, 'socialStudio'])->name('social_studio');
     Route::get('/analytics/visitors', [\App\Http\Controllers\Admin\VisitorAnalyticsController::class, 'index'])->name('analytics.visitors');
@@ -424,6 +446,8 @@ Route::middleware(['auth', 'role:admin', 'set.locale', 'throttle:60,1'])->prefix
     });
 
     // Price Management - Souk Prices
+    Route::get('/prices/calculator-settings', [\App\Http\Controllers\Admin\PriceManagementController::class, 'calculatorSettings'])->name('prices.calculator-settings');
+    Route::put('/prices/calculator-settings', [\App\Http\Controllers\Admin\PriceManagementController::class, 'updateCalculatorSettings'])->name('prices.calculator-settings.update');
     Route::prefix('prices/souk')->name('prices.souk.')->group(function () {
         Route::get('/', [\App\Http\Controllers\Admin\PriceManagementController::class, 'indexSouk'])->name('index');
         Route::post('/refresh-dates', [\App\Http\Controllers\Admin\PriceManagementController::class, 'refreshSoukDates'])->name('refresh-dates');

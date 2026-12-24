@@ -262,6 +262,30 @@
 
     </section>
 
+    {{-- Featured ZinToop agricultural services --}}
+    <section class="mx-auto mt-8 max-w-7xl px-4 sm:mt-10" aria-labelledby="home-agri-services-title">
+        <div class="relative isolate overflow-hidden rounded-[2rem] border border-[#c8a356]/40 bg-[#102719] px-5 py-7 text-white shadow-xl sm:px-8 sm:py-9">
+            <div class="absolute inset-0 -z-20 bg-cover bg-center opacity-45" style="background-image:url('{{ asset('images/zitounroadbg-opt.jpg') }}')"></div>
+            <div class="absolute inset-0 -z-10 bg-gradient-to-l from-[#07180e]/95 via-[#102719]/85 to-[#173b24]/80"></div>
+            <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                <div class="max-w-3xl">
+                    <span class="inline-flex items-center gap-2 rounded-full border border-[#d7b768]/40 bg-white/10 px-3 py-1.5 text-xs font-black text-[#f1d58e]">🫒 {{ $curLocale === 'ar' ? 'خدمات جديدة للموسم' : ($curLocale === 'fr' ? 'Nouveaux services pour la saison' : 'New services for the season') }}</span>
+                    <h2 id="home-agri-services-title" class="mt-3 text-2xl font-black leading-tight sm:text-3xl">{{ $curLocale === 'ar' ? 'غراستك تستحق متابعة من أهل الميدان' : ($curLocale === 'fr' ? 'Votre oliveraie mérite un suivi de terrain' : 'Give your olive grove hands-on support') }}</h2>
+                    <p class="mt-2 max-w-2xl text-sm leading-6 text-white/80">{{ $curLocale === 'ar' ? 'دعم للغراسة، جني بالآلات، وتقليم حسب حاجة أرضك. خدمات تقدير الإنتاج وإحصاء الأشجار بالدرون قادمة قريبًا.' : ($curLocale === 'fr' ? 'Suivi des cultures, récolte mécanique et taille adaptés à votre parcelle. L’estimation de production et le comptage par drone arrivent bientôt.' : 'Crop support, mechanical harvesting, and pruning tailored to your grove. Yield estimates and drone tree counts are coming soon.') }}</p>
+                    <div class="mt-4 flex flex-wrap gap-2 text-[11px] font-bold text-white/90">
+                        @foreach($curLocale === 'ar' ? [['جني الزيتون بالآلات', false], ['تقليم الأشجار', false], ['تقدير الإنتاج · قريبًا', true], ['إحصاء بالدرون · قريبًا', true]] : ($curLocale === 'fr' ? [['Récolte mécanique', false], ['Taille des oliviers', false], ['Estimation · bientôt', true], ['Drone · bientôt', true]] : [['Mechanical harvest', false], ['Tree pruning', false], ['Yield estimates · soon', true], ['Drone count · soon', true]]) as [$serviceChip, $comingSoon])
+                            <span class="inline-flex items-center gap-2 rounded-full border border-white/15 {{ $comingSoon ? 'bg-white/5 text-white/65' : 'bg-white/10' }} px-3 py-1.5"><span class="h-1.5 w-1.5 rounded-full {{ $comingSoon ? 'bg-[#d7b768]' : 'bg-emerald-300' }}"></span>{{ $serviceChip }}</span>
+                        @endforeach
+                    </div>
+                </div>
+                <a href="{{ route('services.pricing') }}#agri-services" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-[#e5c46c] to-[#c8a356] px-6 py-4 text-sm font-black text-[#102719] shadow-lg transition hover:-translate-y-0.5 hover:brightness-110">
+                    {{ $curLocale === 'ar' ? 'اكتشف الخدمات واطلب عرض سعر' : ($curLocale === 'fr' ? 'Découvrir et demander un devis' : 'Explore services and request a quote') }}
+                    <span aria-hidden="true">←</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <!-- Live Deals & Opportunities Section -->
     @if(isset($deals) && $deals->count() > 0)
     <section id="deals" class="max-w-7xl mx-auto px-4 pt-10 pb-2 overflow-hidden">
@@ -724,12 +748,52 @@
                     </div>
                 </div>
 
+                {{-- Featured horizontal row for verified ZinToop Pro listings. --}}
+                <section x-show="filteredListings.some(listing => listing.seller?.pro_verified)" x-cloak class="mb-9 overflow-hidden rounded-[1.75rem] border border-[#d8c078]/40 bg-gradient-to-br from-[#f8f6eb] via-white to-[#edf4e8] p-4 shadow-sm sm:p-6" aria-labelledby="pro-listings-title">
+                    <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+                        <div>
+                            <span class="inline-flex items-center gap-2 rounded-full border border-[#d2b45f]/40 bg-[#fffaf0] px-3 py-1.5 text-[10px] font-black uppercase tracking-[.14em] text-[#72591b]">
+                                <svg class="h-4 w-4 text-[#b38b2d]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 2.8 2.8 5.1 5.8.9-4.2 4.1 1 5.8-5.4-2.8-5.3 2.8 1-5.8-4.2-4.1 5.8-.9L12 2.8Z" fill="currentColor"/><path d="m9 12.3 2 2 4.3-4.4" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                ZinToop Pro
+                            </span>
+                            <h2 id="pro-listings-title" class="mt-2 text-xl font-black text-[#173924] sm:text-2xl">{{ $curLocale === 'ar' ? 'عروض أعضاء Pro' : ($curLocale === 'fr' ? 'Offres des membres Pro' : 'Pro member offers') }}</h2>
+                            <p class="mt-1 text-xs leading-5 text-gray-600">{{ $curLocale === 'ar' ? 'تصفّح عروض أعضاء Pro في صف واحد، واسحب أفقيًا للمزيد.' : ($curLocale === 'fr' ? 'Parcourez les offres Pro sur une seule ligne et faites défiler pour en voir plus.' : 'Browse Pro listings in one row and scroll sideways to see more.') }}</p>
+                        </div>
+                        <span class="hidden items-center gap-2 text-xs font-bold text-[#6b7f57] sm:inline-flex"><span>{{ $curLocale === 'ar' ? 'اسحب للمزيد' : ($curLocale === 'fr' ? 'Défiler pour voir plus' : 'Scroll to explore') }}</span><svg class="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </div>
+
+                    <div class="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                        <template x-for="listing in filteredListings.filter(item => item.seller?.pro_verified).slice(0, 6)" :key="'pro-row-' + listing.id">
+                            <a :href="'/listings/' + listing.id" @click="saveBrowseState(listing)" class="group w-[78vw] max-w-[290px] shrink-0 snap-start overflow-hidden rounded-2xl border border-white bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#d2b45f]/70 hover:shadow-xl sm:w-[290px] lg:w-[calc((100%_-_5rem)/6)] lg:max-w-none">
+                                <div class="relative h-32 overflow-hidden bg-gradient-to-br from-[#143618] via-[#32633b] to-[#c5a24c] sm:h-36">
+                                    <template x-if="listing.media && listing.media.length > 0"><img :src="'/storage/' + listing.media[0]" :alt="listing.product?.variety || ''" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"></template>
+                                    <template x-if="!listing.media || listing.media.length === 0"><div class="grid h-full w-full place-items-center bg-[radial-gradient(circle_at_30%_25%,rgba(255,255,255,.18),transparent_32%),linear-gradient(135deg,#143618,#32633b_60%,#b99447)]"><svg class="h-20 w-20 text-white/85 drop-shadow-lg" viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M40 68V30m0 23L22 39m18 23 18-22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M39 34C22 33 18 22 21 13c13 0 22 7 21 21Zm4 10c15-1 21-10 18-19-13 0-20 7-18 19Zm-4 14C24 57 21 48 24 40c12 0 18 6 17 18Z" fill="#b9d887"/><circle cx="40" cy="46" r="3" fill="#f5d982"/></svg></div></template>
+                                    <span class="absolute start-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/70 bg-white/95 px-2.5 py-1 text-[10px] font-black text-[#74591d] shadow-sm">★ Pro</span>
+                                    <template x-if="listing.seller?.is_verified"><span title="{{ __('Verified') }}" class="absolute bottom-3 start-3 inline-flex items-center gap-1 rounded-full bg-blue-700 px-2.5 py-1 text-[10px] font-black text-white shadow"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1.7 12.1 3l2.5-.2 1 2.3 2.1 1.4-.7 2.4.7 2.4-2.1 1.4-1 2.3-2.5-.2-2.1 1.3-2.1-1.3-2.5.2-1-2.3-2.1-1.4.7-2.4-.7-2.4 2.1-1.4 1-2.3 2.5.2L10 1.7Zm3.4 6.2a1 1 0 0 0-1.5-1.3l-2.8 3.2-1.1-1.1a1 1 0 1 0-1.4 1.4l1.8 1.8a1 1 0 0 0 1.5-.1l3.5-3.9Z" clip-rule="evenodd"/></svg>{{ __('Verified') }}</span></template>
+                                    <span class="absolute end-3 top-3 rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur" x-text="listing.product?.type === 'olive' ? '{{ __('Olives') }}' : '{{ __('Olive Oil') }}'"></span>
+                                </div>
+                                <div class="p-4">
+                                    <h3 class="line-clamp-1 text-sm font-black text-[#173924]" x-text="getEnhancedTitle(listing)"></h3>
+                                    <div class="mt-2 flex items-center justify-between gap-2">
+                                        <span class="truncate text-[11px] text-gray-500" x-text="getSellerDisplayName(listing.seller)"></span>
+                                        <span class="shrink-0 text-sm font-black text-[#668d3a]" x-text="Number(listing.price || listing.product?.price || 0) > 0 ? formatPrice(listing.price || listing.product?.price, listing.currency) + ' ' + formatUnit(listing) : '{{ $curLocale === 'ar' ? 'السعر عند الطلب' : __('Price on request') }}'"></span>
+                                    </div>
+                                    <div class="mt-3 flex items-center justify-between border-t border-gray-100 pt-3 text-[10px] font-bold text-gray-500">
+                                        <span class="max-w-[70%] truncate" x-text="translateLocation(listing.location || listing.governorate || listing.seller?.location || '')"></span>
+                                        <span class="inline-flex items-center gap-1 text-[#173924]">{{ $curLocale === 'ar' ? 'التفاصيل' : ($curLocale === 'fr' ? 'Détails' : 'Details') }} <span aria-hidden="true">←</span></span>
+                                    </div>
+                                </div>
+                            </a>
+                        </template>
+                    </div>
+                </section>
+
                 <!-- Products Grid View -->
-                <div x-show="viewMode === 'grid'" class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <div x-show="viewMode === 'grid'" class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6">
                     <template x-for="listing in visibleListings" :key="listing.id">
-                        <div :id="'listing-item-' + listing.id" class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 listing-card-item" data-bot-explain="{{ __('Click View Details to learn more about this product and how to buy') }}">
+                        <div :id="'listing-item-' + listing.id" class="listing-card-item flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-bot-explain="{{ __('Click View Details to learn more about this product and how to buy') }}">
                             <!-- Product Image / Seller Logo / Initial Badge -->
-                            <div class="h-48 flex items-center justify-center relative overflow-hidden">
+                                <div class="relative flex h-32 shrink-0 items-center justify-center overflow-hidden sm:h-36">
                                 <template x-if="listing.media && listing.media.length > 0">
                                     <img :src="'/storage/' + listing.media[0]"
                                          :alt="listing.product?.variety || ''"
@@ -765,12 +829,12 @@
                                 <template x-if="currentUserId > 0 && (listing.seller_id === currentUserId || listing.seller?.id === currentUserId)">
                                     <button type="button" @click.stop="openQuickUploadModal(listing)" 
                                             title="{{ __('Upload product photo') }}"
-                                            class="absolute bottom-2.5 left-2.5 px-3 py-1.5 bg-black/60 hover:bg-black/80 backdrop-blur text-white text-xs font-bold rounded-xl shadow-lg border border-white/20 transition flex items-center gap-1.5 z-20">
+                                            class="absolute bottom-2 left-2 px-2 py-1.5 bg-black/60 hover:bg-black/80 backdrop-blur text-white text-[10px] font-bold rounded-xl shadow-lg border border-white/20 transition flex items-center gap-1.5 z-20">
                                         <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
                                         </svg>
-                                        <span>📷 {{ __('إضافة صورة') }}</span>
+                                        <span class="hidden xl:inline">📷 {{ __('إضافة صورة') }}</span><span class="xl:hidden" aria-hidden="true">📷</span>
                                     </button>
                                 </template>
 
@@ -780,7 +844,7 @@
                                             ⭐ {{ app()->getLocale() === 'ar' ? 'مميز' : __('Featured') }}
                                         </span>
                                     </template>
-                                    <span class="px-3 py-1.5 rounded-full text-white text-xs font-extrabold tracking-wide shadow-md backdrop-blur"
+                                    <span class="px-2 py-1 rounded-full text-white text-[10px] font-extrabold tracking-wide shadow-md backdrop-blur"
                                         :class="listing.product?.type === 'olive' ? 'bg-[#0f9d58]' : 'bg-[#C8A356]'"
                                         x-text="listing.product?.type === 'olive' ? '{{ __('Olives') }}' : '{{ __('Olive Oil') }}'"></span>
                                 </div>
@@ -796,62 +860,62 @@
                             </div>
 
                             <!-- Product Details -->
-                            <div class="p-5">
-                                <h3 class="text-xl font-bold text-gray-900 mb-2 leading-tight" x-text="getEnhancedTitle(listing)"></h3>
+                            <div class="flex flex-1 flex-col p-3 sm:p-3.5">
+                                <h3 class="mb-2 h-10 overflow-hidden text-xs font-extrabold leading-5 text-gray-900 line-clamp-2 sm:h-11 sm:text-sm" x-text="getEnhancedTitle(listing)"></h3>
                                 
-                                <div class="flex items-center gap-2 mb-3 flex-wrap">
-                                    <span x-show="listing.product?.quality" class="px-2 py-1 rounded-full bg-gradient-to-r from-[#C8A356] to-[#b8954e] shadow-sm text-white text-xs font-semibold" x-text="translate(listing.product?.quality)"></span>
-                                    <span x-show="listing.packaging" class="px-2 py-1 rounded-full bg-gradient-to-r from-[#6A8F3B] to-[#5a7a2f] shadow-sm text-white text-xs font-semibold" x-text="translate(listing.packaging)"></span>
-                                    <span x-show="listing.tree_count" class="px-2.5 py-1 rounded-full bg-emerald-800 text-white text-xs font-bold shadow-sm" x-text="'🌳 ' + listing.tree_count + ' ' + ('{{ app()->getLocale() === 'ar' ? 'شجرة' : __('trees') }}')"></span>
-                                    <span x-show="listing.status === 'active'" class="px-2 py-1 rounded-full bg-green-500 text-white text-xs font-semibold">{{ __('Active') }}</span>
+                                <div class="mb-2 flex min-h-7 flex-wrap items-center gap-1.5 overflow-hidden">
+                                    <span x-show="listing.product?.quality" class="inline-flex max-w-full min-w-0 items-center gap-1.5 truncate rounded-full border border-[#eadcae] bg-[#fbf8ed] px-2 py-1.5 text-[9px] font-bold leading-none text-[#725b22] sm:text-[10px]" :title="translate(listing.product?.quality)">
+                                        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#ad8b37]"></span>
+                                        <span class="truncate" x-text="translate(listing.product?.quality)"></span>
+                                    </span>
+                                    <span x-show="listing.packaging" class="inline-flex max-w-full min-w-0 items-center gap-1.5 truncate rounded-full border border-[#d8e5cd] bg-[#f1f6ec] px-2 py-1.5 text-[9px] font-bold leading-none text-[#476238] sm:text-[10px]" :title="translate(listing.packaging)">
+                                        <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#6a8f3b]"></span>
+                                        <span class="truncate" x-text="translate(listing.packaging)"></span>
+                                    </span>
                                 </div>
 
-                                <div class="text-2xl font-bold text-[#6A8F3B] mb-4 flex items-baseline gap-1">
+                                <div class="mb-2 flex h-8 items-center gap-1 overflow-hidden text-sm font-bold text-[#6A8F3B] sm:h-9 sm:text-base">
                                     <template x-if="Number(listing.price || listing.product?.price || 0) === 0">
-                                        <span class="bg-gradient-to-r from-[#6A8F3B] to-[#C8A356] text-transparent bg-clip-text text-xl animate-pulse">{{ app()->getLocale() === 'ar' ? 'السعر عند الطلب' : __('Price on request') }}</span>
+                                        <span class="truncate text-[10px] font-bold text-[#668d3a] sm:text-xs">{{ app()->getLocale() === 'ar' ? 'السعر عند الطلب' : __('Price on request') }}</span>
                                     </template>
                                     <template x-if="Number(listing.price || listing.product?.price || 0) > 0">
-                                        <span class="flex items-baseline gap-1">
-                                            <span x-text="formatPrice(listing.price || listing.product?.price, listing.currency)" class="font-black"></span>
-                                            <span x-text="formatUnit(listing)" class="text-sm font-semibold text-gray-400"></span>
+                                        <span class="flex min-w-0 items-baseline gap-1">
+                                            <span x-text="formatPrice(listing.price || listing.product?.price, listing.currency)" class="truncate font-black"></span>
+                                            <span x-text="formatUnit(listing)" class="shrink-0 text-[9px] font-semibold text-gray-400 sm:text-[10px]"></span>
                                         </span>
                                     </template>
                                 </div>
 
-                                <div class="space-y-2 text-sm text-gray-600 mb-4">
-                                    <div class="flex items-center gap-2">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                                        </svg>
-                                        <span x-text="getSellerDisplayName(listing.seller)"></span>
+                                <div class="mb-1 flex h-8 flex-col justify-between overflow-hidden text-[9px] leading-4 text-gray-500 sm:mb-2 sm:h-[3.75rem] sm:text-[10px]">
+                                    <div class="flex h-4 min-w-0 items-center gap-1 sm:h-5 sm:gap-1.5">
+                                        <svg class="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                                        <span class="min-w-0 truncate font-semibold text-gray-700" x-text="getSellerDisplayName(listing.seller)"></span>
+                                        <template x-if="listing.seller?.is_verified"><span title="{{ __('Verified') }}" class="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-blue-50 px-1.5 py-0.5 text-[8px] font-black text-blue-800"><svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1.7 12.1 3l2.5-.2 1 2.3 2.1 1.4-.7 2.4.7 2.4-2.1 1.4-1 2.3-2.5-.2-2.1 1.3-2.1-1.3-2.5.2-1-2.3-2.1-1.4.7-2.4-.7-2.4 2.1-1.4 1-2.3 2.5.2L10 1.7Zm3.4 6.2a1 1 0 0 0-1.5-1.3l-2.8 3.2-1.1-1.1a1 1 0 1 0-1.4 1.4l1.8 1.8a1 1 0 0 0 1.5-.1l3.5-3.9Z" clip-rule="evenodd"/></svg>{{ __('Verified') }}</span></template>
+                                        <template x-if="listing.seller?.pro_verified"><span class="shrink-0 rounded-full bg-[#f8f2dd] px-1.5 py-0.5 text-[8px] font-black text-[#74591d]">Pro</span></template>
                                     </div>
-                                    <div x-show="listing.location || listing.governorate || listing.seller?.location || listing.seller?.farm_location" class="flex items-center gap-2 text-[#6A8F3B] font-semibold">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                        </svg>
-                                        <span x-text="translateLocation(listing.location || (listing.delegation ? (listing.governorate + ' - ' + listing.delegation) : listing.governorate) || listing.seller?.location || listing.seller?.farm_location || '')"></span>
+                                    <div class="flex h-4 min-w-0 items-center gap-1 text-[#6A8F3B] sm:h-5 sm:gap-1.5" x-show="listing.location || listing.governorate || listing.seller?.location || listing.seller?.farm_location">
+                                        <svg class="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0Z" /></svg>
+                                        <span class="min-w-0 truncate font-semibold" x-text="translateLocation(listing.location || (listing.delegation ? (listing.governorate + ' - ' + listing.delegation) : listing.governorate) || listing.seller?.location || listing.seller?.farm_location || '')"></span>
                                     </div>
-                                    <div class="flex items-center gap-2">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                        </svg>
+                                    <div class="hidden h-5 items-center gap-1.5 sm:flex">
+                                        <svg class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                                         <span x-text="formatDate(listing.created_at)"></span>
                                     </div>
                                 </div>
 
                                 <!-- Delivery Option Pills -->
-                                <div x-data="{ pills: getDeliveryPills(listing) }" x-show="pills.length > 0" class="flex flex-wrap gap-1 mb-3">
-                                    <template x-for="pill in pills" :key="pill">
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200" x-text="pill"></span>
-                                    </template>
+                                <div class="mb-1 hidden h-6 overflow-hidden sm:mb-2 sm:block">
+                                    <div x-data="{ pills: getDeliveryPills(listing) }" x-show="pills.length > 0" class="flex gap-1 overflow-hidden">
+                                        <template x-for="pill in pills.slice(0, 2)" :key="pill"><span class="inline-flex max-w-full truncate rounded-full border border-amber-200 bg-amber-50 px-2 py-1 text-[9px] font-semibold text-amber-700" x-text="pill"></span></template>
+                                    </div>
                                 </div>
 
-                                <div class="flex gap-2">
-                                    <a :href="'/listings/' + listing.id" @click="saveBrowseState(listing)" class="flex-1 text-center px-4 py-2 bg-[#6A8F3B] text-white rounded-lg hover:bg-[#5a7a2f] transition font-bold">
+                                <div class="mt-auto flex gap-1.5">
+                                    <a :href="'/listings/' + listing.id" @click="saveBrowseState(listing)" class="flex h-7 flex-1 items-center justify-center rounded-lg bg-[#6A8F3B] px-1 text-center text-[9px] font-bold text-white transition hover:bg-[#5a7a2f] sm:h-8 sm:px-2 sm:text-[10px]">
                                         {{ __('View Details') }}
                                     </a>
-                                    <button class="px-4 py-2 bg-[#C8A356] text-white rounded-lg hover:bg-[#b08a3c] transition">
-                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <button class="flex h-7 shrink-0 items-center rounded-lg bg-[#C8A356] px-2 text-white transition hover:bg-[#b08a3c] sm:h-8 sm:px-2.5" aria-label="{{ __('Save') }}">
+                                        <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                                         </svg>
                                     </button>

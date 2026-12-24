@@ -1,0 +1,23 @@
+<?php
+return [
+    'verified_badge' => 'Pro vérifié',
+    'membership_title' => 'Abonnement Pro',
+    'benefits' => 'Une annonce mise en avant pendant un mois, publication sur Facebook ZinToop, prix baz locaux, alertes de nouvelles annonces et changements de prix.',
+    'monthly' => 'Mensuel', 'annual' => 'Annuel', 'per_month' => '39 TND / mois', 'per_year' => '390 TND / an',
+    'request' => 'Demander l’abonnement Pro', 'modal_title' => 'Abonnement Pro par virement bancaire',
+    'modal_intro' => 'Effectuez le virement et joignez le reçu. Nous vous appellerons ou vous contacterons sur WhatsApp pour confirmer.',
+    'bank_details' => 'Coordonnées bancaires ZinToop', 'beneficiary' => 'Bénéficiaire', 'rib' => 'RIB', 'iban' => 'IBAN', 'bic' => 'BIC / SWIFT',
+    'phone' => 'Téléphone pour confirmation par appel ou WhatsApp', 'reference' => 'Référence du virement (facultatif)',
+    'receipt' => 'Joindre le reçu (image ou PDF, 5 Mo maximum)',
+    'submit' => 'Envoyer le reçu pour confirmation', 'login' => 'Connectez-vous pour demander Pro',
+    'admin_title' => 'Vérification des virements Pro', 'user' => 'Utilisateur', 'contact' => 'Contact', 'plan' => 'Offre',
+    'amount' => 'Montant', 'bank_reference' => 'Référence bancaire', 'proof' => 'Justificatif', 'status' => 'Statut',
+    'review' => 'Vérification', 'view_proof' => 'Voir le reçu', 'whatsapp' => 'WhatsApp', 'approve' => 'Approuver', 'reject' => 'Refuser',
+    'updated' => 'La demande Pro a été mise à jour.', 'submitted' => 'Reçu envoyé. Nous vous appellerons ou vous contacterons sur WhatsApp avant l’activation de Pro.',
+    'pending_exists' => 'Vous avez déjà une demande Pro en attente.',
+    'pending' => 'En attente', 'approved' => 'Actif', 'rejected' => 'Refusé',
+    'media_filming' => 'Tournage et présentation du moulin ou de l’exploitation', 'media_filming_price' => '450–700 TND / visite',
+    'media_reel' => 'Montage vidéo promotionnelle ou Reel', 'media_reel_price' => '120–250 TND / vidéo',
+    'media_management' => 'Gestion des pages sur les réseaux sociaux', 'media_management_price' => '350–500 TND / mois',
+    'baz_private' => 'Prix baz local',
+];

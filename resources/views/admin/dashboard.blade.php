@@ -43,6 +43,9 @@
             <a href="{{ route('admin.prices.souk.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-[#6A8F3B] rounded-xl font-bold transition group">
                 <span class="text-xl group-hover:scale-110 transition">🫒</span> {{ __('Souk Prices') }}
             </a>
+            <a href="{{ route('admin.prices.calculator-settings') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-[#6A8F3B] rounded-xl font-bold transition group">
+                <span class="text-xl group-hover:scale-110 transition">🧮</span> {{ __('prices_admin.settings_nav') }}
+            </a>
             <a href="{{ route('admin.prices.world.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-[#6A8F3B] rounded-xl font-bold transition group">
                 <span class="text-xl group-hover:scale-110 transition">🌍</span> {{ __('World Prices') }}
             </a>

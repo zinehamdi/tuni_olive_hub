@@ -128,6 +128,16 @@ class User extends Authenticatable
         return $this->hasMany(Listing::class, 'seller_id');
     }
 
+    public function proMembershipRequests()
+    {
+        return $this->hasMany(ProMembershipRequest::class);
+    }
+
+    public function hasActiveProMembership(): bool
+    {
+        return $this->proMembershipRequests()->where('status', 'approved')->where('expires_at', '>', now())->exists();
+    }
+
     /**
      * Get the loads assigned to this user (as carrier).
      */

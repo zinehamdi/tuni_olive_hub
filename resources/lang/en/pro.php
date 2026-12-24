@@ -1,0 +1,23 @@
+<?php
+return [
+    'verified_badge' => 'Pro Verified',
+    'membership_title' => 'Pro membership',
+    'benefits' => 'One featured listing for a month, a post on the ZinToop Facebook Page, local baz prices, new listing alerts, and price change emails.',
+    'monthly' => 'Monthly', 'annual' => 'Annual', 'per_month' => '39 TND / month', 'per_year' => '390 TND / year',
+    'request' => 'Request Pro membership', 'modal_title' => 'Pro membership bank transfer',
+    'modal_intro' => 'Make the transfer and upload its receipt. We will call or WhatsApp you to confirm.',
+    'bank_details' => 'ZinToop bank transfer details', 'beneficiary' => 'Beneficiary', 'rib' => 'RIB', 'iban' => 'IBAN', 'bic' => 'BIC / SWIFT',
+    'phone' => 'Phone number for our confirmation call / WhatsApp', 'reference' => 'Transfer reference (optional)',
+    'receipt' => 'Upload transfer receipt (image or PDF, max 5 MB)',
+    'submit' => 'Submit receipt for confirmation', 'login' => 'Log in to request Pro',
+    'admin_title' => 'Pro membership bank transfer reviews', 'user' => 'User', 'contact' => 'Contact', 'plan' => 'Plan',
+    'amount' => 'Amount', 'bank_reference' => 'Bank reference', 'proof' => 'Transfer proof', 'status' => 'Status',
+    'review' => 'Review', 'view_proof' => 'View proof', 'whatsapp' => 'WhatsApp', 'approve' => 'Approve', 'reject' => 'Reject',
+    'updated' => 'Pro request updated.', 'submitted' => 'Your transfer receipt was submitted. We will call or WhatsApp you to confirm before activating Pro.',
+    'pending_exists' => 'You already have a pending Pro request.',
+    'pending' => 'Pending', 'approved' => 'Active', 'rejected' => 'Rejected',
+    'media_filming' => 'Mill or farm filming and introduction', 'media_filming_price' => '450–700 TND / visit',
+    'media_reel' => 'Promotional video or reel editing', 'media_reel_price' => '120–250 TND / video',
+    'media_management' => 'Social media page management', 'media_management_price' => '350–500 TND / month',
+    'baz_private' => 'Local baz price',
+];

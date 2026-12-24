@@ -88,6 +88,7 @@ class Listing extends Model
         'delivery_options',
         'media',
         'is_featured',
+        'featured_until',
         'tree_count',
         'sale_mode',
         'price_mode'
@@ -104,6 +105,7 @@ class Listing extends Model
         'delivery_options' => 'array',
         'media' => 'array',
         'is_featured' => 'boolean',
+        'featured_until' => 'datetime',
         'tree_count' => 'integer'
     ];
 

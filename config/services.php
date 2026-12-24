@@ -79,5 +79,6 @@ return [
         'phone_number_id' => env('WHATSAPP_PHONE_NUMBER_ID'),
         'business_account_id' => env('WHATSAPP_BUSINESS_ACCOUNT_ID'),
     ],
+    'admin_phone' => env('ADMIN_PHONE_ALERT', '21625777926'),
 
 ];

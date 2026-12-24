@@ -8,6 +8,33 @@ use Illuminate\Support\Facades\Log;
 class MetaGraphApiService
 {
     protected string $pageAccessToken;
+
+    /** Publish a public ZinToop listing to the configured Facebook Page feed. */
+    public function publishPagePost(string $message, ?string $link = null): array
+    {
+        if ($this->pageAccessToken === '') {
+            return ['success' => false, 'error' => 'Facebook Page access token is not configured.'];
+        }
+
+        $pageId = (string) (\App\Models\BotSetting::get('meta_page_id') ?: config('services.meta.page_id', env('META_PAGE_ID', '')));
+        if ($pageId === '') {
+            return ['success' => false, 'error' => 'Facebook Page ID is not configured.'];
+        }
+
+        try {
+            $payload = ['message' => $message];
+            if ($link) $payload['link'] = $link;
+            $response = Http::withToken($this->pageAccessToken)->post("{$this->graphApiUrl}/{$pageId}/feed", $payload);
+            if (!$response->successful()) {
+                Log::warning('Facebook Page post failed', ['status' => $response->status(), 'body' => $response->json()]);
+                return ['success' => false, 'error' => $response->body()];
+            }
+            return ['success' => true, 'data' => $response->json()];
+        } catch (\Throwable $e) {
+            Log::error('Exception publishing Facebook Page post: ' . $e->getMessage());
+            return ['success' => false, 'error' => $e->getMessage()];
+        }
+    }
     protected string $graphApiUrl = 'https://graph.facebook.com/v21.0';
 
     public function __construct(?string $token = null)

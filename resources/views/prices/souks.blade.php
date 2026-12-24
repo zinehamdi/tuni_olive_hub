@@ -132,6 +132,13 @@
                     }
                 @endphp
 
+                    @if($row->baz_price && (auth()->user()?->hasActiveProMembership() || auth()->user()?->role === 'admin'))
+                        <div class="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-center">
+                            <span class="block text-[10px] font-bold uppercase tracking-wide text-amber-800">ZinToop Pro · {{ __('pro.baz_private') }}</span>
+                            <strong class="text-lg text-amber-950">{{ number_format((float) $row->baz_price, 2) }} {{ $currency }} / {{ $unitLabel }}</strong>
+                        </div>
+                    @endif
+
                 <div x-show="matchesFilter('{{ $isOil ? 'oil' : 'olive' }}', '{{ addslashes($searchText) }}')"
                      x-transition
                      class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden hover:shadow-2xl transition duration-300 flex flex-col justify-between relative group">

@@ -61,7 +61,7 @@
      }">
 
     {{-- ─── 1. World-Class Glassmorphism KPI Stock Banner ─── --}}
-    <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#0C1A0F] via-[#142E18] to-[#0C1A0F] border border-[#C8A356]/30 shadow-2xl p-6 sm:p-8">
+    <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#0C1A0F] via-[#142E18] to-[#0C1A0F] border border-[#C8A356]/30 shadow-2xl p-6 sm:p-8" style="background-image:linear-gradient(100deg,rgba(12,26,15,.97),rgba(20,46,24,.91) 55%,rgba(12,26,15,.82)),url('{{ $heroBackground }}');background-size:cover;background-position:center">
         <!-- Background Ambient Lighting -->
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(200,163,86,0.2)_0%,transparent_60%)] pointer-events-none"></div>
         <div class="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-[#6A8F3B]/20 blur-3xl pointer-events-none"></div>
@@ -170,73 +170,115 @@
         </div>
     </div>
 
-    {{-- ─── 1.5 SMART FARMER CALCULATOR: BAZ, GALBA & CUEILLETTE ─── --}}
+    {{-- Mill-submitted, admin-verified local acceptance prices --}}
+    <section class="overflow-hidden rounded-[2rem] border border-emerald-100 bg-white shadow-xl shadow-emerald-950/5">
+        <div class="relative overflow-hidden bg-gradient-to-l from-[#102719] via-[#17452c] to-[#2d6740] p-6 text-white sm:p-8">
+            <div class="absolute -left-12 -top-14 h-52 w-52 rounded-full border-[30px] border-white/5"></div>
+            <div class="relative flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+                <div class="max-w-2xl">
+                    <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200/20 bg-white/10 px-3 py-1 text-[11px] font-bold text-emerald-100">🏭 {{ __('mill_prices.section.eyebrow') }}</span>
+                    <h2 class="mt-3 text-2xl font-black sm:text-3xl">{{ __('mill_prices.section.title') }}</h2>
+                    <p class="mt-2 text-sm leading-6 text-white/75">{{ __('mill_prices.section.description') }}</p>
+                </div>
+                <a href="{{ route('prices.mill-offer.create') }}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#d7b768] px-5 py-3 text-sm font-black text-[#102719] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#ead18e]">🏭 {{ __('mill_prices.section.cta') }} <span aria-hidden="true">←</span></a>
+            </div>
+        </div>
+        <div class="p-5 sm:p-7">
+            @if(isset($millOffers) && $millOffers->isNotEmpty())
+                <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                    @foreach($millOffers as $offer)
+                        <article class="group relative overflow-hidden rounded-2xl border border-gray-100 bg-gradient-to-br from-white to-emerald-50/70 p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                            <div class="flex items-start justify-between gap-2">
+                                @php($regionKey = 'mill_prices.locations.regions.' . $offer->governorate)
+                                @php($delegation = data_get(config('mill_markets.delegations'), $offer->governorate . '.' . $offer->souk_name))
+                                @php($locality = is_array($delegation) ? (app()->getLocale() === 'ar' ? $delegation[0] : $delegation[1]) : $offer->souk_name)
+                                @php($qualityKey = 'mill_prices.locations.qualities.' . $offer->quality)
+                                <div><p class="text-[11px] font-bold text-gray-500">{{ trans()->has($regionKey) ? __($regionKey) : $offer->governorate }} · {{ $locality }}</p><h3 class="mt-1 font-black text-gray-900">{{ $offer->display_mill_name ? $offer->mill_name : __('mill_prices.section.participating_mill') }}</h3></div>
+                                <span class="rounded-full bg-emerald-100 px-2 py-1 text-[10px] font-black text-emerald-800">✓ {{ __('mill_prices.section.verified') }}</span>
+                            </div>
+                            <p class="mt-3 text-xs text-gray-600">{{ $offer->variety }} @if($offer->quality) · {{ trans()->has($qualityKey) ? __($qualityKey) : $offer->quality }} @endif</p>
+                            <div class="mt-2 flex items-baseline gap-1"><strong class="text-3xl font-black tracking-tight text-[#17452c]">{{ number_format((float)$offer->price, 3) }}</strong><span class="text-xs font-bold text-gray-600">TND / {{ $offer->unit === 'kg' ? ($locale === 'ar' ? 'كغ' : 'kg') : ($locale === 'ar' ? 'طن' : 'ton') }}</span></div>
+                            <div class="mt-3 flex items-center justify-between border-t border-emerald-900/5 pt-2 text-[10px] text-gray-500"><span>{{ __('mill_prices.section.last_verified') }}: {{ $offer->verified_at?->format('d/m H:i') }}</span><span class="text-emerald-700">● {{ __('mill_prices.section.current') }}</span></div>
+                        </article>
+                    @endforeach
+                </div>
+            @else
+                <div class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-emerald-200 bg-emerald-50/40 px-5 py-8 text-center">
+                    <span class="text-3xl">🫒</span><p class="mt-2 font-black text-gray-800">{{ __('mill_prices.section.empty_title') }}</p><p class="mt-1 max-w-md text-xs text-gray-500">{{ __('mill_prices.section.empty_description') }}</p>
+                </div>
+            @endif
+        </div>
+    </section>
+
+    @if($calculatorDefaults['enabled'])
+    {{-- Farmer calculator for the baz --}}
     <div x-data="{
-            isExpanded: true,
+            isExpanded: false,
+            galbaKg: {{ $calculatorDefaults['galba_kg'] }},
             volUnit: 'galba',
-            galbaCount: 100,
-            kgCount: 1400,
-            prixBaz: {{ isset($tunisianAvg) ? number_format((float)$tunisianAvg, 2, '.', '') : '16.50' }},
+            galbaCount: {{ $calculatorDefaults['crop_galba'] }},
+            kgCount: {{ $calculatorDefaults['crop_galba'] * $calculatorDefaults['galba_kg'] }},
+            prixBaz: {{ $calculatorDefaults['baz_price'] }},
             gtou3Mode: 'galba',
-            gtou3Galba: 2.8,
-            gtou3Pct: 20,
+            gtou3Galba: {{ $calculatorDefaults['yield_galba'] }},
+            gtou3Pct: {{ round($calculatorDefaults['yield_galba'] / max($calculatorDefaults['galba_kg'], 1) * 100, 1) }},
             recolteMode: 'galba',
-            recolteGalba: 5.6,
-            recolteMillimes: 400,
+            recolteGalba: {{ $calculatorDefaults['harvest_galba'] }},
+            recolteMillimes: {{ round($calculatorDefaults['harvest_galba'] / max($calculatorDefaults['galba_kg'], 1) * 1000) }},
             tgargibMode: 'kg',
-            tgargibMillimes: 200,
-            tgargibGalba: 2.8,
+            tgargibMillimes: {{ $calculatorDefaults['millimes_per_kg'] }},
+            tgargibGalba: {{ $calculatorDefaults['millimes_per_kg'] / 1000 * $calculatorDefaults['galba_kg'] }},
 
             onGalbaChange() {
                 const g = parseFloat(this.galbaCount) || 0;
-                this.kgCount = Math.round(g * 14);
+                this.kgCount = Math.round(g * this.galbaKg);
             },
             onKgChange() {
                 const k = parseFloat(this.kgCount) || 0;
-                this.galbaCount = +(k / 14).toFixed(1);
+                this.galbaCount = +(k / this.galbaKg).toFixed(1);
             },
             onGtou3GalbaChange() {
                 const g = parseFloat(this.gtou3Galba) || 0;
-                this.gtou3Pct = +((g / 14) * 100).toFixed(1);
+                this.gtou3Pct = +((g / this.galbaKg) * 100).toFixed(1);
             },
             onGtou3PctChange() {
                 const p = parseFloat(this.gtou3Pct) || 0;
-                this.gtou3Galba = +((p / 100) * 14).toFixed(2);
+                this.gtou3Galba = +((p / 100) * this.galbaKg).toFixed(2);
             },
             onRecolteGalbaChange() {
                 const g = parseFloat(this.recolteGalba) || 0;
-                this.recolteMillimes = Math.round((g / 14) * 1000);
+                this.recolteMillimes = Math.round((g / this.galbaKg) * 1000);
             },
             onRecolteMillimesChange() {
                 const m = parseFloat(this.recolteMillimes) || 0;
-                this.recolteGalba = +((m / 1000) * 14).toFixed(3);
+                this.recolteGalba = +((m / 1000) * this.galbaKg).toFixed(3);
             },
             onTgargibMillimesChange() {
                 const m = parseFloat(this.tgargibMillimes) || 0;
-                this.tgargibGalba = +((m / 1000) * 14).toFixed(3);
+                this.tgargibGalba = +((m / 1000) * this.galbaKg).toFixed(3);
             },
             onTgargibGalbaChange() {
                 const g = parseFloat(this.tgargibGalba) || 0;
-                this.tgargibMillimes = Math.round((g / 14) * 1000);
+                this.tgargibMillimes = Math.round((g / this.galbaKg) * 1000);
             },
             adjustGalba(delta) {
                 this.galbaCount = Math.max(1, (parseFloat(this.galbaCount) || 0) + delta);
                 this.onGalbaChange();
             },
             adjustKg(delta) {
-                this.kgCount = Math.max(14, (parseFloat(this.kgCount) || 0) + delta);
+                this.kgCount = Math.max(this.galbaKg, (parseFloat(this.kgCount) || 0) + delta);
                 this.onKgChange();
             },
 
             get totalKg() {
-                return this.volUnit === 'galba' ? ((parseFloat(this.galbaCount) || 0) * 14) : (parseFloat(this.kgCount) || 0);
+                return this.volUnit === 'galba' ? ((parseFloat(this.galbaCount) || 0) * this.galbaKg) : (parseFloat(this.kgCount) || 0);
             },
             get totalGalba() {
-                return this.volUnit === 'galba' ? (parseFloat(this.galbaCount) || 0) : +((parseFloat(this.kgCount) || 0) / 14).toFixed(1);
+                return this.volUnit === 'galba' ? (parseFloat(this.galbaCount) || 0) : +((parseFloat(this.kgCount) || 0) / this.galbaKg).toFixed(1);
             },
             get totalOilKg() {
                 const rate = (this.gtou3Mode === 'galba') 
-                    ? ((parseFloat(this.gtou3Galba) || 0) / 14) 
+                    ? ((parseFloat(this.gtou3Galba) || 0) / this.galbaKg)
                     : ((parseFloat(this.gtou3Pct) || 0) / 100);
                 return +(this.totalKg * rate).toFixed(1);
             },
@@ -250,13 +292,13 @@
             },
             get totalRecolteCost() {
                 const costPerKg = (this.recolteMode === 'galba') 
-                    ? ((parseFloat(this.recolteGalba) || 0) / 14) 
+                    ? ((parseFloat(this.recolteGalba) || 0) / this.galbaKg)
                     : ((parseFloat(this.recolteMillimes) || 0) / 1000);
                 return +(this.totalKg * costPerKg).toFixed(2);
             },
             get totalTgargibCost() {
                 const costPerKg = (this.tgargibMode === 'galba') 
-                    ? ((parseFloat(this.tgargibGalba) || 0) / 14) 
+                    ? ((parseFloat(this.tgargibGalba) || 0) / this.galbaKg)
                     : ((parseFloat(this.tgargibMillimes) || 0) / 1000);
                 return +(this.totalKg * costPerKg).toFixed(2);
             },
@@ -270,7 +312,7 @@
                 return this.totalKg > 0 ? +(this.netProfit / this.totalKg).toFixed(3) : 0;
             },
             get netPricePerGalba() {
-                return +(this.netPricePerKg * 14).toFixed(3);
+                return +(this.netPricePerKg * this.galbaKg).toFixed(3);
             },
             get grossPricePerKg() {
                 return this.totalKg > 0 ? +(this.grossRevenue / this.totalKg).toFixed(3) : 0;
@@ -279,8 +321,7 @@
          class="bg-gradient-to-br from-white via-[#fbfdfa] to-[#f4f7f1] rounded-2xl sm:rounded-3xl shadow-xl border-2 border-[#6A8F3B]/30 overflow-hidden transition-all duration-300">
 
         {{-- Header bar with Toggle --}}
-        <div class="bg-gradient-to-r from-[#142E18] via-[#1B2A1B] to-[#142E18] text-white p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 border-b border-[#C8A356]/40 cursor-pointer select-none"
-             @click="isExpanded = !isExpanded">
+        <div class="bg-gradient-to-r from-[#142E18] via-[#1B2A1B] to-[#142E18] text-white p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 border-b border-[#C8A356]/40">
             <div class="flex items-start sm:items-center gap-3 sm:gap-4">
                 <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#C8A356] to-[#b08b3a] flex items-center justify-center text-xl sm:text-2xl shadow-lg border border-white/20 flex-shrink-0 mt-0.5 sm:mt-0">
                     🧮
@@ -291,22 +332,22 @@
                             {{ __('محاكي الفلاح الذكي') }}
                         </span>
                         <span class="text-[11px] sm:text-xs text-[#F5E5C0] font-semibold">
-                            🇹🇳 {{ __('1 قَلبة = 14 كغ زيتون') }}
+                            🇹🇳 {{ __('prices_admin.galba_conversion', ['kg' => $calculatorDefaults['galba_kg']]) }}
                         </span>
                     </div>
                     <h2 class="text-base sm:text-2xl font-black text-white mt-1 leading-snug">
-                        {{ __('حساب قيمة الزيتون بالقلبة والكيلو مقارنة بسعر الباز') }}
+                        {{ __('prices_admin.calculator_title') }}
                     </h2>
                     <p class="text-[11px] sm:text-xs text-gray-300 mt-0.5 leading-relaxed">
-                        {{ __('احسب مردودية صابتك: كمية الزيت، كلفة التقرقيب (المعصرة)، كلفة الجني، وسعر الكيلو الصافي في جيبك') }}
+                        {{ __('prices_admin.calculator_description') }}
                     </p>
                 </div>
             </div>
 
             <div class="flex items-center justify-end sm:justify-center self-end sm:self-auto flex-shrink-0">
-                <button type="button" 
+                <button type="button" @click="isExpanded = !isExpanded" :aria-expanded="isExpanded.toString()" aria-controls="farmer-baz-calculator-body"
                         class="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition flex-shrink-0">
-                    <span x-text="isExpanded ? '{{ __('إخفاء') }}' : '{{ __('فتح المحاكي') }}'"></span>
+                    <span x-text="isExpanded ? '{{ __('prices_admin.close_calculator') }}' : '{{ __('prices_admin.open_calculator') }}'"></span>
                     <svg class="w-4 h-4 transition-transform duration-300" :class="isExpanded ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
                     </svg>
@@ -315,7 +356,7 @@
         </div>
 
         {{-- Collapsible Body --}}
-        <div x-show="isExpanded" x-collapse class="p-3.5 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
+        <div id="farmer-baz-calculator-body" x-show="isExpanded" x-collapse x-cloak class="p-3.5 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
 
             {{-- 1. INPUTS GRID: BIG, HIGH-CONTRAST, SUPER EASY TO EDIT & MOBILE RESPONSIVE --}}
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
@@ -333,7 +374,7 @@
                                     @click="volUnit = 'galba'" 
                                     :class="volUnit === 'galba' ? 'bg-[#6A8F3B] text-white shadow-sm' : 'text-gray-600 hover:text-gray-900'"
                                     class="px-2.5 sm:px-3 py-1 rounded-lg transition text-[11px] sm:text-xs">
-                                {{ __('بالقلبة (14كغ)') }}
+                                {{ __('prices_admin.galba_unit_button', ['kg' => $calculatorDefaults['galba_kg']]) }}
                             </button>
                             <button type="button" 
                                     @click="volUnit = 'kg'" 
@@ -364,7 +405,7 @@
                                 <input type="number" 
                                        x-model.number="kgCount" 
                                        @input="onKgChange()"
-                                       step="50" min="14"
+                                       step="50" min="{{ $calculatorDefaults['galba_kg'] }}"
                                        class="w-full text-center text-xl sm:text-2xl font-black text-[#142E18] bg-gray-50 border-2 border-gray-300 rounded-xl py-2.5 sm:py-3 px-2 focus:bg-white focus:border-[#6A8F3B] focus:ring-4 focus:ring-[#6A8F3B]/20 transition shadow-inner">
                             </template>
                         </div>
@@ -627,7 +668,7 @@
                     <div class="border-t border-white/10 pt-2.5 mt-2 flex items-center justify-between text-xs text-gray-300">
                         <span>{{ __('التكلفة للقلبة الواحدة:') }}</span>
                         <span class="font-black text-amber-300 text-sm">
-                            <span x-text="(( (recolteMillimes + tgargibMillimes) / 1000 ) * 14).toFixed(3)"></span> {{ $locale === 'ar' ? 'د.ت' : 'TND' }}
+                            <span x-text="(( (recolteMillimes + tgargibMillimes) / 1000 ) * galbaKg).toFixed(3)"></span> {{ $locale === 'ar' ? 'د.ت' : 'TND' }}
                         </span>
                     </div>
                 </div>
@@ -681,7 +722,7 @@
                             </div>
                         </div>
                         <div class="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-white/10 text-[11px] sm:text-xs text-gray-300 font-medium">
-                            {{ __('قيمة الـ 14 كغ زيتون صافية وموازية لسعر الباز') }}
+                            {{ __('prices_admin.net_galba_description', ['kg' => $calculatorDefaults['galba_kg']]) }}
                         </div>
                     </div>
 
@@ -808,6 +849,8 @@
 
         </div>
     </div>
+
+    @endif
 
     {{-- ─── 2. Interactive Filter Tabs & Search Bar ─── --}}
     <div class="bg-white rounded-2xl shadow-md border border-gray-100 p-4 flex flex-col md:flex-row items-center justify-between gap-4">
@@ -954,6 +997,15 @@
                                     <span class="text-sm font-extrabold text-[#6A8F3B]">{{ $currency }}/{{ $unitLabel }}</span>
                                 </div>
                             </div>
+
+                            @if($row->baz_price && (auth()->user()?->hasActiveProMembership() || auth()->user()?->role === 'admin'))
+                                <div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-center">
+                                    <span class="block text-[10px] font-bold uppercase tracking-wide text-amber-800">ZinToop Pro · {{ __('pro.baz_private') }}</span>
+                                    <strong class="text-lg text-amber-950">{{ number_format((float) $row->baz_price, 2) }} {{ $currency }} / {{ $unitLabel }}</strong>
+                                </div>
+                            @elseif($row->baz_price)
+                                <a href="{{ route('services.pricing') }}" class="block rounded-xl border border-amber-200 bg-amber-50 p-3 text-center text-xs font-bold text-amber-900">ZinToop Pro · {{ __('Unlock baz price') }}</a>
+                            @endif
 
                             <!-- Min - Avg - Max Horizontal Range Visualizer -->
                             <div class="space-y-1.5">

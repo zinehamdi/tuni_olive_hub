@@ -2,6 +2,63 @@ import './bootstrap';
 
 import Alpine from 'alpinejs';
 
+// Convert HEIC photos in the browser so uploads work on hosts without HEIC
+// support, and turn legacy HEIC URLs into displayable WebP images on demand.
+(() => {
+	const converter = () => import('heic2any').then((module) => module.default || module);
+	const isHeic = (fileOrUrl) => {
+		const name = typeof fileOrUrl === 'string' ? fileOrUrl : (fileOrUrl?.name || '');
+		const type = typeof fileOrUrl === 'string' ? '' : (fileOrUrl?.type || '');
+		return /\.(heic|heif)(?:$|[?#])/i.test(name) || /image\/hei[cf]/i.test(type);
+	};
+	const pending = new WeakMap();
+	const convert = async (blob) => {
+		const key = blob;
+		if (!pending.has(key)) {
+			pending.set(key, converter().then((toWebp) => toWebp({ blob, toType: 'image/webp', quality: 0.84 })));
+		}
+		const converted = await pending.get(key);
+		return Array.isArray(converted) ? converted[0] : converted;
+	};
+
+	document.addEventListener('error', async (event) => {
+		const image = event.target;
+		if (!(image instanceof HTMLImageElement) || image.dataset.heicFallbackTried || !isHeic(image.currentSrc || image.src)) return;
+		image.dataset.heicFallbackTried = 'true';
+		try {
+			const response = await fetch(image.currentSrc || image.src, { credentials: 'same-origin' });
+			if (!response.ok) throw new Error('Could not load source image');
+			const webp = await convert(await response.blob());
+			image.src = URL.createObjectURL(webp);
+		} catch (_) {
+			image.classList.add('hidden');
+		}
+	}, true);
+
+	document.addEventListener('change', async (event) => {
+		const input = event.target;
+		if (!(input instanceof HTMLInputElement) || input.type !== 'file' || !input.files?.length) return;
+		const files = Array.from(input.files);
+		if (!files.some(isHeic) || !window.DataTransfer) return;
+		input.dataset.heicConverting = 'true';
+		try {
+			const convertedFiles = await Promise.all(files.map(async (file) => {
+				if (!isHeic(file)) return file;
+				const blob = await convert(file);
+				return new File([blob], file.name.replace(/\.(heic|heif)$/i, '.webp'), { type: 'image/webp', lastModified: file.lastModified });
+			}));
+			const transfer = new DataTransfer();
+			convertedFiles.forEach((file) => transfer.items.add(file));
+			input.files = transfer.files;
+			input.dispatchEvent(new Event('change', { bubbles: true }));
+		} catch (_) {
+			// Keep the user's originals selected if conversion is unavailable.
+		} finally {
+			delete input.dataset.heicConverting;
+		}
+	}, true);
+})();
+
 // Import wizard component registration function
 import registerWizardComponent from './components/wizard.js';
 

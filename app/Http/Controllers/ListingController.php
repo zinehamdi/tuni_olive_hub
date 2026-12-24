@@ -331,6 +331,16 @@ class ListingController extends Controller
                     // Admin notification
                     \Illuminate\Support\Facades\Mail::to('zinehamdi8@gmail.com')->send(new \App\Mail\NewListingNotificationMail($listing));
 
+                    // Pro members receive an email alert when a new marketplace listing is posted.
+                    \App\Models\User::whereHas('proMembershipRequests', function ($query) {
+                        $query->where('status', 'approved')->where('expires_at', '>', now());
+                    })->whereNotNull('email')->each(function ($member) use ($listing) {
+                        \Illuminate\Support\Facades\Mail::raw(
+                            'A new listing is available on ZinToop: ' . ($listing->product?->variety ?? 'Olive product') . "\n" . route('listings.show', $listing),
+                            fn ($message) => $message->to($member->email)->subject('New ZinToop listing')
+                        );
+                    });
+
                     // 2. In-platform system chat message & delayed auto-approval job if pending
                     if ($isPending && $seller) {
                         $admin = \App\Models\User::where('role', 'admin')->first() ?? \App\Models\User::find(1);

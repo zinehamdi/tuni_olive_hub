@@ -239,17 +239,17 @@
 
         <div class="grid lg:grid-cols-2 gap-8">
             <!-- Product Image Section -->
-            <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+            <div class="self-start overflow-hidden rounded-2xl border border-white bg-white shadow-xl lg:sticky lg:top-24">
                 @php $fallbackImage = 'https://toop.kairouanhub.com/storage/listings/23/28bc3509-9426-4f36-9e71-fd694f3cbc45.webp'; @endphp
                 <div x-data="{ activeImage: 0 }">
                     <!-- Main Image Display -->
-                    <div class="aspect-square bg-gradient-to-br from-[#6A8F3B] to-[#C8A356] flex items-center justify-center relative overflow-hidden">
+                    <div class="relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-gradient-to-br from-[#edf3e6] via-[#faf8ef] to-[#ead8a5] sm:aspect-square">
                         @if($listing->media && count($listing->media) > 0)
                             @foreach($listing->media as $index => $media)
                                   <img x-show="activeImage === {{ $index }}" 
                                       src="{{ asset('storage/' . $media) }}" 
                                       alt="{{ $listing->product->variety }}" 
-                                      class="w-full h-full object-contain"
+                                      class="h-full w-full object-contain p-2 sm:p-4"
                                       loading="lazy"
                                       onerror="this.onerror=null;this.src='{{ $fallbackImage }}'"
                                       x-transition:enter="transition ease-out duration-300"
@@ -285,7 +285,7 @@
                     
                     <!-- Image Thumbnails -->
                     @if($listing->media && count($listing->media) > 1)
-                        <div class="p-4 bg-gray-50 flex gap-3 overflow-x-auto">
+                        <div class="flex gap-3 overflow-x-auto bg-white p-3">
                             @foreach($listing->media as $index => $media)
                                 <button @click="activeImage = {{ $index }}" 
                                         class="flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all"
@@ -299,7 +299,7 @@
                             @endforeach
                         </div>
                     @elseif(!$listing->media || count($listing->media) === 0)
-                        <div class="p-4 bg-gray-50 flex gap-3 overflow-x-auto">
+                        <div class="flex gap-3 overflow-x-auto bg-white p-3">
                             <div class="w-20 h-20 rounded-lg overflow-hidden border-2 border-gray-300">
                                 <img src="{{ $fallbackImage }}" alt="fallback" class="w-full h-full object-cover">
                             </div>
@@ -394,11 +394,11 @@
                     </div>
 
                     <!-- Price -->
-                    <div class="mb-6 p-6 bg-gradient-to-r from-[#6A8F3B]/10 to-[#C8A356]/10 rounded-xl">
+                    <div class="mb-6 rounded-2xl border border-[#dce8d2] bg-gradient-to-br from-[#f3f7ef] via-white to-[#fcf7e9] p-5 shadow-sm sm:p-6">
                         <div class="text-sm text-gray-600 mb-2">{{ __('Price') }}</div>
-                        <div class="text-5xl font-bold text-[#6A8F3B] flex items-end gap-2 flex-wrap">
+                        <div class="flex flex-wrap items-end gap-2 text-4xl font-black text-[#527b32] sm:text-5xl">
                             @if($listing->price == 0)
-                                <span class="bg-gradient-to-r from-[#6A8F3B] to-[#C8A356] text-transparent bg-clip-text text-3xl animate-pulse">السعر عند الطلب</span>
+                                <span class="rounded-xl bg-white/80 px-3 py-2 text-xl font-extrabold text-[#527b32] sm:text-2xl">{{ __('Price on request') }}</span>
                             @else
                                 {{ fmod((float)$listing->price, 1.0) == 0.0 ? number_format($listing->price, 0, '.', '') : (($listing->currency ?? 'TND') === 'TND' ? number_format($listing->price, 3, '.', '') : number_format($listing->price, 2, '.', '')) }}
                                 <span class="text-2xl text-gray-600">
@@ -418,17 +418,23 @@
                     </div>
 
                     <!-- Seller Info -->
-                    <div class="mb-6 bg-gray-50 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-                        <div class="p-4 border-b border-gray-100">
-                            <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider">{{ __('Seller Information') }}</h3>
+                    <div class="mb-6 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md">
+                        <div class="border-b border-gray-100 bg-gray-50/80 px-4 py-3">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-gray-500">{{ __('Seller Information') }}</h3>
                         </div>
-                        <a href="{{ $listing->seller->role !== 'admin' ? route('user.profile', $listing->seller) : '#' }}" class="flex items-center gap-4 p-5 group transition-all hover:bg-white cursor-pointer relative">
+                        <a href="{{ $listing->seller->role !== 'admin' ? route('user.profile', $listing->seller) : '#' }}" class="group relative flex items-center gap-3 p-4 transition-all hover:bg-[#f8faf6] sm:gap-4 sm:p-5">
                             <div class="w-14 h-14 rounded-full bg-gradient-to-br from-[#6A8F3B] to-[#5a7a2f] shadow-inner flex-shrink-0 flex items-center justify-center text-white font-bold text-2xl group-hover:scale-110 transition-transform">
                                 {{ mb_substr($listing->seller->display_name ?? $listing->seller->name, 0, 1) }}
                             </div>
                             <div class="flex-1">
-                                <div class="font-bold text-gray-900 text-lg group-hover:text-[#6A8F3B] transition-colors">
+                                <div class="flex flex-wrap items-center gap-2 font-bold text-gray-900 transition-colors group-hover:text-[#6A8F3B]">
                                     {{ $listing->seller->role === 'admin' ? __('Seller') : ($listing->seller->display_name ?? $listing->seller->name) }}
+                                    @if($listing->seller->is_verified)
+                                        <span title="{{ __('Verified') }}" class="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2 py-1 text-[10px] font-extrabold text-blue-800 ring-1 ring-blue-100"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1.7 12.1 3l2.5-.2 1 2.3 2.1 1.4-.7 2.4.7 2.4-2.1 1.4-1 2.3-2.5-.2-2.1 1.3-2.1-1.3-2.5.2-1-2.3-2.1-1.4.7-2.4-.7-2.4 2.1-1.4 1-2.3 2.5.2L10 1.7Zm3.4 6.2a1 1 0 0 0-1.5-1.3l-2.8 3.2-1.1-1.1a1 1 0 1 0-1.4 1.4l1.8 1.8a1 1 0 0 0 1.5-.1l3.5-3.9Z" clip-rule="evenodd"/></svg>{{ __('Verified') }}</span>
+                                    @endif
+                                    @if($listing->seller->hasActiveProMembership())
+                                        <span class="rounded-full bg-[#fbf5e3] px-2 py-1 text-[10px] font-extrabold text-[#74591d] ring-1 ring-[#eadcae]">Pro</span>
+                                    @endif
                                 </div>
                                 <div class="text-sm text-gray-600 font-medium">
                                       @if($listing->seller->role !== 'admin')
@@ -481,7 +487,7 @@
                     </div>
 
                     <!-- Additional Details -->
-                    <div class="space-y-4 mb-6">
+                    <div class="mb-6 space-y-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
                         @if($listing->formatted_quantity)
                             <div class="flex items-center gap-3">
                                 <svg class="w-6 h-6 text-[#6A8F3B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -953,7 +959,7 @@ $__arr2 = array_map(fn($k)=> $__dmap[trim($k)] ?? trim($k), $__arr2);
         <!-- Related Products -->
         <div class="mt-12">
             <h2 class="text-3xl font-bold text-gray-900 mb-6">{{ __('Similar Products') }}</h2>
-            <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
                 @php
                     $relatedListings = \App\Models\Listing::with(['product', 'seller.addresses'])
                         ->where('status', 'active')
@@ -975,19 +981,26 @@ $__arr2 = array_map(fn($k)=> $__dmap[trim($k)] ?? trim($k), $__arr2);
                             : null;
                         $relatedVariety = $varietyLabels[strtolower($related->product->variety ?? '')] ?? __($related->product->variety);
                     @endphp
-                    <a href="{{ route('listings.show', $related) }}" class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition">
-                        <div class="h-40 bg-gradient-to-br from-[#6A8F3B] to-[#C8A356] flex items-center justify-center overflow-hidden">
-                            <img src="{{ $relatedMedia ? asset('storage/' . $relatedMedia) : $fallbackImage }}"
-                                 alt="{{ $relatedVariety }}"
-                                 class="w-full h-full object-cover"
-                                 loading="lazy"
-                                 onerror="this.onerror=null;this.src='{{ $fallbackImage }}'">
+                    <a href="{{ route('listings.show', $related) }}" class="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                        <div class="relative flex h-36 items-center justify-center overflow-hidden bg-gradient-to-br from-[#173924] via-[#577d3d] to-[#d0b363] sm:h-44">
+                            @if($relatedMedia)
+                                <img src="{{ asset('storage/' . $relatedMedia) }}"
+                                     alt="{{ $relatedVariety }}"
+                                     class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                                     loading="lazy"
+                                     onerror="this.style.display='none'">
+                            @else
+                                <div class="relative grid h-full w-full place-items-center overflow-hidden bg-[radial-gradient(circle_at_28%_24%,rgba(255,255,255,.2),transparent_28%),linear-gradient(145deg,#173924,#577d3d_55%,#d0b363)]">
+                                    <svg class="h-24 w-24 text-white/90 drop-shadow-xl" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 87V43m0 27L29 53m21 11 21-25" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M48 47C29 46 24 33 28 22c15 0 24 9 22 25Zm5 12c17-1 24-12 20-23-15 0-23 9-20 23Zm-5 17C31 75 26 65 30 55c14 0 21 8 18 21Z" fill="#c3df91"/><circle cx="51" cy="62" r="4" fill="#f3d985"/></svg>
+                                    <span class="absolute bottom-3 rounded-full border border-white/30 bg-black/20 px-3 py-1 text-xs font-bold text-white backdrop-blur">{{ $related->product->type === 'olive' ? __('Olives') : __('Olive Oil') }}</span>
+                                </div>
+                            @endif
                         </div>
-                        <div class="p-4">
-                            <h3 class="font-bold text-gray-900 mb-2">{{ $relatedVariety }}</h3>
-                            <div class="text-lg font-bold text-[#6A8F3B]">
+                        <div class="p-3 sm:p-5">
+                            <h3 class="mb-2 line-clamp-2 min-h-10 text-sm font-extrabold leading-5 text-gray-900 sm:min-h-12 sm:text-base sm:leading-6">{{ $relatedVariety }}</h3>
+                            <div class="text-base font-black text-[#527b32] sm:text-lg">
                                 @if($related->price == 0)
-                                    <span class="bg-gradient-to-r from-[#6A8F3B] to-[#C8A356] text-transparent bg-clip-text text-lg animate-pulse">السعر عند الطلب</span>
+                                    <span class="text-base font-bold text-[#527b32]">{{ __('Price on request') }}</span>
                                 @else
                                     @php $relPrice = (float)($related->product->price ?? $related->price); @endphp
                                     {{ fmod($relPrice, 1.0) == 0.0 ? number_format($relPrice, 0, '.', '') : (($related->currency ?? 'TND') === 'TND' ? number_format($relPrice, 3, '.', '') : number_format($relPrice, 2, '.', '')) }} 

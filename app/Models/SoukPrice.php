@@ -60,6 +60,7 @@ class SoukPrice extends Model
         'price_min',
         'price_max',
         'price_avg',
+        'baz_price',
         'currency',
         'unit',
         'date',
@@ -74,6 +75,7 @@ class SoukPrice extends Model
         'price_min' => 'decimal:2',
         'price_max' => 'decimal:2',
         'price_avg' => 'decimal:2',
+        'baz_price' => 'decimal:2',
         'change_percentage' => 'decimal:2',
         'is_active' => 'boolean',
     ];
