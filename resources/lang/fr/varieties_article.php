@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'hero_button' => 'Découvrir les variétés d’olives tunisiennes',
     'title' => 'Les Meilleures Variétés d\'Olives au Monde et Pourquoi la Tunisie ?',
     'subtitle' => 'Histoire et Qualité Sans Limites',
     'intro' => 'Quand on parle d\'huile d\'olive, l\'attention se tourne immédiatement vers la Tunisie Verte. Ce n\'est pas une coïncidence ; la Tunisie possède une histoire qui s\'étend sur des milliers d\'années dans la culture et le pressage des olives. De grandes civilisations se sont succédé sur cette terre, des Phéniciens et des Carthaginois aux Romains, et chaque civilisation a laissé son empreinte et a renforcé la culture de cet arbre béni, faisant de la Tunisie l\'un des bastions de l\'olive les plus importants et les meilleurs au monde.',

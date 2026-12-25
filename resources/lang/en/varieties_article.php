@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'hero_button' => 'Explore Tunisian Olive Varieties',
     'title' => 'The Best Olive Varieties in the World and Why Tunisia?',
     'subtitle' => 'Boundless History and Quality',
     'intro' => 'When we talk about olive oil, attention immediately turns to Green Tunisia. This is no coincidence; Tunisia has a history that spans thousands of years in the cultivation and pressing of olives. Great civilizations have succeeded one another on this land, from the Phoenicians and Carthaginians to the Romans, and each civilization left its mark and enhanced the cultivation of this blessed tree, making Tunisia one of the most important and best olive strongholds in the world.',

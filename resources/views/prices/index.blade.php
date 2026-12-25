@@ -46,7 +46,7 @@
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8"
      x-data="{ 
-        activeTab: 'all', 
+        activeTab: 'all',
         searchQuery: '',
         matchesFilter(type, productType, text) {
             const matchesTab = this.activeTab === 'all' || 
@@ -84,10 +84,12 @@
                     {{ __('تابع أسعار أسواق الزيت والزيتون في الأسواق التونسيّة والبورصة العالمية المحدثة مباشرة') }}
                 </p>
             </div>
-            <a href="{{ route('prices.souks') }}" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#6A8F3B] to-[#5a7a2f] hover:from-[#5a7a2f] text-white font-bold text-sm shadow-xl transition transform hover:scale-105 flex items-center gap-2">
-                <span>{{ __('سجل التحديثات التاريخي') }}</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7-7 7M5 5l7 7-7 7"/></svg>
-            </a>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="{{ route('prices.souks') }}" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#6A8F3B] to-[#5a7a2f] hover:from-[#5a7a2f] text-white font-bold text-sm shadow-xl transition transform hover:scale-105 flex items-center gap-2">
+                    <span>{{ __('سجل التحديثات التاريخي') }}</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7-7 7M5 5l7 7-7 7"/></svg>
+                </a>
+            </div>
         </div>
 
         <!-- KPI Grid Cards -->
@@ -174,7 +176,7 @@
     <section class="overflow-hidden rounded-[2rem] border border-emerald-100 bg-white shadow-xl shadow-emerald-950/5">
         <div class="relative overflow-hidden bg-gradient-to-l from-[#102719] via-[#17452c] to-[#2d6740] p-6 text-white sm:p-8">
             <div class="absolute -left-12 -top-14 h-52 w-52 rounded-full border-[30px] border-white/5"></div>
-            <div class="relative flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div class="relative flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
                 <div class="max-w-2xl">
                     <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200/20 bg-white/10 px-3 py-1 text-[11px] font-bold text-emerald-100">🏭 {{ __('mill_prices.section.eyebrow') }}</span>
                     <div class="mt-4 rounded-2xl border border-emerald-200/20 bg-[#0d2b1b]/60 p-3 sm:p-4" aria-label="{{ __('mill_prices.section.national_prices') }}">
@@ -207,7 +209,18 @@
                     <h2 class="mt-3 text-2xl font-black sm:text-3xl">{{ __('mill_prices.section.title') }}</h2>
                     <p class="mt-2 text-sm leading-6 text-white/75">{{ __('mill_prices.section.description') }}</p>
                 </div>
-                <a href="{{ route('prices.mill-offer.create') }}" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#d7b768] px-5 py-3 text-sm font-black text-[#102719] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#ead18e]">🏭 {{ __('mill_prices.section.cta') }} <span aria-hidden="true">←</span></a>
+                <div class="mt-1 flex w-full shrink-0 flex-col gap-3 sm:w-[320px] lg:mt-10 lg:w-[350px]">
+                    <a href="{{ route('services.pricing') }}" class="group relative isolate inline-flex w-full flex-col overflow-hidden rounded-[1.6rem] border-2 border-[#f4df9c]/70 bg-gradient-to-br from-[#f8e8b5] via-[#e3c471] to-[#c8a356] px-6 py-6 text-[#102719] shadow-[0_18px_45px_rgba(5,22,12,.35)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_55px_rgba(5,22,12,.48)] focus:outline-none focus:ring-4 focus:ring-[#f4df9c]/60">
+                        <span aria-hidden="true" class="pointer-events-none absolute -left-8 -top-10 -z-10 h-36 w-36 rounded-full border-[18px] border-white/15"></span>
+                        <span class="inline-flex items-center gap-2 self-start rounded-full border border-[#102719]/15 bg-white/30 px-3 py-1 text-[11px] font-black uppercase tracking-wider">🌿 ZinToop <span class="rounded-full bg-[#102719] px-2 py-0.5 text-[10px] text-[#f8e8b5]">PRO</span></span>
+                        <span class="mt-3 block text-xl font-black leading-tight sm:text-2xl">{{ __('prices_admin.support_pro_cta') }}</span>
+                        <span class="mt-2 block text-sm font-semibold leading-6 text-[#102719]/80">{{ __('prices_admin.free_features_stay') }}</span>
+                        <span class="mt-5 flex w-full items-center justify-between rounded-xl bg-[#102719] px-4 py-3 text-sm font-black text-white shadow-md transition group-hover:bg-[#1d5033]">
+                            <span>{{ __('prices_admin.view_pro_plans') }}</span><span aria-hidden="true" class="text-lg">←</span>
+                        </span>
+                    </a>
+                    <a href="{{ route('prices.mill-offer.create') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 px-5 py-3 text-sm font-black text-white ring-1 ring-white/20 transition hover:bg-white/20">🏭 {{ __('mill_prices.section.cta') }} <span aria-hidden="true">←</span></a>
+                </div>
             </div>
         </div>
         <div class="p-5 sm:p-7">
@@ -216,10 +229,12 @@
                     @foreach($millOffers as $offer)
                         <article class="group relative overflow-hidden rounded-2xl border border-gray-100 bg-gradient-to-br from-white to-emerald-50/70 p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
                             <div class="flex items-start justify-between gap-2">
-                                @php($regionKey = 'mill_prices.locations.regions.' . $offer->governorate)
-                                @php($delegation = data_get(config('mill_markets.delegations'), $offer->governorate . '.' . $offer->souk_name))
-                                @php($locality = is_array($delegation) ? (app()->getLocale() === 'ar' ? $delegation[0] : $delegation[1]) : $offer->souk_name)
-                                @php($qualityKey = 'mill_prices.locations.qualities.' . $offer->quality)
+                                @php
+                                    $regionKey = 'mill_prices.locations.regions.' . $offer->governorate;
+                                    $delegation = data_get(config('mill_markets.delegations'), $offer->governorate . '.' . $offer->souk_name);
+                                    $locality = is_array($delegation) ? (app()->getLocale() === 'ar' ? $delegation[0] : $delegation[1]) : $offer->souk_name;
+                                    $qualityKey = 'mill_prices.locations.qualities.' . $offer->quality;
+                                @endphp
                                 <div><p class="text-[11px] font-bold text-gray-500">{{ trans()->has($regionKey) ? __($regionKey) : $offer->governorate }} · {{ $locality }}</p><h3 class="mt-1 font-black text-gray-900">{{ $offer->display_mill_name ? $offer->mill_name : __('mill_prices.section.participating_mill') }}</h3></div>
                                 <span class="rounded-full bg-emerald-100 px-2 py-1 text-[10px] font-black text-emerald-800">✓ {{ __('mill_prices.section.verified') }}</span>
                             </div>
@@ -240,7 +255,7 @@
     @if($calculatorDefaults['enabled'])
     {{-- Farmer calculator for the baz --}}
     <div x-data="{
-            isExpanded: false,
+            calculatorOpen: false,
             galbaKg: {{ $calculatorDefaults['galba_kg'] }},
             volUnit: 'galba',
             galbaCount: {{ $calculatorDefaults['crop_galba'] }},
@@ -345,7 +360,8 @@
                 return this.totalKg > 0 ? +(this.grossRevenue / this.totalKg).toFixed(3) : 0;
             }
          }"
-         class="bg-gradient-to-br from-white via-[#fbfdfa] to-[#f4f7f1] rounded-2xl sm:rounded-3xl shadow-xl border-2 border-[#6A8F3B]/30 overflow-hidden transition-all duration-300">
+         id="farmer-baz-calculator"
+         class="scroll-mt-24 bg-gradient-to-br from-white via-[#fbfdfa] to-[#f4f7f1] rounded-2xl sm:rounded-3xl shadow-xl border-2 border-[#6A8F3B]/30 overflow-hidden transition-all duration-300">
 
         {{-- Header bar with Toggle --}}
         <div class="bg-gradient-to-r from-[#142E18] via-[#1B2A1B] to-[#142E18] text-white p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 border-b border-[#C8A356]/40">
@@ -370,20 +386,18 @@
                     </p>
                 </div>
             </div>
-
-            <div class="flex items-center justify-end sm:justify-center self-end sm:self-auto flex-shrink-0">
-                <button type="button" @click="isExpanded = !isExpanded" :aria-expanded="isExpanded.toString()" aria-controls="farmer-baz-calculator-body"
-                        class="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition flex-shrink-0">
-                    <span x-text="isExpanded ? '{{ __('prices_admin.close_calculator') }}' : '{{ __('prices_admin.open_calculator') }}'"></span>
-                    <svg class="w-4 h-4 transition-transform duration-300" :class="isExpanded ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
-                    </svg>
-                </button>
-            </div>
+            <button type="button" @click="calculatorOpen = !calculatorOpen" :aria-expanded="calculatorOpen.toString()" aria-controls="farmer-baz-calculator-body"
+                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-black text-white shadow-sm transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-[#F5E5C0]">
+                <span aria-hidden="true">🧮</span>
+                <span x-text="calculatorOpen ? '{{ __('prices_admin.close_calculator') }}' : '{{ __('prices_admin.open_calculator') }}'"></span>
+                <svg class="h-4 w-4 transition-transform duration-200" :class="calculatorOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m19 9-7 7-7-7"/>
+                </svg>
+            </button>
         </div>
 
         {{-- Collapsible Body --}}
-        <div id="farmer-baz-calculator-body" x-show="isExpanded" x-collapse x-cloak class="p-3.5 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
+        <div id="farmer-baz-calculator-body" x-show="calculatorOpen" x-transition.opacity.duration.200ms x-cloak class="p-3.5 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
 
             {{-- 1. INPUTS GRID: BIG, HIGH-CONTRAST, SUPER EASY TO EDIT & MOBILE RESPONSIVE --}}
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">

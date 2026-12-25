@@ -182,7 +182,7 @@
                     <!-- Olive Varieties Article Shortcut -->
                     <a href="{{ route('article.varieties') }}" 
                        class="group flex items-center gap-3 px-6 py-3 bg-[#6A8F3B] text-white rounded-full border-2 border-white/20 hover:bg-[#5a7a2f] transition-all shadow-xl hover:shadow-[0_20px_40px_-10px_rgba(106,143,59,0.5)] transform hover:-translate-y-1 active:scale-95">
-                        <span class="font-black uppercase tracking-widest text-[10px]">تعرف على أصناف الزيتون التونسي</span>
+                        <span class="font-black uppercase tracking-widest text-[10px]">{{ __('varieties_article.hero_button') }}</span>
                         <div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center group-hover:bg-white/40 transition">
                             <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
@@ -748,6 +748,50 @@
                     </div>
                 </div>
 
+                {{-- Admin-featured listings carousel. --}}
+                <section x-show="filteredListings.some(listing => listing.is_featured)" x-init="$nextTick(() => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; const section = $el; const row = $refs.featuredListingsScroller; const timer = window.setInterval(() => { if (!row.isConnected) { window.clearInterval(timer); return; } if (section.matches(':hover') || section.contains(document.activeElement)) return; const cards = Array.from(row.querySelectorAll('a')); if (cards.length < 2 || row.scrollWidth <= row.clientWidth) return; const rtl = window.getComputedStyle(row).direction === 'rtl'; const bounds = row.getBoundingClientRect(); const next = rtl ? cards.find(card => card.getBoundingClientRect().left < bounds.left - 2) : cards.find(card => card.getBoundingClientRect().right > bounds.right + 2); const target = next || (rtl ? cards[cards.length - 1] : cards[0]); target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: rtl ? 'end' : 'start' }); }, 5600); })" x-cloak class="mb-8 overflow-hidden rounded-[1.6rem] border border-[#d8b95f]/55 bg-gradient-to-br from-[#fff4c8] via-[#e9d38d] to-[#c9a14d] p-3.5 shadow-[0_20px_42px_-18px_rgba(91,65,14,.42),inset_0_1px_0_rgba(255,255,255,.75)] ring-1 ring-white/50 sm:rounded-[1.75rem] sm:p-4" aria-labelledby="featured-listings-title">
+                    <div class="relative z-10 mb-3 flex flex-wrap items-end justify-between gap-3">
+                        <div>
+                            <span class="inline-flex items-center gap-2 rounded-full border border-[#6A8F3B]/30 bg-white px-3 py-1.5 text-[10px] font-black uppercase tracking-[.14em] text-[#42652c]">⭐ {{ __('Featured') }}</span>
+                            <h2 id="featured-listings-title" class="mt-1.5 text-lg font-black text-[#173924] sm:text-xl">{{ $curLocale === 'ar' ? 'عروض مميّزة' : ($curLocale === 'fr' ? 'Offres à la une' : 'Featured listings') }}</h2>
+                            <p class="mt-0.5 text-[11px] leading-4 text-[#483c1c]/80">{{ $curLocale === 'ar' ? 'عروض مختارة من فريق ZinToop. اسحب أفقياً للمزيد.' : ($curLocale === 'fr' ? 'Sélection de l’équipe ZinToop. Faites défiler horizontalement pour en voir plus.' : 'Selected by the ZinToop team. Scroll sideways to see more.') }}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="hidden text-xs font-bold text-[#6b7f57] sm:inline">{{ $curLocale === 'ar' ? 'اسحب للمزيد' : ($curLocale === 'fr' ? 'Défiler pour voir plus' : 'Scroll to explore') }}</span>
+                            <button type="button" @click="$refs.featuredListingsScroller.scrollBy({ left: -320, behavior: 'smooth' })" aria-label="{{ $curLocale === 'ar' ? 'العروض المميّزة السابقة' : ($curLocale === 'fr' ? 'Offres à la une précédentes' : 'Previous featured listings') }}" class="grid h-9 w-9 place-items-center rounded-full border border-[#6A8F3B]/30 bg-white text-[#173924] shadow-sm transition hover:bg-[#f1f6eb] focus:outline-none focus:ring-2 focus:ring-[#6A8F3B]">
+                                <svg class="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 5 7 12l7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <button type="button" @click="$refs.featuredListingsScroller.scrollBy({ left: 320, behavior: 'smooth' })" aria-label="{{ $curLocale === 'ar' ? 'العروض المميّزة التالية' : ($curLocale === 'fr' ? 'Offres à la une suivantes' : 'Next featured listings') }}" class="grid h-9 w-9 place-items-center rounded-full border border-[#6A8F3B]/30 bg-white text-[#173924] shadow-sm transition hover:bg-[#f1f6eb] focus:outline-none focus:ring-2 focus:ring-[#6A8F3B]">
+                                <svg class="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 5 7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div x-ref="featuredListingsScroller" @wheel="if ($event.currentTarget.scrollWidth > $event.currentTarget.clientWidth && Math.abs($event.deltaY) > Math.abs($event.deltaX)) { $event.preventDefault(); $event.currentTarget.scrollLeft += $event.deltaY; }" class="relative z-10 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4">
+                        <template x-for="listing in filteredListings.filter(item => item.is_featured)" :key="'featured-row-' + listing.id">
+                            <a :href="'/listings/' + listing.id" @click="saveBrowseState(listing)" class="group w-[76vw] max-w-[270px] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/90 bg-white shadow-[0_7px_16px_rgba(72,52,12,.16)] transition duration-300 hover:-translate-y-1.5 hover:border-[#b58c30]/70 hover:shadow-[0_16px_28px_rgba(72,52,12,.28)] sm:w-[270px] lg:w-[calc((100%_-_5rem)/6)] lg:max-w-none">
+                                <div class="relative h-28 overflow-hidden bg-gradient-to-br from-[#143618] via-[#32633b] to-[#c5a24c] sm:h-32">
+                                    <template x-if="listing.media && listing.media.length > 0"><img :src="'/storage/' + listing.media[0]" :alt="listing.product?.variety || ''" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"></template>
+                                    <template x-if="!listing.media || listing.media.length === 0"><div class="grid h-full w-full place-items-center bg-[radial-gradient(circle_at_30%_25%,rgba(255,255,255,.18),transparent_32%),linear-gradient(135deg,#143618,#32633b_60%,#b99447)]"><svg class="h-20 w-20 text-white/85 drop-shadow-lg" viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M40 68V30m0 23L22 39m18 23 18-22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M39 34C22 33 18 22 21 13c13 0 22 7 21 21Zm4 10c15-1 21-10 18-19-13 0-20 7-18 19Zm-4 14C24 57 21 48 24 40c12 0 18 6 17 18Z" fill="#b9d887"/><circle cx="40" cy="46" r="3" fill="#f5d982"/></svg></div></template>
+                                    <span class="absolute start-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/70 bg-white/95 px-2.5 py-1 text-[10px] font-black text-[#42652c] shadow-sm">⭐ {{ __('Featured') }}</span>
+                                    <span class="absolute end-3 top-3 rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur" x-text="listing.product?.type === 'olive' ? '{{ __('Olives') }}' : '{{ __('Olive Oil') }}'"></span>
+                                </div>
+                                <div class="p-3">
+                                    <h3 class="line-clamp-1 text-sm font-black text-[#173924]" x-text="getEnhancedTitle(listing)"></h3>
+                                    <div class="mt-2 flex items-center justify-between gap-2">
+                                        <span class="truncate text-[11px] text-gray-500" x-text="getSellerDisplayName(listing.seller)"></span>
+                                        <span class="shrink-0 text-sm font-black text-[#668d3a]" x-text="Number(listing.price || listing.product?.price || 0) > 0 ? formatPrice(listing.price || listing.product?.price, listing.currency) + ' ' + formatUnit(listing) : '{{ $curLocale === 'ar' ? 'السعر عند الطلب' : __('Price on request') }}'"></span>
+                                    </div>
+                                    <div class="mt-2.5 flex items-center justify-between gap-2 border-t border-gray-100 pt-2.5 text-[10px] font-bold text-gray-500">
+                                        <span class="max-w-[70%] truncate" x-text="translateLocation(listing.location || listing.governorate || listing.seller?.location || '')"></span>
+                                        <span class="inline-flex shrink-0 items-center gap-1 text-[#173924]">{{ $curLocale === 'ar' ? 'التفاصيل' : ($curLocale === 'fr' ? 'Détails' : 'Details') }} <span aria-hidden="true">←</span></span>
+                                    </div>
+                                </div>
+                            </a>
+                        </template>
+                    </div>
+                </section>
+
                 {{-- Featured horizontal row for verified ZinToop Pro listings. --}}
                 <section x-show="filteredListings.some(listing => listing.seller?.pro_verified)" x-cloak class="mb-9 overflow-hidden rounded-[1.75rem] border border-[#d8c078]/40 bg-gradient-to-br from-[#f8f6eb] via-white to-[#edf4e8] p-4 shadow-sm sm:p-6" aria-labelledby="pro-listings-title">
                     <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
@@ -759,11 +803,19 @@
                             <h2 id="pro-listings-title" class="mt-2 text-xl font-black text-[#173924] sm:text-2xl">{{ $curLocale === 'ar' ? 'عروض أعضاء Pro' : ($curLocale === 'fr' ? 'Offres des membres Pro' : 'Pro member offers') }}</h2>
                             <p class="mt-1 text-xs leading-5 text-gray-600">{{ $curLocale === 'ar' ? 'تصفّح عروض أعضاء Pro في صف واحد، واسحب أفقيًا للمزيد.' : ($curLocale === 'fr' ? 'Parcourez les offres Pro sur une seule ligne et faites défiler pour en voir plus.' : 'Browse Pro listings in one row and scroll sideways to see more.') }}</p>
                         </div>
-                        <span class="hidden items-center gap-2 text-xs font-bold text-[#6b7f57] sm:inline-flex"><span>{{ $curLocale === 'ar' ? 'اسحب للمزيد' : ($curLocale === 'fr' ? 'Défiler pour voir plus' : 'Scroll to explore') }}</span><svg class="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        <div class="flex items-center gap-2">
+                            <span class="hidden items-center gap-2 text-xs font-bold text-[#6b7f57] sm:inline-flex">{{ $curLocale === 'ar' ? 'اسحب للمزيد' : ($curLocale === 'fr' ? 'Faites défiler pour voir plus' : 'Scroll to explore') }}</span>
+                            <button type="button" @click="$refs.proListingsScroller.scrollBy({ left: -320, behavior: 'smooth' })" aria-label="{{ $curLocale === 'ar' ? 'العروض السابقة' : ($curLocale === 'fr' ? 'Offres précédentes' : 'Previous offers') }}" class="grid h-9 w-9 place-items-center rounded-full border border-[#d8c078]/50 bg-white text-[#173924] shadow-sm transition hover:bg-[#f8f1dc] focus:outline-none focus:ring-2 focus:ring-[#c8a356]">
+                                <svg class="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 5 7 12l7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <button type="button" @click="$refs.proListingsScroller.scrollBy({ left: 320, behavior: 'smooth' })" aria-label="{{ $curLocale === 'ar' ? 'العروض التالية' : ($curLocale === 'fr' ? 'Offres suivantes' : 'Next offers') }}" class="grid h-9 w-9 place-items-center rounded-full border border-[#d8c078]/50 bg-white text-[#173924] shadow-sm transition hover:bg-[#f8f1dc] focus:outline-none focus:ring-2 focus:ring-[#c8a356]">
+                                <svg class="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 5 7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                        <template x-for="listing in filteredListings.filter(item => item.seller?.pro_verified).slice(0, 6)" :key="'pro-row-' + listing.id">
+                    <div x-ref="proListingsScroller" @wheel="if ($event.currentTarget.scrollWidth > $event.currentTarget.clientWidth && Math.abs($event.deltaY) > Math.abs($event.deltaX)) { $event.preventDefault(); $event.currentTarget.scrollLeft += $event.deltaY; }" class="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                        <template x-for="listing in filteredListings.filter(item => item.seller?.pro_verified)" :key="'pro-row-' + listing.id">
                             <a :href="'/listings/' + listing.id" @click="saveBrowseState(listing)" class="group w-[78vw] max-w-[290px] shrink-0 snap-start overflow-hidden rounded-2xl border border-white bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#d2b45f]/70 hover:shadow-xl sm:w-[290px] lg:w-[calc((100%_-_5rem)/6)] lg:max-w-none">
                                 <div class="relative h-32 overflow-hidden bg-gradient-to-br from-[#143618] via-[#32633b] to-[#c5a24c] sm:h-36">
                                     <template x-if="listing.media && listing.media.length > 0"><img :src="'/storage/' + listing.media[0]" :alt="listing.product?.variety || ''" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105"></template>
