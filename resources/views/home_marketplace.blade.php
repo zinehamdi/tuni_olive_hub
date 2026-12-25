@@ -1753,9 +1753,9 @@ document.addEventListener('alpine:init', () => {
         visibleCount: 24,
         get visibleListings() {
             let listings = this.filteredListings;
-            // On mobile, show the newest offers first instead of letting older admin-featured
-            // listings occupy the first six product cards. Desktop keeps the curated server rank.
-            if (window.innerWidth < 640 && this.filters.sortBy === 'newest') {
+            // Keep newest listings first on every viewport so older featured listings do not
+            // occupy the first six product cards. Dedicated featured and Pro rows stay intact.
+            if (this.filters.sortBy === 'newest') {
                 listings = [...listings].sort((a, b) => {
                     const aDate = Date.parse(a.created_at || '') || 0;
                     const bDate = Date.parse(b.created_at || '') || 0;
