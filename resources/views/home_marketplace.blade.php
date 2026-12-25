@@ -1752,7 +1752,17 @@ document.addEventListener('alpine:init', () => {
         filteredListings: [],
         visibleCount: 24,
         get visibleListings() {
-            return this.filteredListings.slice(0, this.visibleCount);
+            let listings = this.filteredListings;
+            // On mobile, show the newest offers first instead of letting older admin-featured
+            // listings occupy the first six product cards. Desktop keeps the curated server rank.
+            if (window.innerWidth < 640 && this.filters.sortBy === 'newest') {
+                listings = [...listings].sort((a, b) => {
+                    const aDate = Date.parse(a.created_at || '') || 0;
+                    const bDate = Date.parse(b.created_at || '') || 0;
+                    return bDate - aDate;
+                });
+            }
+            return listings.slice(0, this.visibleCount);
         },
         loadMore() {
             if (this.visibleCount < this.filteredListings.length) {
