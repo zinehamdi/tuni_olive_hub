@@ -101,7 +101,7 @@
     @endphp
 
     <!-- Hero Section with Slideshow and Search -->
-    <section class="relative bg-black text-white py-8 px-4 overflow-hidden"
+    <section class="relative bg-[#183b1c] text-white py-8 px-4 overflow-hidden"
              x-data="{ 
                  slides: {{ json_encode($slideUrls) }},
                  currentSlide: 0,
@@ -112,16 +112,16 @@
                  }
              }">
         <!-- Static Initial Slide (Instant LCP) -->
-        <div class="absolute inset-0 bg-cover bg-center transition-all duration-[6000ms] ease-linear"
+        <div class="absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-in-out"
              :class="currentSlide === 0 ? 'opacity-100 scale-110' : 'opacity-0 scale-100'"
-             style="background-image: url('{{ $slideUrls[0] ?? asset('images/hero_slide_1.png') }}'); transition-property: opacity, transform;"></div>
+             style="background-image: url('{{ $slideUrls[0] ?? asset('images/hero_slide_1.png') }}');"></div>
 
         <!-- Dynamic Subsequent Slides -->
         <template x-for="(slide, index) in slides" :key="index">
             <div x-show="index > 0"
-                 class="absolute inset-0 bg-cover bg-center transition-all duration-[6000ms] ease-linear"
+                 class="absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-in-out"
                  :class="currentSlide === index ? 'opacity-100 scale-110' : 'opacity-0 scale-100'"
-                 :style="`background-image: ${currentSlide === index ? 'url(\'' + slide + '\')' : 'none'}; transition-property: opacity, transform;`"></div>
+                 :style="`background-image: url('${slide}')`"></div>
         </template>
         
         <!-- Gradient Overlay -->
