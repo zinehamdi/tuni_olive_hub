@@ -108,20 +108,20 @@
                  init() {
                      setInterval(() => {
                          this.currentSlide = (this.currentSlide + 1) % this.slides.length;
-                     }, 6000);
+                         }, 7000);
                  }
              }">
         <!-- Static Initial Slide (Instant LCP) -->
-        <div class="absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-in-out"
-             :class="currentSlide === 0 ? 'opacity-100 scale-110' : 'opacity-0 scale-100'"
-             style="background-image: url('{{ $slideUrls[0] ?? asset('images/hero_slide_1.png') }}');"></div>
+        <div class="absolute inset-0 bg-cover bg-center transition-all"
+             :class="currentSlide === 0 ? 'opacity-100' : 'opacity-0'"
+             :style="`background-image: url('{{ $slideUrls[0] ?? asset('images/hero_slide_1.png') }}'); transform: scale(${currentSlide === 0 ? 1.14 : 1.05}); transition-property: opacity, transform; transition-duration: 1500ms, 7000ms; transition-timing-function: ease-in-out, linear;`"></div>
 
         <!-- Dynamic Subsequent Slides -->
         <template x-for="(slide, index) in slides" :key="index">
             <div x-show="index > 0"
-                 class="absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-in-out"
-                 :class="currentSlide === index ? 'opacity-100 scale-110' : 'opacity-0 scale-100'"
-                 :style="`background-image: url('${slide}')`"></div>
+                 class="absolute inset-0 bg-cover bg-center transition-all"
+                 :class="currentSlide === index ? 'opacity-100' : 'opacity-0'"
+                 :style="`background-image: url('${slide}'); transform: scale(${currentSlide === index ? 1.14 : 1.05}); transition-property: opacity, transform; transition-duration: 1500ms, 7000ms; transition-timing-function: ease-in-out, linear;`"></div>
         </template>
         
         <!-- Gradient Overlay -->
