@@ -4,7 +4,13 @@
     $locale = app()->getLocale();
     $isRTL = $locale === 'ar';
     $coverPhotos = ($coverPhotos ?? collect())->filter()->values();
-    $profilePhotoUrl = $user->profile_picture ? Storage::url($user->profile_picture) : null;
+    if (!isset($profilePhotoUrl)) {
+        $profilePhotoUrl = $user->profile_picture
+            ? (str_starts_with($user->profile_picture, 'http')
+                ? $user->profile_picture
+                : Storage::disk('public')->url(ltrim(preg_replace('/^storage\//', '', $user->profile_picture), '/')))
+            : null;
+    }
     $isOwner = auth()->check() && auth()->id() === $user->id;
     $phoneNum = $user->phone ?? $user->phone_number ?? $user->meta_data['phone'] ?? null;
     $emailAddr = $user->email ?? null;
@@ -685,11 +691,22 @@
                                     $productImage = null;
                                     if($listing->product && $listing->product->media && is_array($listing->product->media) && count($listing->product->media) > 0) { $productImage = $listing->product->media[0]; }
                                     elseif($listing->media && is_array($listing->media) && count($listing->media) > 0) { $productImage = $listing->media[0]; }
+                                    $productImageUrl = null;
+                                    if ($productImage && is_string($productImage)) {
+                                        if (str_starts_with($productImage, 'http')) {
+                                            $productImageUrl = $productImage;
+                                        } else {
+                                            $cleanedProductImage = ltrim(preg_replace('/^storage\//', '', $productImage), '/');
+                                            if (Storage::disk('public')->exists($cleanedProductImage)) {
+                                                $productImageUrl = Storage::disk('public')->url($cleanedProductImage);
+                                            }
+                                        }
+                                    }
                                 @endphp
                                 <div class="group border border-gray-100 rounded-2xl overflow-hidden hover:border-emerald-500/50 hover:shadow-xl transition-all duration-300 flex flex-col">
                                     <div class="relative h-40 bg-gradient-to-br from-emerald-500 to-teal-600 overflow-hidden flex-shrink-0">
-                                        @if($productImage)
-                                        <img src="{{ Storage::url($productImage) }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                                        @if($productImageUrl)
+                                        <img src="{{ $productImageUrl }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" onerror="this.style.display='none'">
                                         @else
                                         @php
                                             $type = $listing->product?->type ?? $listing->category ?? 'oil';

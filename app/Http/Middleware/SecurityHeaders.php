@@ -18,7 +18,7 @@ class SecurityHeaders
         
         // CSP with Alpine.js support, Leaflet.js (maps), Google Fonts, and Meta WebView support
         $csp = "default-src 'self'; " .
-               "img-src 'self' data: blob: https://*.tile.openstreetmap.org https://unpkg.com https://www.facebook.com https://*.fbcdn.net https://*.cdninstagram.com; " .
+               "img-src 'self' data: blob: https://zintoop.com https://*.zintoop.com https://*.googleusercontent.com https://*.tile.openstreetmap.org https://unpkg.com https://www.facebook.com https://*.fbcdn.net https://*.cdninstagram.com; " .
                "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com https://cdn.jsdelivr.net https://connect.facebook.net; " .
                "worker-src 'self' blob:; " .
                "frame-src 'self' https://www.facebook.com; " .
