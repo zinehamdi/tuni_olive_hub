@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class ServiceAnalytic extends Model
 {
     protected $fillable = [
-        'event_type', 'service_id', 'value', 'currency', 'session_id', 'user_id'
+        'event_type', 'service_id', 'service_name', 'value', 'currency', 'session_id', 'user_id'
     ];
 
     public function user()

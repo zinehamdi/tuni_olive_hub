@@ -28,14 +28,53 @@
 @section('title', $pageTitle)
 @section('description', $pageDesc)
 
+@push('head')
+<style nonce="{{ $cspNonce ?? '' }}">
+    @font-face {
+        font-family: 'ZinToop Arabic';
+        src: url('/fonts/NotoSansArabic-Bold.ttf') format('truetype');
+        font-style: normal;
+        font-weight: 700 900;
+        font-display: swap;
+    }
+    body:has(.services-pricing-page) {
+        background-image: none !important;
+        background-color: #eef3ed;
+    }
+    body:has(.services-pricing-page) #ezzitouni-welcome-tooltip { display: none !important; }
+    .services-pricing-page {
+        min-height: 100vh;
+        background:
+            radial-gradient(ellipse at 8% 8%, rgba(200,163,86,.12), transparent 32rem),
+            radial-gradient(ellipse at 92% 26%, rgba(106,143,59,.10), transparent 36rem),
+            linear-gradient(180deg, #f5f7f2 0%, #edf3ed 52%, #f8f7f0 100%);
+        font-family: Figtree, 'ZinToop Arabic', 'Segoe UI', Tahoma, sans-serif;
+    }
+    .services-pricing-page[dir="rtl"] { font-family: 'ZinToop Arabic', 'Segoe UI', Tahoma, sans-serif; }
+    .service-hero-art { background: radial-gradient(circle at 82% 18%, rgba(220,190,116,.18), transparent 25%), linear-gradient(125deg,#10271a 0%,#1d4930 52%,#10271a 100%); }
+    .services-showcase { background: #0a1d11; }
+    .services-showcase-stage { perspective: 1100px; }
+    .services-showcase-screen { transform: rotateY(-12deg) rotateX(5deg); transform-style: preserve-3d; }
+    .services-showcase-float { animation: services-float 7s ease-in-out infinite; }
+    .services-showcase-float-delayed { animation: services-float 8s ease-in-out -3s infinite; }
+    .pro-gold-sheen { background-size: 200% 100%; animation: pro-gold-sheen 6s ease-in-out infinite; }
+    @keyframes services-float { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-8px) rotate(-3deg); } }
+    @keyframes pro-gold-sheen { 0%,100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+    @media (prefers-reduced-motion: reduce) { .service-hero-art, .service-hero-art * { animation: none !important; transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .pro-gold-sheen { animation: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .services-showcase-float, .services-showcase-float-delayed { animation: none !important; } }
+</style>
+@endpush
+
 @section('content')
 
-<div x-data="{
+<div class="services-pricing-page" x-data="{
     activeCategory: 'all',
     annual: false,
     modalOpen: false,
     proModalOpen: @js($errors->has('receipt') || $errors->has('contact_phone') || $errors->has('bank_reference') || $errors->has('plan')),
     proPlan: @js(old('plan', 'monthly')),
+    proPaymentStep: @js($errors->has('receipt') || $errors->has('contact_phone') || $errors->has('bank_reference') || $errors->has('plan') ? 'payment' : 'benefits'),
     bookingSuccess: false,
     submitting: false,
     errorMessage: '',
@@ -48,6 +87,8 @@
     activeServicePrice: 0,
     activeServiceCycle: 'monthly',
     activeServiceIcon: '📦',
+    activeServiceBenefits: [],
+    activeServiceBenefitHeading: 'includes',
     formName: @js($authUser?->name ?? ''),
     formPhone: @js($authUser?->phone ?? ''),
     formEmail: @js($authUser?->email ?? ''),
@@ -68,13 +109,15 @@
         this.formAppointmentDate = value;
     },
 
-    openModal({ id = '', name = '', category = '', price = 0, cycle = 'monthly', icon = '🚀' }) {
+    openModal({ id = '', name = '', category = '', price = 0, cycle = 'monthly', icon = '🚀', benefits = [], benefitHeading = 'includes' }) {
         this.activeServiceId = id ? String(id) : '';
         this.activeServiceName = name;
         this.activeServiceCategory = category;
         this.activeServicePrice = Number(price) || 0;
         this.activeServiceCycle = cycle;
         this.activeServiceIcon = icon;
+        this.activeServiceBenefits = Array.isArray(benefits) ? benefits : [];
+        this.activeServiceBenefitHeading = benefitHeading;
         this.bookingSuccess = false;
         this.errorMessage = '';
         this.modalOpen = true;
@@ -164,8 +207,127 @@
         }
     }
 }" @keydown.escape.window="closeModal()" dir="{{ $dir }}">
+
+<section class="mx-auto max-w-7xl px-4 pt-5 sm:px-6 lg:px-8" aria-labelledby="services-showcase-title">
+    <div class="services-showcase relative isolate overflow-hidden rounded-[2rem] border border-[#baff2f]/25 px-5 py-7 text-white shadow-[0_30px_90px_-45px_rgba(5,20,10,.8)] sm:px-8 sm:py-9 lg:px-12 lg:py-12">
+        <div class="pointer-events-none absolute inset-0 z-0 bg-cover bg-[center_58%]" style="background-image:url('{{ asset('images/hero_slide_1.png') }}')"></div>
+        <div class="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(90deg,rgba(4,16,9,.84)_0%,rgba(5,22,12,.91)_48%,rgba(7,27,15,.80)_100%)]"></div>
+        <div class="pointer-events-none absolute inset-0 z-0 opacity-[.13]" style="background-image:linear-gradient(115deg,transparent 0 45%,rgba(186,255,47,.16) 45.1%,transparent 45.4%),linear-gradient(25deg,transparent 0 66%,rgba(186,255,47,.12) 66.1%,transparent 66.4%)"></div>
+        <div class="relative z-10 grid items-center gap-8 lg:grid-cols-[1.02fr_.98fr] lg:gap-10">
+            <div class="max-w-2xl {{ $textAlign }}">
+                <span class="inline-flex items-center gap-2 rounded-full border border-[#baff2f]/30 bg-[#baff2f]/[.08] px-3.5 py-2 text-[10px] font-black tracking-[.16em] text-[#d7ff8e] sm:text-xs">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 4.5C13 4 7 7.5 6 13c-.8 4.1 2.6 7.2 6.1 6.3C17.5 18 20 11.5 19.5 4.5Z" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c2.5-5.5 6-8.5 11-11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    {{ $locale === 'ar' ? 'منظومة رقمية لقطاع الزيتون التونسي' : ($locale === 'fr' ? 'L’écosystème digital de l’oléiculture tunisienne' : 'Digital growth for Tunisian olive businesses') }}
+                </span>
+                <h1 id="services-showcase-title" class="mt-6 text-[1.85rem] font-black {{ $locale === 'ar' ? 'leading-[1.5] tracking-normal sm:text-4xl lg:text-[2.8rem]' : 'leading-[1.2] tracking-tight sm:text-4xl lg:text-[3.25rem]' }}">
+                    @if($locale === 'ar')
+                        <span class="block">خدمات رقمية تخلّي نشاطك</span>
+                        <span class="mt-1 block bg-gradient-to-l from-[#c9ff5b] via-[#e4d38e] to-[#baff2f] bg-clip-text text-transparent">أوضح وأقرب للسوق</span>
+                    @else
+                        {{ $locale === 'fr' ? 'Des services pour' : 'Services to help your business' }}
+                        <span class="block bg-gradient-to-r from-[#c9ff5b] via-[#e4d38e] to-[#baff2f] bg-clip-text text-transparent">{{ $locale === 'fr' ? 'mieux se démarquer' : 'stand out and grow' }}</span>
+                    @endif
+                </h1>
+                <p class="mt-5 max-w-xl text-sm leading-8 text-white/85 sm:text-base sm:leading-9">
+                    @if($locale === 'ar')
+                        <span class="block">تسويق، هوية رقمية، مواقع، وخدمات فلاحية وتصدير.</span>
+                        <span class="mt-1 block text-white/70">نفسّرولك شنوّة يدخل في كل خدمة ونثبتوا السعر قبل ما تبدأ.</span>
+                    @elseif($locale === 'fr')
+                        <span class="block">Marketing, identité, sites web, agriculture et export.</span>
+                        <span class="mt-1 block text-white/70">Découvrez le contenu de chaque service et validez le tarif avant le démarrage.</span>
+                    @else
+                        <span class="block">Marketing, digital identity, websites, agriculture and export support.</span>
+                        <span class="mt-1 block text-white/70">See what each service includes and confirm the price before work begins.</span>
+                    @endif
+                </p>
+                <div class="mt-6 grid w-full max-w-2xl grid-cols-1 gap-2.5 sm:grid-cols-3" role="list" aria-label="{{ $locale === 'ar' ? 'مجالات الخدمات' : ($locale === 'fr' ? 'Domaines de service' : 'Service areas') }}">
+                    <span role="listitem" class="group flex min-h-[58px] min-w-0 items-center gap-2.5 rounded-2xl border border-[#baff2f]/25 bg-gradient-to-br from-[#baff2f]/[.16] to-white/[.035] px-3 py-2.5 text-xs font-black leading-5 text-white shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_10px_26px_rgba(0,0,0,.14)] transition hover:border-[#baff2f]/55 hover:from-[#baff2f]/[.22]">
+                        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#baff2f]/15 text-[#d4ff75]"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l3-4 3 2 5-7m-4 0h4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        <span class="min-w-0">{{ $locale === 'ar' ? 'تسويق وهوية' : ($locale === 'fr' ? 'Marketing & identité' : 'Marketing & identity') }}</span>
+                    </span>
+                    <span role="listitem" class="group flex min-h-[58px] min-w-0 items-center gap-2.5 rounded-2xl border border-[#dfc477]/25 bg-gradient-to-br from-[#dfc477]/[.15] to-white/[.035] px-3 py-2.5 text-xs font-black leading-5 text-white shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_10px_26px_rgba(0,0,0,.14)] transition hover:border-[#dfc477]/55 hover:from-[#dfc477]/[.22]">
+                        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#dfc477]/15 text-[#f1d98d]"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9h17M7 6.8h.01M10 6.8h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7.5 13h4m-4 3h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                        <span class="min-w-0">{{ $locale === 'ar' ? 'مواقع ومتاجر' : ($locale === 'fr' ? 'Sites & boutiques' : 'Websites & stores') }}</span>
+                    </span>
+                    <span role="listitem" class="group flex min-h-[58px] min-w-0 items-center gap-2.5 rounded-2xl border border-[#69d8a0]/25 bg-gradient-to-br from-[#69d8a0]/[.14] to-white/[.035] px-3 py-2.5 text-xs font-black leading-5 text-white shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_10px_26px_rgba(0,0,0,.14)] transition hover:border-[#69d8a0]/55 hover:from-[#69d8a0]/[.21]">
+                        <span class="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[#69d8a0]/15 text-[#8de7b5]"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 4.5C13 4 7 7.5 6 13c-.8 4.1 2.6 7.2 6.1 6.3C17.5 18 20 11.5 19.5 4.5Z" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c2.5-5.5 6-8.5 11-11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                        <span class="min-w-0">{{ $locale === 'ar' ? 'فلاحة وتصدير' : ($locale === 'fr' ? 'Agriculture & export' : 'Agriculture & export') }}</span>
+                    </span>
+                </div>
+                <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <a href="#service-catalog" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#baff2f] px-5 py-3 text-sm font-black text-[#12220d] shadow-[0_8px_28px_rgba(186,255,47,.2)] transition hover:-translate-y-0.5 hover:bg-[#d0ff68]">
+                        {{ $locale === 'ar' ? 'اكتشف الخدمات' : ($locale === 'fr' ? 'Découvrir les services' : 'Explore services') }}
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                    <button type="button" @click="openModal({name: @js($locale === 'ar' ? 'استشارة رقمية ومشروع مخصص' : ($locale === 'fr' ? 'Conseil personnalisé' : 'Free digital consultation')), category: @js($locale === 'ar' ? 'استشارة سريعة' : ($locale === 'fr' ? 'Conseil rapide' : 'Quick consultation')), price: 0, cycle: 'custom'})" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[.06] px-5 py-3 text-sm font-bold text-white transition hover:border-[#baff2f]/50 hover:bg-white/10">
+                        {{ $locale === 'ar' ? 'احكي معانا قبل الاختيار' : ($locale === 'fr' ? 'Parlons de votre projet' : 'Talk through your project') }}
+                    </button>
+                </div>
+                <a href="#tabouiz-calculator" class="mt-4 inline-flex items-center gap-2 text-xs font-bold text-[#d7ff8e] transition hover:text-white">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8 6h8v3H8zm0 6h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                    {{ $locale === 'ar' ? 'جرّب حاسبة أرباح التبويز مجاناً' : ($locale === 'fr' ? 'Essayer le calculateur Tabouiz' : 'Try the free Tabouiz calculator') }}
+                </a>
+            </div>
+
+            <div class="services-showcase-stage relative mx-auto h-[270px] w-full max-w-[540px] sm:h-[340px] lg:h-[390px]" aria-hidden="true">
+                <div class="absolute inset-x-[10%] top-[12%] h-[74%] rounded-[50%] border border-[#baff2f]/10"></div>
+                <div class="absolute inset-x-[17%] top-[19%] h-[60%] rounded-[50%] border border-dashed border-[#baff2f]/10"></div>
+                <div class="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#a4e53b]/15 blur-3xl sm:h-56 sm:w-56"></div>
+
+                <div class="services-showcase-screen absolute left-[12%] top-[14%] w-[76%] rounded-[1.35rem] border border-white/20 bg-[#102219] p-2 shadow-[0_35px_75px_-28px_rgba(0,0,0,.85)] sm:left-[15%] sm:w-[70%] sm:p-3">
+                    <div class="overflow-hidden rounded-[.9rem] border border-white/10 bg-[#f5f6f0]">
+                        <div class="flex items-center justify-between bg-[#143c25] px-3 py-2 text-[9px] font-bold text-white sm:px-4 sm:text-[10px]">
+                            <span class="inline-flex items-center gap-1.5"><span class="grid h-4 w-4 place-items-center rounded-full bg-[#baff2f] text-[8px] text-[#17351f]">Z</span>ZinToop</span>
+                            <span class="text-white/55">{{ $locale === 'ar' ? 'منظومة الزيتون' : ($locale === 'fr' ? 'UNIVERS OLÉICOLE' : 'OLIVE BUSINESS HUB') }}</span>
+                        </div>
+                        <div class="grid grid-cols-[1.05fr_.95fr] gap-2 p-3 sm:gap-3 sm:p-4">
+                            <div class="flex flex-col justify-between rounded-xl bg-gradient-to-br from-[#eaf2df] to-white p-2.5 sm:p-3">
+                                <div>
+                                    <p class="text-[8px] font-black {{ $locale === 'ar' ? '' : 'uppercase tracking-[.14em]' }} text-[#66844b] sm:text-[9px]">{{ $locale === 'ar' ? 'من الغراسة للسوق' : ($locale === 'fr' ? 'DU VERGER AU MARCHÉ' : 'FROM GROVE TO MARKET') }}</p>
+                                    <p class="mt-1 text-[12px] font-black leading-snug text-[#173924] sm:text-base">{{ $locale === 'ar' ? 'نشاط زيتونك، بصورة رقمية أوضح' : ($locale === 'fr' ? 'Votre activité oléicole, plus visible en ligne' : 'Your olive business, made clearer online') }}</p>
+                                </div>
+                                <span class="mt-3 inline-flex w-fit items-center rounded-lg bg-[#baff2f] px-2 py-1 text-[8px] font-black text-[#14331e]">{{ $locale === 'ar' ? 'استكشف السوق' : ($locale === 'fr' ? 'DÉCOUVRIR LE MARCHÉ' : 'EXPLORE MARKET') }}</span>
+                            </div>
+                            <div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-[#21492d] to-[#0d2115] p-2.5 sm:p-3">
+                                <svg class="absolute -bottom-1 end-0 h-[90%] w-[90%] text-[#baff2f]/75" viewBox="0 0 130 130" fill="none"><path d="M65 125V62m0 35L37 75m28 8 30-28" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M61 65C32 62 26 43 30 26c22 1 36 13 32 38Zm9 17c26-3 34-19 29-36-21 2-32 14-29 36ZM62 93c-22-2-29-17-25-31 18 1 28 12 25 31Z" fill="currentColor" fill-opacity=".75"/><path d="M48 126h35" stroke="#dfc477" stroke-width="3" stroke-linecap="round"/></svg>
+                                <div class="relative z-10 space-y-1.5">
+                                    <span class="block h-1 w-10 rounded bg-white/55"></span><span class="block h-1 w-7 rounded bg-white/25"></span>
+                                </div>
+                                <div class="absolute bottom-2 start-2 rounded-lg border border-white/10 bg-[#092014]/80 px-2 py-1 text-[7px] font-bold text-white/80 sm:text-[8px]">{{ $locale === 'ar' ? 'علامة تونسية' : ($locale === 'fr' ? 'MARQUE TUNISIENNE' : 'TUNISIAN OLIVE BRAND') }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mx-auto mt-1 h-2 w-[28%] rounded-b-lg bg-gradient-to-b from-[#98ad8d] to-[#536557] sm:h-3"></div>
+                    <div class="mx-auto h-1 w-[45%] rounded-b-full bg-white/20"></div>
+                </div>
+
+                <div class="services-showcase-float absolute start-[1%] top-[12%] z-20 rounded-2xl border border-[#baff2f]/30 bg-[#11271a]/90 p-2.5 shadow-[0_18px_38px_-18px_rgba(0,0,0,.8)] backdrop-blur-sm sm:start-0 sm:p-3">
+                    <div class="flex items-center gap-2">
+                        <span class="grid h-8 w-8 place-items-center rounded-xl bg-[#baff2f]/15 text-[#caff66]"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"><path d="M4 18V6m0 12h16M7 15l3-4 3 2 5-7m-4 0h4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                        <span><span class="block text-[8px] font-bold text-white/50">ZINTOOP</span><span class="block text-[10px] font-black text-white sm:text-xs">{{ $locale === 'ar' ? 'نمو رقمي' : ($locale === 'fr' ? 'Croissance digitale' : 'Digital growth') }}</span></span>
+                    </div>
+                    <div class="mt-2 flex h-7 items-end gap-1 px-1"><i class="h-2 w-1.5 rounded-t bg-[#baff2f]/50"></i><i class="h-3.5 w-1.5 rounded-t bg-[#baff2f]/65"></i><i class="h-2.5 w-1.5 rounded-t bg-[#baff2f]/55"></i><i class="h-5 w-1.5 rounded-t bg-[#baff2f]"></i><i class="h-4 w-1.5 rounded-t bg-[#baff2f]/80"></i></div>
+                </div>
+
+                <div class="services-showcase-float-delayed absolute end-[1%] top-[56%] z-20 rounded-2xl border border-[#dbc879]/35 bg-[#13251a]/95 p-2.5 shadow-[0_18px_38px_-18px_rgba(0,0,0,.8)] backdrop-blur-sm sm:end-0 sm:p-3">
+                    <div class="flex items-center gap-2">
+                        <span class="grid h-8 w-8 place-items-center rounded-xl bg-[#dbc879]/15 text-[#e7d58b]"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"><path d="M6 8h12l1 12H5L6 8Zm3 0V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+                        <span><span class="block text-[8px] font-bold text-white/50">{{ $locale === 'ar' ? 'السوق' : 'MARKETPLACE' }}</span><span class="block text-[10px] font-black text-white sm:text-xs">{{ $locale === 'ar' ? 'عرض منتجك' : ($locale === 'fr' ? 'Présentez votre produit' : 'Present your product') }}</span></span>
+                    </div>
+                    <div class="mt-2 h-1.5 w-20 rounded-full bg-white/10"><div class="h-full w-3/4 rounded-full bg-gradient-to-r from-[#baff2f] to-[#dfc477]"></div></div>
+                </div>
+
+                <div class="absolute bottom-[8%] left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-white/15 bg-[#0b1b11]/90 px-3 py-1.5 text-[8px] font-black uppercase tracking-[.12em] text-white/75 shadow-lg sm:gap-2 sm:px-4 sm:text-[9px]">
+                    <svg class="h-3.5 w-3.5 text-[#baff2f]" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 19 5v6c0 4.7-3 8.1-7 10.5C8 19.1 5 15.7 5 11V5l7-2.5Z" stroke="currentColor" stroke-width="1.6"/><path d="m8.5 11.5 2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    {{ $locale === 'ar' ? 'خدمات واضحة • اتفاق قبل الانطلاق' : ($locale === 'fr' ? 'Services clairs • accord avant lancement' : 'Clear scope • agree before launch') }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <section class="max-w-7xl mx-auto px-4 py-10 space-y-8">
-    <div class="relative isolate overflow-hidden rounded-[2rem] border border-[#d8c078]/40 bg-gradient-to-br from-[#07170d] via-[#123821] to-[#1a432a] p-6 text-white shadow-[0_28px_70px_-35px_rgba(12,26,15,.8)] sm:p-8 lg:p-10">
+    <div class="relative isolate overflow-hidden rounded-[2rem] border border-[#d8c078]/50 p-6 text-white shadow-[0_28px_70px_-35px_rgba(12,26,15,.8)] sm:p-8 lg:p-10" style="background-image:linear-gradient(105deg,rgba(5,19,11,.94),rgba(12,42,25,.9)),url('{{ asset('images/pro-membership-market-bg.webp') }}');background-size:cover;background-position:center 48%">
         <div class="pointer-events-none absolute -right-20 -top-24 -z-10 h-72 w-72 rounded-full bg-[#c8a356]/15 blur-3xl"></div>
         <div class="pointer-events-none absolute -bottom-32 left-1/4 -z-10 h-80 w-80 rounded-full bg-emerald-500/10 blur-3xl"></div>
         <div class="grid gap-7 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
@@ -173,9 +335,13 @@
         <p class="inline-flex items-center gap-2 rounded-full border border-[#d7b768]/35 bg-white/5 px-3.5 py-2 text-xs font-black uppercase tracking-[.18em] text-[#e9d18d]"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 14.8 8l5.8.9-4.2 4.1 1 5.8-5.2-2.8L7 18.8l1-5.8-4.2-4.1L9.6 8 12 2.8Z" fill="currentColor"/><path d="M8 21h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>ZinToop Pro</p>
         <h2 class="mt-4 text-2xl font-black leading-tight sm:text-3xl">{{ __('pro.membership_title') }}</h2>
         <p class="mt-3 max-w-2xl text-sm leading-7 text-white/75">{{ __('pro.benefits') }}</p>
+        <div class="pro-gold-sheen mt-4 inline-flex max-w-2xl items-center gap-2.5 rounded-2xl border border-[#f5d879]/60 bg-gradient-to-r from-[#7b5b18]/90 via-[#d3ad4d]/25 to-[#72521a]/90 px-4 py-3 text-sm font-extrabold leading-6 text-[#fff2bf] shadow-[0_8px_28px_rgba(201,160,55,.2)]">
+            <svg class="h-5 w-5 shrink-0 text-[#ffe08a] drop-shadow-[0_0_7px_rgba(255,218,111,.8)]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 14.8 8l5.8.9-4.2 4.1 1 5.8-5.2-2.8L7 18.8l1-5.8-4.2-4.1L9.6 8 12 2.8Z" fill="currentColor"/><path d="m18.5 2 .5 1.5L20.5 4 19 4.5 18.5 6 18 4.5 16.5 4 18 3.5 18.5 2Z" fill="currentColor"/></svg>
+            <span>{{ __('pro.priority_foreign_buyers') }}</span>
+        </div>
         <div class="mt-6 grid gap-3 sm:grid-cols-2">
             @foreach(['monthly' => 39, 'annual' => 390] as $plan => $amount)
-                <button type="button" @click="proPlan = @js($plan); proModalOpen = true" class="group relative overflow-hidden rounded-2xl border border-white/60 bg-gradient-to-br from-white to-[#f5f3e9] p-4 text-start text-gray-900 shadow-lg transition duration-300 hover:-translate-y-1 hover:border-[#d2b45f] hover:shadow-2xl sm:p-5">
+                <button type="button" @click="proPlan = @js($plan); proPaymentStep = 'benefits'; proModalOpen = true" class="group relative overflow-hidden rounded-2xl border border-white/60 bg-gradient-to-br from-white to-[#f5f3e9] p-4 text-start text-gray-900 shadow-lg transition duration-300 hover:-translate-y-1 hover:border-[#d2b45f] hover:shadow-2xl sm:p-5">
                     <div class="absolute -end-5 -top-6 h-24 w-24 rounded-full bg-[#c8a356]/10 transition group-hover:scale-125"></div>
                     <div class="relative flex items-center gap-3">
                         <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#143d26] to-[#2c6a3f] text-[#e8cc78] shadow-md">
@@ -232,9 +398,46 @@
     <div x-show="proModalOpen" x-cloak x-transition.opacity class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4" @click.self="proModalOpen = false">
         <div x-transition class="relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="pro-request-title">
             <button type="button" @click="proModalOpen = false" class="absolute right-4 top-4 rounded-full bg-gray-100 px-3 py-1 text-xl" aria-label="Close">×</button>
-            <h3 id="pro-request-title" class="pr-10 text-xl font-black text-gray-900">{{ __('pro.modal_title') }}</h3>
-            <p class="mt-1 text-sm text-gray-600">{{ __('pro.modal_intro') }}</p>
-            <div class="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-gray-800">
+            <h3 id="pro-request-title" class="pr-10 text-xl font-black text-gray-900" x-text="proPaymentStep === 'benefits' ? @js(__('pro.review_title')) : @js(__('pro.modal_title'))"></h3>
+            <p class="mt-1 text-sm leading-6 text-gray-600" x-text="proPaymentStep === 'benefits' ? @js(__('pro.review_intro')) : @js(__('pro.modal_intro'))"></p>
+
+            <div x-show="proPaymentStep === 'benefits'" x-cloak class="mt-4 space-y-4">
+                <div class="flex items-center justify-between gap-3 rounded-2xl border border-[#d9c783] bg-gradient-to-r from-[#f7f5e9] to-white p-4">
+                    <div>
+                        <p class="text-xs font-bold text-gray-500" x-text="proPlan === 'annual' ? @js(__('pro.annual')) : @js(__('pro.monthly'))"></p>
+                        <p class="mt-1 text-2xl font-black text-[#173924]" x-text="proPlan === 'annual' ? '390' : '39'"></p>
+                    </div>
+                    <span class="text-xs font-bold text-gray-500" x-text="proPlan === 'annual' ? @js(__('pro.per_year')) : @js(__('pro.per_month'))"></span>
+                </div>
+                <div class="rounded-2xl border border-emerald-100 bg-emerald-50/70 p-4">
+                    <p class="mb-3 text-xs font-black uppercase tracking-wide text-emerald-900">{{ __('pro.included_label') }}</p>
+                    <ul class="space-y-2.5">
+                        <li class="pro-gold-sheen flex items-start gap-2.5 rounded-xl border border-amber-300/80 bg-gradient-to-r from-amber-50 via-yellow-100 to-amber-50 px-3 py-2.5 text-sm font-bold leading-6 text-amber-950 shadow-[0_4px_16px_rgba(202,157,43,.16)]">
+                            <svg class="mt-1 h-4 w-4 shrink-0 text-amber-600 drop-shadow-[0_0_5px_rgba(245,190,65,.7)]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 14.8 8l5.8.9-4.2 4.1 1 5.8-5.2-2.8L7 18.8l1-5.8-4.2-4.1L9.6 8 12 2.8Z" fill="currentColor"/></svg>
+                            <span>{{ __('pro.priority_foreign_buyers') }}</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-sm leading-6 text-gray-700">
+                            <svg class="mt-1 h-4 w-4 shrink-0 text-[#5d873e]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".12"/><path d="m7.5 12 3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <span x-text="proPlan === 'annual' ? @js(__('pro.featured_annual')) : @js(__('pro.featured_monthly'))"></span>
+                        </li>
+                        @foreach(__('pro.benefit_items') as $benefit)
+                            <li class="flex items-start gap-2.5 text-sm leading-6 text-gray-700">
+                                <svg class="mt-1 h-4 w-4 shrink-0 text-[#5d873e]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".12"/><path d="m7.5 12 3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <span>{{ $benefit }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+                <p class="rounded-xl bg-gray-50 px-3 py-2.5 text-xs leading-5 text-gray-600">{{ __('pro.no_payment_yet') }}</p>
+                <button type="button" @click="proPaymentStep = 'payment'" class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#547e39] to-[#315f3c] px-4 py-3 font-black text-white shadow-md transition hover:brightness-110">
+                    <span>{{ __('pro.continue_to_payment') }}</span><span aria-hidden="true">←</span>
+                </button>
+            </div>
+
+            <div x-show="proPaymentStep === 'payment'" x-cloak>
+            <button type="button" @click="proPaymentStep = 'benefits'" class="mt-4 inline-flex items-center gap-2 rounded-lg px-2 py-1 text-xs font-bold text-[#476d36] hover:bg-emerald-50"><span aria-hidden="true">→</span>{{ __('pro.back_to_benefits') }}</button>
+            @auth
+            <div class="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-gray-800">
                 <p class="font-black">{{ __('pro.bank_details') }}</p>
                 <dl class="mt-2 grid grid-cols-[auto,1fr] gap-x-3 gap-y-1 text-xs sm:text-sm">
                     <dt class="font-bold">{{ __('pro.beneficiary') }}</dt><dd>STE EZZINE TUNISIAN OLIVE OIL PLATF</dd>
@@ -243,7 +446,6 @@
                     <dt class="font-bold">{{ __('pro.bic') }}</dt><dd dir="ltr" class="select-all">BZITTNTT</dd>
                 </dl>
             </div>
-            @auth
                 <form method="POST" action="{{ route('pro-membership.store') }}" enctype="multipart/form-data" class="mt-4 space-y-3">
                     @csrf
                     <input type="hidden" name="plan" :value="proPlan">
@@ -260,23 +462,36 @@
                     <button class="w-full rounded-xl bg-[#6A8F3B] px-4 py-3 font-bold text-white">{{ __('pro.submit') }}</button>
                 </form>
             @else
-                <a href="{{ route('login') }}" class="mt-4 block rounded-xl bg-[#6A8F3B] px-4 py-3 text-center font-bold text-white">{{ __('pro.login') }}</a>
+                <div class="mt-4 rounded-2xl border border-[#d9c783] bg-[#f8f6ec] p-4">
+                    <p class="text-sm leading-6 text-gray-700">{{ __('pro.login_to_view_bank_details') }}</p>
+                    <a href="{{ route('login') }}" class="mt-3 block rounded-xl bg-[#6A8F3B] px-4 py-3 text-center font-bold text-white">{{ __('pro.login') }}</a>
+                </div>
             @endauth
+            </div>
         </div>
     </div>
 
     @if(session('status'))<div role="status" class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-900">{{ session('status') }}</div>@endif
 
     <div class="grid gap-5 md:grid-cols-3">
+        @php
+            $mediaBackgrounds = [
+                asset('images/services-media-filming.webp'),
+                asset('images/services-media-reel.webp'),
+                asset('images/services-media-social.webp'),
+            ];
+        @endphp
         @foreach([
             ['🎥', __('pro.media_filming'), __('pro.media_filming_price')],
             ['✂️', __('pro.media_reel'), __('pro.media_reel_price')],
             ['📱', __('pro.media_management'), __('pro.media_management_price')],
-        ] as [$icon, $name, $price])
+        ] as $mediaIndex => [$icon, $name, $price])
             <button type="button" @click="openModal({name: @js($name), category: 'Media Services', price: 0, cycle: 'custom', icon: @js($icon)})" class="group overflow-hidden rounded-[1.6rem] border border-gray-200 bg-white text-start shadow-[0_12px_36px_-24px_rgba(12,26,15,.55)] transition duration-300 hover:-translate-y-1 hover:border-[#6A8F3B]/50 hover:shadow-xl">
-                <span class="relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br from-[#0b1d11] via-[#173a24] to-[#244a2d]">
-                    <span class="absolute -left-8 -top-10 h-36 w-36 rounded-full bg-[#c8a356]/15 blur-2xl"></span><span class="absolute -bottom-16 -right-8 h-40 w-40 rounded-full bg-[#6a8f3b]/25 blur-2xl"></span>
-                    <svg class="relative h-32 w-40 text-[#e4ca7d] transition duration-500 group-hover:scale-110" viewBox="0 0 160 128" fill="none" aria-hidden="true">
+                <span class="relative isolate flex h-40 items-center justify-center overflow-hidden bg-[#0b1d11]">
+                    <img src="{{ $mediaBackgrounds[$mediaIndex] }}" alt="" aria-hidden="true" loading="lazy" decoding="async" class="absolute inset-0 z-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+                    <span class="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-br from-[#06130b]/75 via-[#10291a]/70 to-[#0a1b10]/85"></span>
+                    <span class="pointer-events-none absolute -left-8 -top-10 z-[2] h-36 w-36 rounded-full bg-[#c8a356]/20 blur-2xl"></span><span class="pointer-events-none absolute -bottom-16 -right-8 z-[2] h-40 w-40 rounded-full bg-[#6a8f3b]/30 blur-2xl"></span>
+                    <svg class="relative z-10 h-32 w-40 text-[#e4ca7d] transition duration-500 group-hover:scale-110" viewBox="0 0 160 128" fill="none" aria-hidden="true">
                         @if($loop->index === 0)
                             <rect x="31" y="39" width="83" height="57" rx="12" stroke="currentColor" stroke-width="4"/><path d="m114 55 23-14v43l-23-14V55Z" fill="#6A8F3B" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="72" cy="67" r="18" stroke="currentColor" stroke-width="4"/><circle cx="72" cy="67" r="9" fill="#6A8F3B"/><path d="M44 31h23m-39 79h93" stroke="#a6c56e" stroke-width="3" stroke-linecap="round"/>
                         @elseif($loop->index === 1)
@@ -285,7 +500,7 @@
                             <rect x="55" y="20" width="50" height="88" rx="10" stroke="currentColor" stroke-width="3"/><path d="M66 36h28m-28 56h28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="64" y="44" width="32" height="35" rx="6" fill="#6A8F3B" fill-opacity=".45" stroke="#a6c56e" stroke-width="2"/><path d="M71 66v-8l6 4 6-9 7 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="99" r="2" fill="currentColor"/><path d="m35 44 6 6 11-14m60 51 6 6 11-14" stroke="#a6c56e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                         @endif
                     </svg>
-                    <span class="absolute end-4 top-4 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-black text-white/90">{{ $locale === 'ar' ? 'خدمات إعلامية' : ($locale === 'fr' ? 'Services média' : 'Media Services') }}</span>
+                    <span class="absolute end-4 top-4 z-10 rounded-full border border-white/25 bg-[#07180f]/55 px-3 py-1 text-[10px] font-black text-white/95 shadow-sm backdrop-blur-sm">{{ $locale === 'ar' ? 'خدمات إعلامية' : ($locale === 'fr' ? 'Services média' : 'Media Services') }}</span>
                 </span>
                 <span class="flex min-h-[164px] flex-col p-5">
                     <span class="flex items-start gap-3"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#eef4e8] text-xl">{{ $icon }}</span><span class="pt-1 text-base font-black leading-6 text-[#173924]">{{ $name }}</span></span>
@@ -297,74 +512,7 @@
     </div>
 </section>
 
-
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 space-y-10">
-
-    {{-- ─── 1. HERO BANNER WITH INSTANT CONSULTATION CTA ─── --}}
-    <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#0C1A0F] via-[#142E18] to-[#0B190E] border border-[#C8A356]/35 shadow-2xl p-6 sm:p-10 {{ $textAlign }}">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(200,163,86,0.22)_0%,transparent_60%)] pointer-events-none"></div>
-        <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#6A8F3B]/20 blur-3xl pointer-events-none"></div>
-
-        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div class="max-w-3xl">
-                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#C8A356]/20 text-[#F5E5C0] border border-[#C8A356]/40 backdrop-blur-md mb-4">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    {{ $locale === 'ar' ? 'الخدمات الرقمية وحلول النمو من ZinToop' : __('Olive Oil Growth & Tech Solutions') }}
-                </span>
-                <h1 class="text-2xl sm:text-4xl font-black text-white leading-tight tracking-tight">
-                    @if($locale === 'ar')
-                        خدمات رقمية احترافية <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#8dc04c] to-[#C8A356]">تضاعف مبيعاتك وصادراتك</span>
-                    @elseif($locale === 'fr')
-                        Services Numériques pour <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#8dc04c] to-[#C8A356]">Booster Vos Ventes & Exports</span>
-                    @else
-                        Digital Services to <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#8dc04c] to-[#C8A356]">Scale Your Sales & Exports</span>
-                    @endif
-                </h1>
-                <p class="text-xs sm:text-sm text-gray-300 mt-3 max-w-2xl leading-relaxed">
-                    {{ $locale === 'ar'
-                        ? 'اختر الخدمة المناسبة لنشاطك (تسويق رقمي، موقع ويب أو متجر إلكتروني، تطبيق جوال، أو استشارات تصدير) واحجز موعدك مباشرة في 15 ثانية.'
-                        : __('Increase your profits, expand your customer base, and build a premium local and international presence.') }}
-                </p>
-
-                <!-- Value Trust Pills -->
-                <div class="flex flex-wrap gap-2 mt-4">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/10 text-gray-200 text-[11px] font-semibold border border-white/10">
-                        ⚡ {{ $locale === 'ar' ? 'حجز موعد في 15 ثانية' : ($locale === 'fr' ? 'Réservation en 15 sec' : '15-sec Booking') }}
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/10 text-gray-200 text-[11px] font-semibold border border-white/10">
-                        📩 {{ $locale === 'ar' ? 'تواصل فوري عبر البريد وواتساب' : ($locale === 'fr' ? 'Suivi instantané Email & WhatsApp' : 'Instant Email & WhatsApp Follow-up') }}
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/10 text-gray-200 text-[11px] font-semibold border border-white/10">
-                        🫒 {{ $locale === 'ar' ? 'حلول مخصصة لقطاع زيت الزيتون' : ($locale === 'fr' ? '100% Spécialisé Oléiculture' : '100% Olive Sector Focused') }}
-                    </span>
-                </div>
-            </div>
-
-            <!-- Hero Quick Action Card -->
-            <div class="shrink-0 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 w-full lg:w-80 text-center space-y-3">
-                <div class="text-xs font-bold text-[#F5E5C0]">
-                    {{ $locale === 'ar' ? 'محتاج استشارة سريعة قبل الاختيار؟' : ($locale === 'fr' ? 'Besoin d’un conseil rapide ?' : 'Need a quick consultation first?') }}
-                </div>
-                <button type="button"
-                        @click="openModal({
-                            id: '',
-                            name: @js($locale === 'ar' ? 'استشارة رقمية ومشروع مخصص' : ($locale === 'fr' ? 'Consultation Digitale Gratuite' : 'Free Digital Consultation')),
-                            category: @js($locale === 'ar' ? 'استشارة سريعة' : 'Quick Consultation'),
-                            price: 0,
-                            cycle: 'custom',
-                            icon: '📞'
-                        })"
-                        class="w-full py-3 px-4 bg-gradient-to-r from-[#C8A356] to-amber-500 hover:from-amber-400 hover:to-[#C8A356] text-[#0C1A0F] font-black text-sm rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer flex items-center justify-center gap-2">
-                    <span>📅</span>
-                    <span>{{ $locale === 'ar' ? 'احجز مكالمة مجانية الآن' : ($locale === 'fr' ? 'Réserver un Appel Gratuit' : 'Book a Free Call Now') }}</span>
-                </button>
-                <a href="#tabouiz-calculator" class="inline-flex items-center justify-center gap-1.5 text-[11px] text-emerald-300 hover:text-emerald-200 font-semibold transition">
-                    <span>🧮</span>
-                    <span>{{ $locale === 'ar' ? 'أو جرّب حاسبة أرباح التبويز مجاناً' : __('Tunisian Tabouiz Profit Calculator') }}</span>
-                </a>
-            </div>
-        </div>
-    </div>
 
     {{-- ─── ALERT MESSAGE (NON-AJAX FALLBACK) ─── --}}
     @if(session('success'))
@@ -378,7 +526,7 @@
     @endif
 
     {{-- ─── 2. FILTER TABS & BILLING TOGGLE BAR ─── --}}
-    <div class="flex flex-col md:flex-row items-center justify-between gap-4 bg-white border border-gray-100 rounded-2xl p-3 shadow-sm">
+    <div id="service-catalog" class="flex flex-col md:flex-row items-center justify-between gap-4 bg-white border border-gray-100 rounded-2xl p-3 shadow-sm scroll-mt-28">
         <!-- Category Pills -->
         <div class="flex flex-wrap items-center justify-center gap-2">
             <button type="button" @click="activeCategory = 'all'"
@@ -428,15 +576,19 @@
     <section x-show="activeCategory === 'all' || activeCategory === 'marketing'" x-transition class="space-y-6">
         <div class="flex items-center gap-3">
             <div class="flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-[#C8A356] to-amber-600 shadow-lg shrink-0">
-                <span class="text-xl">📣</span>
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#476d36] to-[#315536] text-[#e8d18f] shadow-md"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13v-2a2 2 0 0 1 2-2h3l9-4v14l-9-4H6a2 2 0 0 1-2-2Zm5 2 1.5 5H7l-1-5m11-8a5 5 0 0 1 0 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </div>
             <div>
                 <h2 class="text-xl font-black text-[#1B2A1B]">{{ __('Digital Marketing') }}</h2>
-                <p class="text-gray-500 text-xs">{{ __('Strong online presence') }} — {{ $locale === 'ar' ? 'انقر على أي باقة لحجز موعد فوري' : ($locale === 'fr' ? 'Cliquez pour réserver instantanément' : 'Click any package to book instantly') }}</p>
+                <p class="text-gray-500 text-xs">{{ __('Strong online presence') }} — {{ $locale === 'ar' ? 'اختار الخدمة وابعث طلبك باش نتصلوا بيك ونوضّحوا التفاصيل' : ($locale === 'fr' ? 'Choisissez un service et envoyez votre demande ; nous vous recontactons pour préciser les détails.' : 'Choose a service and send a request; we will follow up to confirm the details.') }}</p>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <p class="rounded-2xl border border-[#dce7d4] bg-white/85 px-4 py-3 text-xs leading-6 text-gray-600 shadow-sm">
+            {{ $locale === 'ar' ? 'الأرقام المعروضة مؤشرات تقديرية للتخطيط وليست نتائج مضمونة. تتغيّر حسب العرض والجمهور والمحتوى ومدة الحملة.' : ($locale === 'fr' ? 'Les chiffres sont des estimations de planification, pas des résultats garantis. Ils varient selon l’offre, l’audience, le contenu et la durée.' : 'Figures are planning estimates, not guaranteed results. They vary with the offer, audience, creative, and campaign duration.') }}
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
             @php
                 $marketingServices = \App\Models\MarketingService::all();
             @endphp
@@ -462,18 +614,29 @@
                      category: @js(__('Digital Marketing')),
                      price: formatPrice({{ $basePrice }}, {{ $isOneTime ? 'false' : 'true' }}),
                      cycle: {{ $isOneTime ? "'one_time'" : "(annual ? 'annual' : 'monthly')" }},
-                     icon: @js($service->icon_url ?: '📣')
+                     icon: @js($service->icon_url ?: '📣'),
+                     benefits: @js([$sResults]),
+                     benefitHeading: 'goal'
                  })">
 
                 @php
                     $visualKey = in_array((int) $service->id, [1, 2, 3, 4, 5], true) ? 'mkt_' . $service->id : 'mkt_1';
                 @endphp
-                <div class="bg-[#0C1A0F] text-white px-4 py-2 flex items-center justify-between text-[11px] font-semibold shrink-0">
-                    <div class="flex items-center gap-1.5">
-                        <span class="text-[#a8d060] font-black">{{ __('Marketing') }}</span>
-                        <span>📣</span>
+                <div class="relative isolate overflow-hidden text-white px-4 py-2 flex items-center justify-between text-[11px] font-semibold shrink-0" style="background-image:linear-gradient(100deg,rgba(15,48,31,.94),rgba(25,73,45,.76)),url('{{ asset('images/hero_slide_1.png') }}');background-size:cover;background-position:center 54%">
+                    <div class="relative z-10 flex items-center gap-1.5">
+                        <svg class="h-4 w-4 text-[#d9bf72]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13v-2a2 2 0 0 1 2-2h3l9-4v14l-9-4H6a2 2 0 0 1-2-2Zm5 2 1.5 5H7l-1-5m11-8a5 5 0 0 1 0 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span class="text-[#b5dc77] font-black">{{ __('Marketing') }}</span>
                     </div>
-                    <span class="text-sm">{{ $service->icon_url ?: '📣' }}</span>
+                    <span class="relative z-10 grid h-7 w-7 place-items-center rounded-lg border border-white/20 bg-white/15 text-[#f1d58e] shadow-sm">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            @if((int) $service->id === 1)<path d="M4 18V6m0 12h16M7 15l3-4 3 2 5-7m-4 0h4v4"/>
+                            @elseif((int) $service->id === 2)<path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.7 8.7 0 0 1-3-.5L4 20l1.5-4A7.2 7.2 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/>
+                            @elseif((int) $service->id === 3)<path d="M7 3h3l2 5-2 1.5a14 14 0 0 0 4.5 4.5L16 12l5 2v3a2 2 0 0 1-2 2C10 19 5 14 5 5a2 2 0 0 1 2-2Z"/>
+                            @elseif((int) $service->id === 4)<rect x="3" y="4" width="18" height="15" rx="2"/><path d="M3 8h18M7 12h4m-4 3h7"/>
+                            @else<path d="M8 4h8v3l2 2v11H6V9l2-2V4Z"/><path d="M8 12h8v5H8zM10 14h4"/>
+                            @endif
+                        </svg>
+                    </span>
                 </div>
                 <x-service-visual :type="$visualKey" :locale="$locale" />
 
@@ -483,7 +646,7 @@
                     </h3>
 
                     <div class="p-3 bg-gray-50 rounded-xl border border-gray-100 flex-grow">
-                        <p class="text-[10px] text-[#6A8F3B] font-bold mb-1">{{ __('Expected Results:') }}</p>
+                        <p class="text-[10px] text-[#6A8F3B] font-bold mb-1">{{ $locale === 'ar' ? 'هدف الحملة المقترح' : ($locale === 'fr' ? 'Objectif indicatif' : 'Suggested campaign goal') }}</p>
                         <p class="text-gray-700 text-[11px] leading-relaxed font-medium line-clamp-3">
                             {{ $sResults }}
                         </p>
@@ -492,7 +655,11 @@
                     <div class="bg-amber-50/60 border border-amber-200/60 rounded-xl p-3 text-center shrink-0">
                         <span class="inline-flex items-center gap-1.5 text-[10px] font-bold text-gray-600 mb-0.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-[#6A8F3B]"></span>
-                            {{ __('Estimated Budget') }}
+                            @if($isOneTime)
+                                {{ $locale === 'ar' ? 'سعر الخدمة المبدئي' : ($locale === 'fr' ? 'Prix indicatif du service' : 'Indicative service price') }}
+                            @else
+                                {{ $locale === 'ar' ? 'ميزانية أسبوعية مبدئية' : ($locale === 'fr' ? 'Budget hebdomadaire indicatif' : 'Indicative weekly budget') }}
+                            @endif
                         </span>
                         <div class="text-lg font-black text-[#b88b32] tracking-tight flex items-baseline justify-center gap-1">
                             <span x-text="formatPrice({{ $basePrice }}, {{ $isOneTime ? 'false' : 'true' }})">{{ number_format($basePrice, 0) }}</span>
@@ -505,6 +672,13 @@
                                 @endif
                             </span>
                         </div>
+                        <p class="mt-1.5 text-[10px] leading-4 text-gray-600">
+                            @if($isOneTime)
+                                {{ $locale === 'ar' ? 'السعر المبدئي يتأكد بعد تحديد تفاصيل الهوية والملصق. ما يصيرش دفع من هنا.' : ($locale === 'fr' ? 'Le prix est confirmé après définition du projet. Aucun paiement ici.' : 'Final price is confirmed after scope review. No payment is taken here.') }}
+                            @else
+                                {{ $locale === 'ar' ? 'موش دفع فوري ولا سعر نهائي. نوضّحوا تكلفة الإعلان والتنفيذ معاك قبل الانطلاق.' : ($locale === 'fr' ? 'Aucun paiement immédiat ni prix final. Les frais média et de gestion seront clarifiés avant le lancement.' : 'No payment is taken here and this is not a final quote. Ad spend and service fees are clarified before launch.') }}
+                            @endif
+                        </p>
                         @if(!$isOneTime)
                         <div x-show="annual" x-cloak class="text-[10px] font-bold text-emerald-700 mt-0.5">
                             {{ $locale === 'ar' ? 'وفر 20% مع الاشتراك السنوي' : '20% Annual Discount Applied' }}
@@ -513,7 +687,7 @@
                     </div>
 
                     <button type="button" class="w-full py-2.5 bg-gradient-to-r from-[#6A8F3B] to-[#5a7a2f] group-hover:from-[#5a7a2f] group-hover:to-[#476123] text-white text-xs font-bold rounded-xl shadow transition-all flex items-center justify-center gap-1.5 shrink-0">
-                        <span>📅</span>
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                         <span>{{ __('Book Appointment') }}</span>
                     </button>
                 </div>
@@ -526,7 +700,7 @@
     <section x-show="activeCategory === 'all' || activeCategory === 'development'" x-transition class="space-y-6">
         <div class="flex items-center gap-3">
             <div class="flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 shadow-lg shrink-0">
-                <span class="text-xl">⚙️</span>
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#476d36] to-[#315536] text-[#e8d18f] shadow-md"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" stroke="currentColor" stroke-width="1.7"/><path d="m19 13.5 1.2 1-.9 1.6-1.5-.5a6.8 6.8 0 0 1-1.5 1l-.2 1.6h-1.9l-.5-1.5a7 7 0 0 1-1.8 0l-.5 1.5h-1.9l-.2-1.6a6.8 6.8 0 0 1-1.5-1l-1.5.5-.9-1.6 1.2-1a7 7 0 0 1 0-1.8l-1.2-1 .9-1.6 1.5.5a6.8 6.8 0 0 1 1.5-1l.2-1.6h1.9l.5 1.5a7 7 0 0 1 1.8 0l.5-1.5h1.9l.2 1.6a6.8 6.8 0 0 1 1.5 1l1.5-.5.9 1.6-1.2 1a7 7 0 0 1 0 1.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
             </div>
             <div>
                 <h2 class="text-xl font-black text-[#1B2A1B]">{{ __('Technical Development') }}</h2>
@@ -613,15 +787,16 @@
                      category: @js(__('Technical Development')),
                      price: {{ $plan['price_num'] }},
                      cycle: 'one_time',
-                     icon: @js($plan['icon'])
+                     icon: @js($plan['icon']),
+                     benefits: @js($pFeatures)
                  })">
 
-                <div class="bg-[#0C1A0F] text-white px-4 py-2 flex items-center justify-between text-[11px] font-semibold shrink-0">
-                    <div class="flex items-center gap-1.5">
+                <div class="relative isolate overflow-hidden text-white px-4 py-2 flex items-center justify-between text-[11px] font-semibold shrink-0" style="background-image:linear-gradient(100deg,rgba(13,37,48,.94),rgba(27,61,82,.78)),url('{{ asset('images/hero_slide_1.png') }}');background-size:cover;background-position:center 42%">
+                    <div class="relative z-10 flex items-center gap-1.5">
                         <span class="text-blue-400 font-black">{{ $locale === 'ar' ? 'تطوير تقني' : ($locale === 'fr' ? 'Développement' : 'Development') }}</span>
                         <span>⚙️</span>
                     </div>
-                    <span class="text-sm">{{ $plan['icon'] }}</span>
+                    <span class="relative z-10 grid h-7 w-7 place-items-center rounded-lg border border-white/20 bg-white/15 text-sm shadow-sm">{{ $plan['icon'] }}</span>
                 </div>
                 <x-service-visual :type="$plan['visual']" :locale="$locale" />
 
@@ -690,6 +865,7 @@
                 @endphp
                 <article class="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-[#dce7d4] bg-white text-start shadow-[0_12px_36px_-24px_rgba(21,58,37,.55)] transition duration-300 hover:-translate-y-1 hover:border-[#6A8F3B] hover:shadow-xl">
                     <div class="relative h-40 overflow-hidden bg-gradient-to-br from-[#e4efdc] via-[#f6f1d9] to-[#d4e5d5]">
+                        <div class="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[.13] mix-blend-multiply" style="background-image:url('{{ asset('images/hero_slide_1.png') }}')"></div>
                         <div class="absolute inset-0 opacity-40" style="background-image:radial-gradient(#6a8f3b 0.8px,transparent 0.8px);background-size:14px 14px"></div>
                         <svg class="absolute -bottom-1 left-0 h-28 w-full text-[#58794b]/35" viewBox="0 0 360 120" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70c55-35 100 16 160-10s123-42 200-4v64H0V70Z" fill="currentColor"/><path d="M0 91c70-32 110 22 180-3s117-29 180-4v36H0V91Z" fill="#315a3b" opacity=".35"/></svg>
                         <svg class="absolute inset-0 m-auto h-28 w-32 text-[#1c5433] transition duration-500 group-hover:scale-110" viewBox="0 0 128 112" fill="none" aria-hidden="true">
@@ -712,7 +888,7 @@
                     <h3 class="text-base font-black leading-6 text-[#173924]">{{ $serviceName }}</h3>
                     <p class="mt-2 flex-1 text-sm leading-6 text-gray-600">{{ $serviceDesc }}</p>
                     @if(!($service['coming_soon'] ?? false))
-                        <button type="button" @click="openModal({name: @js($serviceName), category: @js($locale === 'ar' ? 'خدمات فلاحية' : ($locale === 'fr' ? 'Services agricoles' : 'Agricultural Services')), price: 0, cycle: 'custom', icon: @js($service['icon'])})" class="mt-4 inline-flex items-center gap-1 text-xs font-black text-emerald-800">{{ $locale === 'ar' ? 'اطلب عرض سعر' : ($locale === 'fr' ? 'Demander un devis' : 'Request a quote') }} <span aria-hidden="true">←</span></button>
+                        <button type="button" @click="openModal({name: @js($serviceName), category: @js($locale === 'ar' ? 'خدمات فلاحية' : ($locale === 'fr' ? 'Services agricoles' : 'Agricultural Services')), price: 0, cycle: 'custom', icon: @js($service['icon']), benefits: @js([$serviceDesc])})" class="mt-4 inline-flex items-center gap-1 text-xs font-black text-emerald-800">{{ $locale === 'ar' ? 'اطلب عرض سعر' : ($locale === 'fr' ? 'Demander un devis' : 'Request a quote') }} <span aria-hidden="true">←</span></button>
                     @else
                         <span class="mt-4 inline-flex w-fit items-center gap-2 text-xs font-bold text-gray-500"><span class="h-2 w-2 rounded-full bg-[#c8a356]"></span>{{ $locale === 'ar' ? 'نعلموك كي تتوفر الخدمة' : ($locale === 'fr' ? 'Disponible prochainement' : 'Launching soon') }}</span>
                     @endif
@@ -726,7 +902,7 @@
     <section x-show="activeCategory === 'all' || activeCategory === 'consulting'" x-transition class="space-y-6">
         <div class="flex items-center gap-3">
             <div class="flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-600 shadow-lg shrink-0">
-                <span class="text-xl">⚖️</span>
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#476d36] to-[#315536] text-[#e8d18f] shadow-md"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v15m-7-2h14m-12-2-3-6-3 6h6Zm14 0-3-6-3 6h6Zm-17 0a3 3 0 0 0 6 0m8 0a3 3 0 0 0 6 0M9 6h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </div>
             <div>
                 <h2 class="text-xl font-black text-[#1B2A1B]">{{ __('Consulting & Export Services') }}</h2>
@@ -798,15 +974,16 @@
                      category: @js(__('Consulting & Export Services')),
                      price: {{ $plan['price_num'] }},
                      cycle: 'one_time',
-                     icon: @js($plan['icon'])
+                     icon: @js($plan['icon']),
+                     benefits: @js($pFeatures)
                  })">
 
-                <div class="bg-[#0C1A0F] text-white px-4 py-2 flex items-center justify-between text-[11px] font-semibold shrink-0">
-                    <div class="flex items-center gap-1.5">
+                <div class="relative isolate overflow-hidden text-white px-4 py-2 flex items-center justify-between text-[11px] font-semibold shrink-0" style="background-image:linear-gradient(100deg,rgba(38,36,20,.94),rgba(65,59,30,.77)),url('{{ asset('images/hero_slide_1.png') }}');background-size:cover;background-position:center 58%">
+                    <div class="relative z-10 flex items-center gap-1.5">
                         <span class="text-emerald-300 font-black">{{ $locale === 'ar' ? 'استشارات وتصدير' : ($locale === 'fr' ? 'Conseil & Export' : 'Consulting') }}</span>
                         <span>⚖️</span>
                     </div>
-                    <span class="text-sm">{{ $plan['icon'] }}</span>
+                    <span class="relative z-10 grid h-7 w-7 place-items-center rounded-lg border border-white/20 bg-white/15 text-sm shadow-sm">{{ $plan['icon'] }}</span>
                 </div>
                 <x-service-visual :type="$plan['visual']" :locale="$locale" />
 
@@ -1032,9 +1209,22 @@
             </button>
         </div>
 
+        <div x-show="activeServiceBenefits.length" x-cloak class="mb-4 rounded-2xl border border-emerald-100 bg-gradient-to-br from-[#f4f8ef] to-white p-4">
+            <h4 class="mb-2.5 text-xs font-black uppercase tracking-wide text-[#315f3c]" x-text="activeServiceBenefitHeading === 'goal' ? @js($locale === 'ar' ? 'الهدف المقترح للخدمة' : ($locale === 'fr' ? 'Objectif indicatif du service' : 'Suggested service goal')) : @js($locale === 'ar' ? 'شنوّة تشمل الخدمة' : ($locale === 'fr' ? 'Ce que comprend le service' : 'What this service includes'))"></h4>
+            <ul class="space-y-2">
+                <template x-for="benefit in activeServiceBenefits" :key="benefit">
+                    <li class="flex items-start gap-2.5 text-xs leading-5 text-gray-700">
+                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#5d873e]" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".12"/><path d="m7.5 12 3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span x-text="benefit"></span>
+                    </li>
+                </template>
+            </ul>
+        </div>
+
         <!-- Price Summary -->
         <div x-show="!bookingSuccess" class="bg-gray-50 border border-gray-100 rounded-2xl px-4 py-3 mb-5 flex items-center justify-between">
-            <span class="text-xs font-bold text-gray-600">{{ __('Estimated Budget') }}</span>
+                <span x-show="activeServicePrice > 0 && activeServiceCycle === 'one_time'" class="text-xs font-bold text-gray-600">{{ $locale === 'ar' ? 'سعر المشروع أو الخدمة' : ($locale === 'fr' ? 'Prix du projet ou service' : 'Project or service price') }}</span>
+                <span x-show="activeServicePrice <= 0 || activeServiceCycle !== 'one_time'" class="text-xs font-bold text-gray-600">{{ $locale === 'ar' ? 'ميزانية تقديرية للنقاش' : ($locale === 'fr' ? 'Budget indicatif à discuter' : 'Indicative budget to discuss') }}</span>
             <div class="text-xl font-black text-[#b88b32]">
                 <template x-if="activeServicePrice > 0">
                     <span><span x-text="activeServicePrice"></span> <span class="text-xs font-semibold text-gray-500">TND</span></span>
@@ -1104,7 +1294,7 @@
 
             <button type="submit" :disabled="submitting"
                     class="w-full bg-gradient-to-r from-[#6A8F3B] to-[#5a7a2f] hover:from-[#5a7a2f] hover:to-[#476123] disabled:opacity-60 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg transition-all text-sm flex items-center justify-center gap-2 cursor-pointer">
-                <span x-show="!submitting">📅 {{ $locale === 'ar' ? 'تأكيد الموعد وإرسال الطلب' : __('Book Appointment') }}</span>
+                <span x-show="!submitting">📅 {{ $locale === 'ar' ? 'أرسل طلب الموعد' : ($locale === 'fr' ? 'Envoyer la demande' : 'Send appointment request') }}</span>
                 <span x-show="submitting" x-cloak class="inline-flex items-center gap-2">
                     <svg class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
                     {{ $locale === 'ar' ? 'جاري التسجيل...' : 'Submitting...' }}
@@ -1117,12 +1307,12 @@
             <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center text-3xl shadow-inner">✅</div>
             <div>
                 <h4 class="text-xl font-black text-gray-900">
-                    {{ $locale === 'ar' ? 'تم حجز موعدك بنجاح!' : ($locale === 'fr' ? 'Rendez-vous confirmé !' : 'Appointment Confirmed!') }}
+                    {{ $locale === 'ar' ? 'وصلنا طلبك!' : ($locale === 'fr' ? 'Votre demande est enregistrée !' : 'Your request is in!') }}
                 </h4>
                 <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">
                     {{ $locale === 'ar'
-                        ? 'وصل إشعار فوري لفريق ZinToop بتفاصيل طلبك وسنتصل بك في الموعد المحدد.'
-                        : 'Our team received an instant email alert with your request and will contact you shortly.' }}
+                        ? 'سجّلنا طلبك وأرسلنا تفاصيله للفريق. الموعد اللي اخترته تفضيل مبدئي، ونتصلوا بيك لتأكيده والتفاهم على التفاصيل. ما يصير حتى دفع في هالخطوة.'
+                        : ($locale === 'fr' ? 'Votre demande est enregistrée. L’horaire choisi est une préférence à confirmer avec notre équipe. Aucun paiement n’est effectué à cette étape.' : 'Your request is recorded. The selected time is a preference for our team to confirm with you. No payment is taken at this step.') }}
                 </p>
             </div>
             <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4 text-xs text-gray-700 space-y-1">

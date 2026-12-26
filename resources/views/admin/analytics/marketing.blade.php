@@ -46,11 +46,11 @@
             <a href="{{ route('admin.articles.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-[#6A8F3B] rounded-xl font-bold transition group">
                 <span class="text-xl group-hover:scale-110 transition">📰</span> {{ __('Articles') }}
             </a>
-            <a href="{{ route('admin.deals.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-[#6A8F3B] rounded-xl font-bold transition group">
-                <span class="text-xl group-hover:scale-110 transition">🤝</span> {{ __('Deals') }}
-            </a>
-            <a href="{{ route('admin.deals.requests.index') }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-[#6A8F3B] rounded-xl font-bold transition group">
-                <span class="text-xl group-hover:scale-110 transition">📩</span> {{ __('Deal Requests') }}
+            <a href="{{ route('admin.deals.index', ['tab' => 'requests']) }}" class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-[#6A8F3B] rounded-xl font-bold transition group">
+                <span class="text-xl group-hover:scale-110 transition">🤝</span>
+                <span class="flex-1">{{ __('Deals & Customer Requests') }}</span>
+                @php($pendingDealRequestCount = $newDealRequestsCount ?? \App\Models\DealRequest::where('status', 'new')->count())
+                @if($pendingDealRequestCount > 0)<span class="rounded-full bg-red-500 px-2 py-0.5 text-[10px] font-black text-white">{{ $pendingDealRequestCount }}</span>@endif
             </a>
         </nav>
     </aside>
@@ -143,8 +143,10 @@
                                         <span class="text-lg">{{ $a->service->icon_url }}</span>
                                         {{ app()->getLocale() === 'ar' ? $a->service->title_ar : (app()->getLocale() === 'fr' ? $a->service->title_fr : $a->service->title_en) }}
                                     </span>
+                                @elseif(filled($a->service_name))
+                                    <span class="text-gray-900 font-bold">{{ $a->service_name }}</span>
                                 @else
-                                    <span class="text-gray-400 italic">{{ __('Unknown Service') }}</span>
+                                    <span class="text-gray-500 italic">{{ app()->getLocale() === 'ar' ? 'خدمة مخصصة' : (app()->getLocale() === 'fr' ? 'Service personnalisé' : 'Custom service') }}</span>
                                 @endif
                             </td>
                             <td class="px-6 py-4">

@@ -28,7 +28,7 @@ class MarketingServiceController extends Controller
 
     public function appointmentForm(MarketingService $service)
     {
-        $this->logAnalytic('add_to_cart', $service->id, (float) $service->price_tnd_weekly, $service->currency);
+        $this->logAnalytic('add_to_cart', $service->id, (float) $service->price_tnd_weekly, $service->currency, $this->localizedServiceTitle($service));
 
         $cart = [
             $service->id => [
@@ -60,7 +60,7 @@ class MarketingServiceController extends Controller
         $serviceId = isset($data['service_id']) && $data['service_id'] > 0 ? (int) $data['service_id'] : null;
         $price = (float) ($data['service_price'] ?? 0);
 
-        $this->logAnalytic('add_to_cart', $serviceId, $price, 'TND');
+        $this->logAnalytic('add_to_cart', $serviceId, $price, 'TND', $data['service_name']);
 
         $user = auth()->user();
         if ($user) {
@@ -188,7 +188,7 @@ class MarketingServiceController extends Controller
         ?string $businessInfoInput,
         string $icon = '📦'
     ): array {
-        $this->logAnalytic('checkout_initiated', $serviceId, $budget, 'TND');
+        $this->logAnalytic('checkout_initiated', $serviceId, $budget, 'TND', $serviceTitle);
 
         $parsedDate = $this->parseAppointmentDate($appointmentDateInput);
         $infoParts = ["[{$serviceCategory}] {$serviceTitle}"];
@@ -244,7 +244,7 @@ class MarketingServiceController extends Controller
             )
         );
 
-        $this->logAnalytic('purchase', $serviceId, $budget, 'TND');
+        $this->logAnalytic('purchase', $serviceId, $budget, 'TND', $serviceTitle);
 
         $budgetText = $budget > 0 ? "{$budget} TND" : 'عرض مخصص';
         $waMessage = urlencode(
@@ -274,12 +274,13 @@ class MarketingServiceController extends Controller
         return now()->addDay()->setTime(10, 0);
     }
 
-    private function logAnalytic(string $eventType, ?int $serviceId, float $value, string $currency = 'TND'): void
+    private function logAnalytic(string $eventType, ?int $serviceId, float $value, string $currency = 'TND', ?string $serviceName = null): void
     {
         try {
             ServiceAnalytic::create([
                 'event_type' => $eventType,
                 'service_id' => $serviceId,
+                'service_name' => $serviceName,
                 'value' => $value,
                 'currency' => $currency,
                 'session_id' => request()->cookie('zintoop_device_uuid') ?? session()->getId(),
@@ -288,6 +289,15 @@ class MarketingServiceController extends Controller
         } catch (\Throwable $e) {
             Log::warning('ServiceAnalytic logging failed: ' . $e->getMessage());
         }
+    }
+
+    private function localizedServiceTitle(MarketingService $service): string
+    {
+        return match (app()->getLocale()) {
+            'ar' => $service->title_ar ?: $service->title_en,
+            'fr' => $service->title_fr ?: $service->title_en,
+            default => $service->title_en ?: $service->title_ar,
+        };
     }
 
     private function sendAdminAlertEmails(ServiceAppointmentAlertMail $mailable): void

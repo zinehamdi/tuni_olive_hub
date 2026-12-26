@@ -25,12 +25,15 @@ class ProMembershipController extends Controller
     {
         $data = $request->validate(['status' => ['required', 'in:approved,rejected']]);
         if ($data['status'] === 'approved' && $proMembershipRequest->status !== 'approved') {
-            $days = $proMembershipRequest->plan === 'annual' ? 365 : 30;
-            $proMembershipRequest->activated_at = now();
-            $proMembershipRequest->expires_at = now()->addDays($days);
+            $activatedAt = now();
+            $expiresAt = $proMembershipRequest->plan === 'annual'
+                ? $activatedAt->copy()->addYear()
+                : $activatedAt->copy()->addMonth();
+            $proMembershipRequest->activated_at = $activatedAt;
+            $proMembershipRequest->expires_at = $expiresAt;
             $listing = $proMembershipRequest->user->listings()->where('status', 'active')->latest()->first();
             if ($listing) {
-                $listing->forceFill(['is_featured' => true, 'featured_until' => now()->addDays(30)])->save();
+                $listing->forceFill(['is_featured' => true, 'featured_until' => $expiresAt])->save();
                 \Illuminate\Support\Facades\Cache::forget('home_featured_listings');
                 $variety = $listing->product?->variety ?? 'Olive product';
                 $message = "ZinToop Pro listing: {$variety} — " . number_format((float) $listing->price, 2) . " {$listing->currency}";

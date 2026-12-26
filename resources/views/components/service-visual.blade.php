@@ -8,10 +8,7 @@
     $isFr = $locale === 'fr';
 @endphp
 
-<div class="relative h-36 w-full overflow-hidden bg-gradient-to-br from-[#0A170D] via-[#132917] to-[#0C1D10] border-b border-white/10 select-none">
-    <!-- Subtle ambient glow -->
-    <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-[#C8A356]/15 blur-2xl pointer-events-none"></div>
-    <div class="absolute -left-8 -bottom-8 w-36 h-36 rounded-full bg-[#6A8F3B]/20 blur-2xl pointer-events-none"></div>
+<div class="relative h-36 w-full overflow-hidden bg-[radial-gradient(circle_at_78%_20%,rgba(200,163,86,.12),transparent_42%),linear-gradient(135deg,#0A170D,#132917_56%,#0C1D10)] border-b border-white/10 select-none">
 
     {{-- Shared vector art layer keeps every service illustration in the same visual family. --}}
     <svg class="pointer-events-none absolute inset-0 m-auto h-32 w-48 text-[#d6bd73]/20" viewBox="0 0 240 150" fill="none" aria-hidden="true">
@@ -53,15 +50,15 @@
             <div class="relative h-full w-full p-3.5 flex items-center justify-between gap-2">
                 <div class="flex-1 bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-2.5 space-y-1.5 group-hover:scale-[1.03] transition-transform duration-300">
                     <div class="flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-full bg-gradient-to-br from-[#8dc04c] to-[#C8A356] flex items-center justify-center text-[11px] font-black text-[#0C1A0F]">🫒</span>
+                        <span class="w-6 h-6 rounded-full bg-gradient-to-br from-[#8dc04c] to-[#C8A356] flex items-center justify-center text-[#0C1A0F]"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 4.5C13 4 7 7.5 6 13c-.8 4.1 2.6 7.2 6.1 6.3C17.5 18 20 11.5 19.5 4.5Z" fill="currentColor"/><path d="M5 20c2.5-5.5 6-8.5 11-11" stroke="#f8f5e8" stroke-width="1.4" stroke-linecap="round"/></svg></span>
                         <div class="space-y-1 flex-1">
                             <div class="h-1.5 w-16 bg-white/80 rounded-full"></div>
                             <div class="h-1 w-10 bg-white/40 rounded-full"></div>
                         </div>
                     </div>
                     <div class="flex items-center justify-between pt-1 border-t border-white/10">
-                        <span class="text-[10px] font-bold text-emerald-300">+150 {{ $isAr ? 'متابع/يوم' : ($isFr ? 'abonnés/j' : 'followers/d') }}</span>
-                        <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 text-[9px] font-black">LIVE</span>
+                        <span class="text-[10px] font-bold text-emerald-300">{{ $isAr ? 'هدف نمو الصفحة' : ($isFr ? 'Objectif de croissance' : 'Page growth goal') }}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 text-[9px] font-black">{{ $isAr ? 'تقديري' : ($isFr ? 'Estimé' : 'Estimate') }}</span>
                     </div>
                 </div>
                 <svg class="w-24 h-24 shrink-0 group-hover:translate-y-[-2px] transition-transform duration-300" viewBox="0 0 100 100" fill="none" aria-hidden="true">
@@ -82,15 +79,15 @@
         @case('mkt_2')
             <div class="relative h-full w-full p-3.5 flex flex-col justify-center gap-2">
                 <div class="self-start max-w-[82%] bg-white/15 backdrop-blur-sm border border-white/15 text-white text-[10px] font-semibold px-3 py-1.5 rounded-2xl rounded-tr-sm shadow group-hover:translate-x-0.5 transition-transform">
-                    {{ $isAr ? 'السلام عليكم، بقداش لتر الزيت البكر؟ 🫒' : ($isFr ? 'Bonjour, prix du litre SVP ?' : 'Hi! Price per liter?') }}
+                    {{ $isAr ? 'السلام عليكم، بقداش لتر الزيت البكر؟' : ($isFr ? 'Bonjour, prix du litre SVP ?' : 'Hi! Price per liter?') }}
                 </div>
                 <div class="self-end max-w-[82%] bg-gradient-to-r from-[#6A8F3B] to-emerald-600 text-white text-[10px] font-bold px-3 py-1.5 rounded-2xl rounded-tl-sm shadow-lg flex items-center gap-1.5 group-hover:-translate-x-0.5 transition-transform">
                     <span>✓✓</span>
                     <span>{{ $isAr ? 'مرحباً! متوفر لدينا الآن، ابعثلنا الكمية' : ($isFr ? 'Disponible ! Quelle quantité ?' : 'Available now! Tell us qty') }}</span>
                 </div>
                 <div class="flex items-center justify-between pt-0.5 text-[9.5px] text-amber-300 font-bold">
-                    <span>💬 Messenger &amp; WhatsApp</span>
-                    <span class="px-2 py-0.5 rounded-full bg-[#C8A356]/20 border border-[#C8A356]/40 text-[#F5E5C0]">30–100 {{ $isAr ? 'رسالة' : 'Msgs' }}</span>
+                    <span class="inline-flex items-center gap-1.5"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.7 8.7 0 0 1-3-.5L4 20l1.5-4A7.2 7.2 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Messenger &amp; WhatsApp</span>
+                    <span class="px-2 py-0.5 rounded-full bg-[#C8A356]/20 border border-[#C8A356]/40 text-[#F5E5C0]">{{ $isAr ? 'استفسارات مؤهلة' : ($isFr ? 'Contacts qualifiés' : 'Qualified inquiries') }}</span>
                 </div>
             </div>
             @break
@@ -99,7 +96,7 @@
         @case('mkt_3')
             <div class="relative h-full w-full p-3.5 flex items-center justify-between gap-3">
                 <div class="relative flex items-center justify-center w-20 h-20 shrink-0">
-                    <span class="absolute inset-1 rounded-full border border-[#C8A356]/30 animate-ping"></span>
+                    <span class="absolute inset-1 rounded-full border border-[#C8A356]/30"></span>
                     <span class="absolute inset-3 rounded-full border border-emerald-400/40"></span>
                     <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#C8A356] to-amber-600 flex items-center justify-center shadow-lg group-hover:rotate-6 transition-transform">
                         <svg class="w-6 h-6 text-[#0C1A0F]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -113,7 +110,7 @@
                         <span>{{ $isAr ? 'مكالمة حريف مباشر' : ($isFr ? 'Appel Client Direct' : 'Incoming Lead Call') }}</span>
                     </div>
                     <div class="text-xs font-black text-white" dir="ltr">+216 •• ••• •84</div>
-                    <div class="text-[9.5px] text-amber-200 font-semibold">≈ 15 {{ $isAr ? 'مكالمة مهتمة/أسبوع' : ($isFr ? 'appels qualifiés/sem' : 'hot calls/wk') }}</div>
+                    <div class="text-[9.5px] text-amber-200 font-semibold">{{ $isAr ? 'متابعة الاتصالات المهتمة' : ($isFr ? 'Suivi des appels intéressés' : 'Follow-up for interested callers') }}</div>
                 </div>
             </div>
             @break
@@ -132,10 +129,10 @@
                     </div>
                     <div class="p-2.5 flex items-center justify-between gap-2">
                         <div class="space-y-1">
-                            <div class="text-[10.5px] font-black text-white">🛍️ {{ $isAr ? 'مبيعات مباشرة للمتجر' : ($isFr ? 'Ventes Boutique En Ligne' : 'Direct Store Sales') }}</div>
+                            <div class="text-[10.5px] font-black text-white">{{ $isAr ? 'متجر إلكتروني واضح' : ($isFr ? 'Boutique en ligne' : 'Online storefront') }}</div>
                             <div class="flex items-center gap-2 text-[9.5px] font-bold">
-                                <span class="text-emerald-300">👁️ 1,000+</span>
-                                <span class="text-[#F5E5C0]">🛒 20 {{ $isAr ? 'مبيعة' : 'orders' }}</span>
+                                <span class="text-emerald-300">{{ $isAr ? 'تجربة شراء واضحة' : ($isFr ? 'Parcours simple' : 'Clear buying journey') }}</span>
+                                <span class="text-[#F5E5C0]">{{ $isAr ? 'هدف: طلبات مؤهلة' : ($isFr ? 'Objectif : demandes' : 'Goal: qualified orders') }}</span>
                             </div>
                         </div>
                         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#6A8F3B] to-[#C8A356] flex items-center justify-center text-white font-black text-sm shadow">
@@ -159,14 +156,14 @@
                     <rect x="32" y="76" width="16" height="2.5" rx="1.2" fill="#C8A356"/>
                 </svg>
                 <div class="flex-1 space-y-2">
-                    <div class="text-[10.5px] font-black text-[#F5E5C0]">✨ {{ $isAr ? 'ملصق وهوية فاخرة' : ($isFr ? 'Identité & Étiquette Luxe' : 'Luxury Brand & Label') }}</div>
+                    <div class="text-[10.5px] font-black text-[#F5E5C0]">{{ $isAr ? 'هوية وملصق للعلامة' : ($isFr ? 'Identité & étiquette' : 'Brand identity & label') }}</div>
                     <div class="flex items-center gap-1.5">
                         <span class="w-5 h-5 rounded-full bg-[#0C1A0F] border border-white/40" title="Dark Olive"></span>
                         <span class="w-5 h-5 rounded-full bg-[#6A8F3B] border border-white/40" title="Olive Green"></span>
                         <span class="w-5 h-5 rounded-full bg-[#C8A356] border border-white/40" title="Gold"></span>
                         <span class="w-5 h-5 rounded-full bg-[#FDF8EC] border border-white/40" title="Cream"></span>
                     </div>
-                    <div class="text-[9.5px] text-emerald-200 font-semibold">🖨️ CMYK + 3D Mockup {{ $isAr ? 'جاهز للطباعة' : 'Print-Ready' }}</div>
+                    <div class="inline-flex items-center gap-1.5 text-[9.5px] text-emerald-200 font-semibold"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8V4h10v4M7 17H5a2 2 0 0 1-2-2v-4a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v4a2 2 0 0 1-2 2h-2m-10-3h8v6H7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M17 11h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>CMYK + 3D Mockup {{ $isAr ? 'جاهز للطباعة' : 'Print-Ready' }}</div>
                 </div>
             </div>
             @break
@@ -327,11 +324,11 @@
                     <div class="text-[9.5px] font-black text-[#F5E5C0]">📊 {{ $isAr ? 'تحليل الأسواق العالمية' : 'Global Price Index' }}</div>
                     <div class="flex justify-between text-[9px] text-emerald-200 font-bold">
                         <span>🇪🇺 EU</span>
-                        <span>+18% ROI</span>
+                        <span>{{ $isAr ? 'فرص السوق' : ($isFr ? 'Marché' : 'Market') }}</span>
                     </div>
                     <div class="flex justify-between text-[9px] text-amber-200 font-bold">
                         <span>🇺🇸 USA</span>
-                        <span>+24% ROI</span>
+                        <span>{{ $isAr ? 'عرض وطلب' : ($isFr ? 'Offre & demande' : 'Supply & demand') }}</span>
                     </div>
                 </div>
             </div>
